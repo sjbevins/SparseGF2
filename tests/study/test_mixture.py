@@ -1,8 +1,7 @@
 """Mixture designs: the bank's rules (exact binomial weights, coverage sets, rate tokens, the rate plan), the exact
 quotas, the allocation, and the design of one size.
 
-The survey-level checks of NEXT's mixture tests (planner, simulation and reweighted means) belong to the tasks that
-port those modules.
+The survey-level checks (planner designs and reweighted means) are in test_planner_workflow.py.
 """
 
 import csv
