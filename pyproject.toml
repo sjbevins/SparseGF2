@@ -86,7 +86,7 @@ ignore_missing_imports = true
 # stim ships no py.typed; mcp and pydantic do, so this matters for them only when the
 # [mcp] extra is not installed.
 [[tool.mypy.overrides]]
-module = ["stim", "mcp.*", "pydantic.*"]
+module = ["stim", "mcp.*", "pydantic.*", "cmasher"]
 ignore_missing_imports = true
 
 [tool.ruff]
