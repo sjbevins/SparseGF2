@@ -1,0 +1,10565 @@
+{
+"generator": "reference wsgraph/fastgraph/points",
+"cases": [
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 16,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+16,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 16,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+16,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 16,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+16,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+33,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 33,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+33,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+33,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+33,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 33,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+33,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+33,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+33,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 33,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+33,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+33,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+64,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 64,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+64,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+64,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+64,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 64,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+64,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+64,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+64,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 64,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+64,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+64,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+256,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+256,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+256,
+2642226052,
+1977601347,
+0
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+256,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 256,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+256,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+256,
+2642226052,
+1977601347,
+1
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+256,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 256,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+256,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+256,
+2642226052,
+1977601347,
+5
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 4,
+"seed": [
+1465074225,
+2026102017,
+16,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "c5569f9970762cdcca226a1c0831e00f1b286cf53418ebb1cbafac23791a4257"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 16,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 6,
+"seed": [
+1465074225,
+12345,
+16,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "3723552dace140bb5e572de69b673386b2830d044b47ca2e36756e90ad8635e9"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 4,
+"seed": [
+1465074225,
+2026102017,
+16,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "879d81507903ca81987cbb66781ba0ae77135a93fac96ced7e5b270507d0cc9b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 5,
+"seed": [
+1465074225,
+2026102017,
+16,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "3ef1fe869b81ef7d2cce88a22684b14c493a1a25bc314b0b772f3a4de9ecc53f"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 16,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074225,
+12345,
+16,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "375750beb5c704cb2e25b9c9d601cbe8f801542724eff2b1e1879a757854762b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 5,
+"seed": [
+1465074225,
+2026102017,
+16,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "9001e0be5692013c706c4fa39ae567e36e006777a726199d2877c1ee357a8a35"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 6,
+"seed": [
+1465074225,
+2026102017,
+16,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "917c42b869734ca6764ba850f43b54977b8daed2f14586b07a6ca2b864511fd4"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 16,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074225,
+12345,
+16,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "ba408796f2e90b940e3c17519756dbc00d8d16e6306c974da926996064117be6"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 6,
+"seed": [
+1465074225,
+2026102017,
+16,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "21e15c314c8b9c09a169704854e1fbd417a6e073cd94bb77fea67ae6df36e4c7"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 6,
+"seed": [
+1465074225,
+2026102017,
+33,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "627e2eaea6410dc19fb73b343827825d2139915be23a18786b9de39d5b44dd0a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 33,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 8,
+"seed": [
+1465074225,
+12345,
+33,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "dee5f6b380271ae02a9f2e0396f16295dbe23983cac883cec8c0e096823dd7cb"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 6,
+"seed": [
+1465074225,
+2026102017,
+33,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "923707895b9a2ccd0b8735c96a6203795229e0a7cb8eb22d9efc6740c4bfe011"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 3,
+"seed": [
+1465074225,
+2026102017,
+33,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "3af2891a845ec6a36af179ea390ee649b724d3349ef9e93c99fa4f85a6259ab1"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 33,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 7,
+"seed": [
+1465074225,
+12345,
+33,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "1da44a82f86714fe657e1486f15504fc57c41f35bbc9f002e5c5368ff06f8673"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 3,
+"seed": [
+1465074225,
+2026102017,
+33,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "4d70c06199702e8c2d0843c71ebe03819e06c4fc15e8f52bdbfef0d577f04cc3"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 7,
+"seed": [
+1465074225,
+2026102017,
+33,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "663866af3e18eb7e4e16337f0c6578e32552f86772e9e5e350629fe2c26916da"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 33,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 4,
+"seed": [
+1465074225,
+12345,
+33,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "f4204f8da9ecf51d97a8dcf64d170ba38740c81e20b2677be9dd0dcf4b6a14ba"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 7,
+"seed": [
+1465074225,
+2026102017,
+33,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "9fb5f33270091fdaefa2f8aade7e45984fefdf303b184541d06616a6b6f62ab3"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 14,
+"seed": [
+1465074225,
+2026102017,
+64,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "185d248ef2ef4667279092719cffcc11f34992171c01fcf86f0cf002087c9e03"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 64,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 11,
+"seed": [
+1465074225,
+12345,
+64,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "871eb4f6363b2267b54a1931361d4ff8dabcb4aa1cb58a7d86bf6a70a1dae81c"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 14,
+"seed": [
+1465074225,
+2026102017,
+64,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "9b6d223b38d0f13d682ab66b812ab4190689f777f6e6b427b3bb28d38845ccdb"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 11,
+"seed": [
+1465074225,
+2026102017,
+64,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "63676f484d2fb900d9b440d4adacbc43cfd19dc0bcae1773a8aa4204be5bfaa6"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 64,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 11,
+"seed": [
+1465074225,
+12345,
+64,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "699b2e92f34f95c2f3a8830eb0551b0841ad4ff891c6c9d47c9963960f5f32d8"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 11,
+"seed": [
+1465074225,
+2026102017,
+64,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "9bab4334ba35f21f67b8c979b35b9d707152fc6d4fd38041a18ea68edc9df3a7"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 13,
+"seed": [
+1465074225,
+2026102017,
+64,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "b16ac487ba73b95a2de2a02230eab90d05a41a2cc5498c2fc36664f0f2223e4f"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 64,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 8,
+"seed": [
+1465074225,
+12345,
+64,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "01c7826188cf00abf2589f1222242e5de33f25b25d5176c1750ba45236de83b8"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 13,
+"seed": [
+1465074225,
+2026102017,
+64,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "938442b3b2de0b69d9493c5e4c6e1499ceeaf363b21e03b7bc257439e6a75d37"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 54,
+"seed": [
+1465074225,
+2026102017,
+256,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "0d44e6b0fba97d54caeb95022925ad5ab854ee12e750eefc9ed3a4da06403e5b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 50,
+"seed": [
+1465074225,
+12345,
+256,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "da57b4f20ae026ad9db0ea12cf357bb0651b4e7930ddd7af92ea1ed475dc7ffd"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 54,
+"seed": [
+1465074225,
+2026102017,
+256,
+2007713733,
+3507754741,
+0
+],
+"edge_sha256": "bcd37680b587a1ad3eaace7507397d00c541d0be0a939650ef2bb1ffdb544f18"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 59,
+"seed": [
+1465074225,
+2026102017,
+256,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "34344c543e684bad3c41342bd563d28bd75a3f1fef1bea0f05766d6939f0feb9"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 256,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 53,
+"seed": [
+1465074225,
+12345,
+256,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "26bfdf29eb5ffe933a18f04f787e4ec75d23335432a19d283d3cdad12432a1f0"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 59,
+"seed": [
+1465074225,
+2026102017,
+256,
+2007713733,
+3507754741,
+1
+],
+"edge_sha256": "7a810da715273844c66fecc194eb378e1c1d345df31bc1c6c01fa48595c7e0ae"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 47,
+"seed": [
+1465074225,
+2026102017,
+256,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "c40c0a1982f4524a106ae8ca34f48f9f5bbd15d7846a7a95e62db3057700be87"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 256,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 62,
+"seed": [
+1465074225,
+12345,
+256,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "58cf5b89b56ec6c867cdeefe1bdf9a71f4913a4e9a624af7cd1ca65c832cb58b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.1"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 47,
+"seed": [
+1465074225,
+2026102017,
+256,
+2007713733,
+3507754741,
+5
+],
+"edge_sha256": "4dbf63b0df03b3084b38f0865f48757471c17884dc11fa3ea13d83306e1aae40"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 22,
+"seed": [
+1465074225,
+2026102017,
+16,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "7871a7b2f4ebd2d45d31f1eedd39b347189f268fea37dee255909662ab2419bf"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 16,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 25,
+"seed": [
+1465074225,
+12345,
+16,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "f2c11cf6652dc3d0e16d55f7a94a76b5ec73d518de9dab0f585585efbb317786"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 22,
+"seed": [
+1465074225,
+2026102017,
+16,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "ec64322052c89073bbbf09d1b3afacddddab656dff4848c1c839362bdd8de078"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 13,
+"seed": [
+1465074225,
+2026102017,
+16,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "df1535444c8cb4c46ca0e02cf2658d4a0cb5b18701561a3619f6a3dc3cd0f1d6"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 16,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 16,
+"seed": [
+1465074225,
+12345,
+16,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "0c5cde774924eb0ff5fa564add77ffcedc675f1a5753d1ae59077bd476b06f91"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 13,
+"seed": [
+1465074225,
+2026102017,
+16,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "7f912def83b1b7bbee535c9a91f7142b703209c3d628f0ce487206d64de1a95a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 16,
+"seed": [
+1465074225,
+2026102017,
+16,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "3d9a1a1678a6e389d0e910429168942ebd70985b67df9c8d744aacf2cebeef1c"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 16,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 19,
+"seed": [
+1465074225,
+12345,
+16,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "dd44dd6365a8fee40bc9cc57a6e84ddd87a48a19df6e22e9efaed245c3a40d36"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 16,
+"seed": [
+1465074225,
+2026102017,
+16,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "7e5e9bc95ebed3ffc1d53ac19f9791ad889bdd122b15ea7edb93e325cc53d7fc"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 40,
+"seed": [
+1465074225,
+2026102017,
+33,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "d31462616edda4eb4a9c02835fbbcb90e386f028b12fb741ce5f61bdbf0f236e"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 33,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 34,
+"seed": [
+1465074225,
+12345,
+33,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "fccde7b4b73b0ba0d465a2a7cb3c83ba9f88b87cd4c1b947362d124fb4c01626"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 40,
+"seed": [
+1465074225,
+2026102017,
+33,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "b8a5d5f88aeb3c54c89edae29215738f621440a29c43ab8c72ad18bd4a082eec"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 38,
+"seed": [
+1465074225,
+2026102017,
+33,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "fbb3b092a5937b1b03f0ab5d5d509a8a95cda5d6b3d5842ed6a178f51e8a6fdc"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 33,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 36,
+"seed": [
+1465074225,
+12345,
+33,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "5d5b2ee25a2f30f94db1ac400c3bdda2158a8d9673781738295240e83d740aa6"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 38,
+"seed": [
+1465074225,
+2026102017,
+33,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "7c97985f6e8b565ba49bb56740f82f62de77fadfd825e395ede835467aa128b2"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 31,
+"seed": [
+1465074225,
+2026102017,
+33,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "674b838689f61d6f61e3bc6be8699a738c44c376e3461f68ed4e3d4a45456012"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 33,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 33,
+"seed": [
+1465074225,
+12345,
+33,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "c18df85c93650d818caa61b055dce1b71d5702ae97e73dd169367d3c5f4a4138"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 31,
+"seed": [
+1465074225,
+2026102017,
+33,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "1d57bfe1bf68339890a2606f17296435fcf96dc486089b1e457975ecbdb10b8c"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 61,
+"seed": [
+1465074225,
+2026102017,
+64,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "c18d1336e94cba300253ec5a9da9d8757352868069c77423dc8fe4245fc92662"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 64,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 68,
+"seed": [
+1465074225,
+12345,
+64,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "6abdaf6251db6267225acbb6a1257e1a086722f2ea29f01ed087411d3a1f1e34"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 61,
+"seed": [
+1465074225,
+2026102017,
+64,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "dd5bc514f31d5fe72f8c70bf5a1efeb5e4d8de78323d6110eb9eeb2377ee3b2a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 73,
+"seed": [
+1465074225,
+2026102017,
+64,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "24812e610c15278fd23e59b1e3b681d7fe65c804235ff68c9ce8b70ecff09683"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 64,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 66,
+"seed": [
+1465074225,
+12345,
+64,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "86f4f6cf8b254f1e25c53395c063f86eb23f2dd03546612ac106d3cda70e6d26"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 73,
+"seed": [
+1465074225,
+2026102017,
+64,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "94f33f3d9d8844c2e7bf830f80de8a8494ba4bd14007dea5418f9b69cb26d9b4"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 67,
+"seed": [
+1465074225,
+2026102017,
+64,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "4ada120c90937c15732e0721cd98c98953b156784c283ab1b5f62f550609e21b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 64,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 59,
+"seed": [
+1465074225,
+12345,
+64,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "4bef5644cc27cb7ed272c5fe56a7f550f623aebb0406278bd832bcfe1da02a2c"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 67,
+"seed": [
+1465074225,
+2026102017,
+64,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "faa42149fd4ed09db3ca913b3bb9fdefc1c6acf4597dd73715143fc2ee8c13ec"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 270,
+"seed": [
+1465074225,
+2026102017,
+256,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "542d6d523a8fad3a65b25fdefec6b0e650418e8a3299d1b3e1a069fa35bfdc08"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 252,
+"seed": [
+1465074225,
+12345,
+256,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "32101fa397eade564c53349d890d20cdc985c9eb16309151bfed5958b8407106"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 270,
+"seed": [
+1465074225,
+2026102017,
+256,
+3720664867,
+55350008,
+0
+],
+"edge_sha256": "dfad8ade594512e498262c2335a34dedf41030efebaac09485df427c6c731edd"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 268,
+"seed": [
+1465074225,
+2026102017,
+256,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "a26421b39d5f9330c093d9bf2923992a9ea452d9bfcbbaf0d81251e5cffb41e9"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 256,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 241,
+"seed": [
+1465074225,
+12345,
+256,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "cd4a458c7286f6bd9cba633aaf83c64130dd016d2dd680f6a60073232ef02834"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 268,
+"seed": [
+1465074225,
+2026102017,
+256,
+3720664867,
+55350008,
+1
+],
+"edge_sha256": "f60ecf89c9e83221ac103cd5549a116d7505729aba7dce4b7ffd3aaafe7b89b4"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 269,
+"seed": [
+1465074225,
+2026102017,
+256,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "b6e6b5f52c209a7d7aaf3f9c2b2763731f808ac2d4d49575fe4f63eaa83f71cc"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 256,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 253,
+"seed": [
+1465074225,
+12345,
+256,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "90ce9c3ae7aa3cfc160b667682dc7b8af9b1abc357e64ca4085509aad7c52535"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.5"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 269,
+"seed": [
+1465074225,
+2026102017,
+256,
+3720664867,
+55350008,
+5
+],
+"edge_sha256": "7f6dc2a47f0beff3ad53618c16bbac1abc3738ca23663c706441c7f0dc4cc5ce"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074225,
+2026102017,
+16,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "8c6af73aa298dbb8b20ec01c7ddf73b1dbdc516b16db1ac6998e91cce515e53e"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 16,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074225,
+12345,
+16,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "783d44c79db276b10ea64bc0ae1d6fe06589219bf34b22c01967c0c92bd1426b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 32,
+"seed": [
+1465074225,
+2026102017,
+16,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "80090ed94848c6946f03ebc4f2d268d93ab9feef9032b1d0bc1acda06d080ed0"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074225,
+2026102017,
+16,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "e219e6427bf880774fda9c7408e2dc4c704d2352d3da9e0828005d249c1dff7b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 16,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074225,
+12345,
+16,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "fabf23637d6fa776ca3277106026ccf4f73673314b3726e30f33663663f897dc"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 32,
+"seed": [
+1465074225,
+2026102017,
+16,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "0171b2575d602d233cdf1e2ab8f12a9b9c84feaf1cf0dbc9b5b8e6186a916876"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074225,
+2026102017,
+16,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "10b302785058161555612474af0a41dd153a6a25ade5c5e3b22a56f0c95789b6"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 16,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074225,
+12345,
+16,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "ee54d64b9014d0035f75fb3e5359abe1b33c7aa5572c12f55f7d206b9bc69723"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 32,
+"seed": [
+1465074225,
+2026102017,
+16,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "13639b2b664c5d8b044be207c28cce4eee7f9d4ca3a92eb3235c42864849daca"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 66,
+"seed": [
+1465074225,
+2026102017,
+33,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "c90455e8c485bd675886cb529b131a4671134f7633e7101ee6ee99363b4d6567"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 33,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 66,
+"seed": [
+1465074225,
+12345,
+33,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "dfdf7f46eb6624c8f455a077437d706ea10363078f4bbedf3cab79cee69a401b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 66,
+"seed": [
+1465074225,
+2026102017,
+33,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "2ddd04c44508092d564b72cef883a4d1a1035268db6cf8c1f43ac82deb1798d2"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 66,
+"seed": [
+1465074225,
+2026102017,
+33,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "803ae0f8d3f6bd562f517c50ef97a0d40df91972cc624c1828d2aaa441e09b40"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 33,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 66,
+"seed": [
+1465074225,
+12345,
+33,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "9af8fa294527c5395969ded148f2674ce263ada3507cde94de37f1bf71281906"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 66,
+"seed": [
+1465074225,
+2026102017,
+33,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "17c6d34add78f2d70cddd05e81043b44b01c7b8a1ce144a5a4173cd9ee93f52b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 66,
+"seed": [
+1465074225,
+2026102017,
+33,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "80dfe1a2ee889483511c41464dfe6a4e4c028ce99fd73fbf450de739ace0b8d4"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 33,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 66,
+"seed": [
+1465074225,
+12345,
+33,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "acc9fd2f7d5a88cea5de852c1247d144586fe36e4702f98b8c3fb86a7f084d0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 66,
+"seed": [
+1465074225,
+2026102017,
+33,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "f432d003eeb7ddad2f539804f8ae15422529e8cec8f8a44923e1d12d2d6efae3"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074225,
+2026102017,
+64,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "8a94e98ee012e669923202ffd189a87d06ee0b796aac6e79f5b3f82dd4c9135e"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 64,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074225,
+12345,
+64,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "ef1d38e947b4760b345bb57a86b7fb6b26cec3289cc6300c3d990b53ba7e9e1d"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 128,
+"seed": [
+1465074225,
+2026102017,
+64,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "51ec1f1cd84b038675652e188fc397fe524b33e11cd3363318a6fc65e672ce96"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074225,
+2026102017,
+64,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "a0cd225ee59bc8c4bccf4abbd9dee39ddaa1c3926170525827f14a127a3a88a6"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 64,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074225,
+12345,
+64,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "9a523fcdcdf593418defc0ccf920154abafcdef264b387b691bf3c75182dd591"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 128,
+"seed": [
+1465074225,
+2026102017,
+64,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "e1c62b1451d12f224767bc889d6bc39a77a7eef49a57ee1ddfd1b87c9a3b48ed"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074225,
+2026102017,
+64,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "875d8f4976f6b55d9c389d37767db77297e18e27d33ca58cf683ff4d3e8dd45f"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 64,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074225,
+12345,
+64,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "34bfc00b7b546c2f136759a668ae220c9c010c1f530e361bc3167f92eb20d571"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 128,
+"seed": [
+1465074225,
+2026102017,
+64,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "f185a790b74aa0cd0a8e370b9add6ffbcec3d87c855fd274a83602a1c8f6cb51"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 512,
+"seed": [
+1465074225,
+2026102017,
+256,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "9c555a8314e220e8e26aedcffc1fb26e788c8fa1594f3722afa2e904975c7643"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 512,
+"seed": [
+1465074225,
+12345,
+256,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "d29a199d0bb0177272ecf59fea50c0657f98144a7c352c10230da078cb91cddb"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 512,
+"seed": [
+1465074225,
+2026102017,
+256,
+54721782,
+1983363743,
+0
+],
+"edge_sha256": "f4b44c46a4b7bad21c909363c54b6baf01d989c9feb8a427838b860fd4479efc"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 512,
+"seed": [
+1465074225,
+2026102017,
+256,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "904b7184f0aa215b32e0e768fcf494d791ba0268338284149b0186e224e499d3"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 256,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 512,
+"seed": [
+1465074225,
+12345,
+256,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "964f67b80297468682c083a136d0352558adc541faa3a9f12d89254fe9f8e9eb"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 512,
+"seed": [
+1465074225,
+2026102017,
+256,
+54721782,
+1983363743,
+1
+],
+"edge_sha256": "6afe6a66934c57764dfb15bda4a76e236889370a015e2c4ccbb08eb0c7664fd4"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 512,
+"seed": [
+1465074225,
+2026102017,
+256,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "4f047599ce55bc84ab2d611a918e9ade5ad08c2ef06ca98cc87509998983e1db"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 256,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 512,
+"seed": [
+1465074225,
+12345,
+256,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "80b97c14c3a8623e6152d25217ccd5ec39d31fbf9cecacbfdbf2020b7cba36b2"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "1"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 512,
+"seed": [
+1465074225,
+2026102017,
+256,
+54721782,
+1983363743,
+5
+],
+"edge_sha256": "37d442b03f0031e0ba17e9f19b91798e2d6f11d245165bac5299c9e0986eac36"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 16,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+16,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 16,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+16,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 16,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 3,
+"seed": [
+1465074225,
+12345,
+16,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "77e582dd1cf19481a29d4237b16a10362f14479fd114cb92bf613503c7da3bb6"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+16,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074225,
+2026102017,
+33,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "37418efe85d4f3c5c052c50dd3218f1ca3f551d524b46c68c896bcdf173a8f5f"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 33,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+33,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 1,
+"seed": [
+1465074225,
+2026102017,
+33,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "cfc0af18b8f0d6387626b106b67d01fc4735243143fd58245f76c172c64b7d99"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 2,
+"seed": [
+1465074225,
+2026102017,
+33,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "fd3fb8d73d8333557ed231e122a75a56980cd26637e60a7d35a0a296546c4aea"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 33,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074225,
+12345,
+33,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "5e2fc59084832368bbfec465827f895d6d0e0b2fef9922b3d50a38517ee8f18b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 2,
+"seed": [
+1465074225,
+2026102017,
+33,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "d7b96e31b165affe34707ebb13059b1ce3be8fdd73261107c2c2b1bd4c706cb0"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 2,
+"seed": [
+1465074225,
+2026102017,
+33,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "3185c15588d67df06225b8f69e6df1449f7bbad363936b6db1a024035164c677"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 33,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+33,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "7eec77daf929281ac88544859a6d003b4803ebeb1e97d0a177f29a64f14f0783"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 2,
+"seed": [
+1465074225,
+2026102017,
+33,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "250659abb83a85c1bc5392bc93858933d4415257f86f9e36be9c3f7273a9e72d"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074225,
+2026102017,
+64,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "4b79e8244fff1d5bbcf3bc0cc9546d15d813bea6d15695e048e15d1ece7c417d"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 64,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+12345,
+64,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 1,
+"seed": [
+1465074225,
+2026102017,
+64,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "a2f65f52d80465937c4c88e6d30cd963acd7480cba30f9cb12ec70fdfa5f38cc"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+64,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 64,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074225,
+12345,
+64,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "16ddb60580f27be345c4eddf7da0f9e01e0d003961998f5377c85bd34862deb0"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074225,
+2026102017,
+64,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 2,
+"seed": [
+1465074225,
+2026102017,
+64,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "1b7d356f2f1fcabda999f538163dc07565060cf90557530b88103e99b78dccb8"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 64,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 3,
+"seed": [
+1465074225,
+12345,
+64,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "d1454fc5dfb9eb5f9c4d5c2212667c6c0254e23623f240c397cfcb0a1e2d888e"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 2,
+"seed": [
+1465074225,
+2026102017,
+64,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "83fa8863e629e712e9a334f7742d68e068f195943ef0ee41ea273b7d24bcf7b7"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074225,
+2026102017,
+256,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "eb50e2febf00127427f4cafb76b7da9fae2041f7a0b879f8e7f44ddf1bb20088"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 4,
+"seed": [
+1465074225,
+12345,
+256,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "a20aeb5cd7cf073478b42610ed74bab94b9bed0d912bde9970d08627785f5aa4"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 1,
+"seed": [
+1465074225,
+2026102017,
+256,
+2921530215,
+3925362225,
+0
+],
+"edge_sha256": "760713a074d88bc627af70efaa08f997742e84ff7107a7b0ddd95ffa23d37318"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 4,
+"seed": [
+1465074225,
+2026102017,
+256,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "4e46b54337e510bd430794f26df3fe2a0da9930f37f7d508719ba8556bbf2d7a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 256,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 6,
+"seed": [
+1465074225,
+12345,
+256,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "d25c5b923f175e43983222636504d5cc1c12b28e26f2eff7d97c28a08937e4d8"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 4,
+"seed": [
+1465074225,
+2026102017,
+256,
+2921530215,
+3925362225,
+1
+],
+"edge_sha256": "00372a0a35381f0708ba43aef225d0b05a9db9e3bd56830ed3add6a8fba71ae5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 5,
+"seed": [
+1465074225,
+2026102017,
+256,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "b669c2fc5841f2e5d15a494228b9d45dad890749af5b1766f0d3e91609d2605d"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 256,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 7,
+"seed": [
+1465074225,
+12345,
+256,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "376274a38b14995fc626e840fcb2d14e2f665c99ea1cd15c59bb2d6166a59e54"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.01"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 5,
+"seed": [
+1465074225,
+2026102017,
+256,
+2921530215,
+3925362225,
+5
+],
+"edge_sha256": "c9169a2dd1b3922002372dee8fb87f188c25964a608825ce41750c3526cd5acd"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 27,
+"seed": [
+1465074225,
+2026102017,
+16,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "4eeefeec184837496a6ca986a1f9fae0e7b93c6c34c52fa2b35b46fd05e7603e"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 16,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 29,
+"seed": [
+1465074225,
+12345,
+16,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "536fb4eaf7e131f874c11d3e39f3523739c247c664d9c92b26903694844e6e0d"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 27,
+"seed": [
+1465074225,
+2026102017,
+16,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "4ce5fa0a067463790b46b2ceb9d53c79d9a09188f6238678695cb8dfd858ba2f"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 30,
+"seed": [
+1465074225,
+2026102017,
+16,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "c2861e2aeac834e7c35837f94b35454e5c246e08be88238fe8cd6b92c2fe5f17"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 16,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 29,
+"seed": [
+1465074225,
+12345,
+16,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "557f19207a10ea8e8ba2e0b7409fd1bcbc17c205d047e7db143f6df468d81726"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 30,
+"seed": [
+1465074225,
+2026102017,
+16,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "d56c5dd73499e419729fbf5eee88daa45ac2eccede1754ac7eaf52e92bf4ee26"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 27,
+"seed": [
+1465074225,
+2026102017,
+16,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "4a495d9595992a5fa717ea96f8ccfce99906fd8723aced1dbdbd400d67be751b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 16,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 28,
+"seed": [
+1465074225,
+12345,
+16,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "be06167e08eaaf27b53661e4e0ddd2ce9854f63535a3fa5c7114c9679fe3fd56"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 16,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 27,
+"seed": [
+1465074225,
+2026102017,
+16,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "193885d552076f8588d71f9e98ef6e61149091c9b5507924327582d4d98e2f74"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 62,
+"seed": [
+1465074225,
+2026102017,
+33,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "7cf529e5dbe37e0d26d1b4317799dc16cbac7731409ca64b58d9acaa7c4f833f"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 33,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 58,
+"seed": [
+1465074225,
+12345,
+33,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "7df618636f473d81b33f4e1dc188954bda5d48c084b2247f7eb850fe24f4247a"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 33,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 62,
+"seed": [
+1465074225,
+2026102017,
+33,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "69e06e4553d59406393ebfdb4ec060305d918a6df43174b25facc56b02bbff63"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 61,
+"seed": [
+1465074225,
+2026102017,
+33,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "12ec103cee57e303c4b0e717e6a86f1f58ea8fddb63baaebc3986778f31144fb"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 33,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 59,
+"seed": [
+1465074225,
+12345,
+33,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "2e6d308f1c443e26ee275e54eaa2057c10cb950be78e94b76a60e2c3812b8e49"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 33,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 61,
+"seed": [
+1465074225,
+2026102017,
+33,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "d667abf5f80856ec7b6cfc4ff85933a241de9483b7f0cbe8a09a2e55259570ef"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 56,
+"seed": [
+1465074225,
+2026102017,
+33,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "0aeabdcd1cbbfe787c1c6e8d9b1733deae32db19c810886055aa72237e1441d6"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 33,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 57,
+"seed": [
+1465074225,
+12345,
+33,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "ce201d9e5dfda17e79e08e0217f61835b80d2ddcabe13a5ec8e99fa18a246c3b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 33,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 56,
+"seed": [
+1465074225,
+2026102017,
+33,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "81ea03d73834091c3fef03afced6399b015779ca33a6c377b0d8b03331543474"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 114,
+"seed": [
+1465074225,
+2026102017,
+64,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "94e54ebf7f1b69ef54e5fc78fd50c5cb90d3528180fe16a4e3d20602b5b474f4"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 64,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 120,
+"seed": [
+1465074225,
+12345,
+64,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "5b1367144440bd76704a82f0e61542482eeb6209f6b8e669e6dfe8af342b5c6d"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 114,
+"seed": [
+1465074225,
+2026102017,
+64,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "91e587c302b24393bb48445fecfa32ff4d0f7d8ee0d0d86f6bba2b9cb0c89d4f"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 115,
+"seed": [
+1465074225,
+2026102017,
+64,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "84b785d1d58910955a83f6a1900fa7bb424d396d21a8669ee756c54ddb68ddfd"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 64,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 116,
+"seed": [
+1465074225,
+12345,
+64,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "aeb4b8a79b63f499acdab56fe2298b231c467ebf1d4660aec908b402087acdcf"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 115,
+"seed": [
+1465074225,
+2026102017,
+64,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "d967f7d60e689f73ec6da2a2570517811747052f51bd5fb70b44635651f335d2"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 113,
+"seed": [
+1465074225,
+2026102017,
+64,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "b9da8c26f9b92a19d395014febbe2c305f3dc95be3cd5954fd35723e8169f048"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 64,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 115,
+"seed": [
+1465074225,
+12345,
+64,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "cb6107562c1f04d0a1d2758537c84f141394bb24ff896b2ab1081722ec5f2ac2"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 64,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 113,
+"seed": [
+1465074225,
+2026102017,
+64,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "7a66c347150688c7ccf549e7f2ea2156a1b219c96d6e7eafbe9b2c776381c707"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 463,
+"seed": [
+1465074225,
+2026102017,
+256,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "a643d7e2b6f844a2561cb80b2062c5c6626bf9819f9742a784a16475cb0b692b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 467,
+"seed": [
+1465074225,
+12345,
+256,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "6e29f26fa2e015d79858c2aca92b5cbe87cb5abcbbf3c96939703cc5afebfac5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 463,
+"seed": [
+1465074225,
+2026102017,
+256,
+516931288,
+3299300569,
+0
+],
+"edge_sha256": "f85146c693dfa9e80458220fbc4727cd6d206a6aaa478876ca8f9de322f0a391"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 456,
+"seed": [
+1465074225,
+2026102017,
+256,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "3a45ce07d734590f74b660f68ecd8098d7e038b93f2c26e53c5c8c54cc53395b"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 256,
+"g": 1,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 467,
+"seed": [
+1465074225,
+12345,
+256,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "db9e03f9e6dd86f54c91cf5440d195ba65f65b9278269e01335e13fdb7929c02"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 456,
+"seed": [
+1465074225,
+2026102017,
+256,
+516931288,
+3299300569,
+1
+],
+"edge_sha256": "8e6e6c83d64dd9724e3b12c515ce3fb0f2abbf8fb60c7ef8beb3740d706a2cd5"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 458,
+"seed": [
+1465074225,
+2026102017,
+256,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "5b11a7a7ca021c21593a5f19c98a9270c506d21ca2714b93c15787e9501852d7"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 256,
+"g": 5,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 468,
+"seed": [
+1465074225,
+12345,
+256,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "70fe2506bc810965d773f7ff90330212bbc4bf430658ecf64e31a5196449909f"
+},
+{
+"stratum": {
+"kind": "rational",
+"beta": "0.9"
+},
+"n": 256,
+"g": 5,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 458,
+"seed": [
+1465074225,
+2026102017,
+256,
+516931288,
+3299300569,
+5
+],
+"edge_sha256": "90e2a8c2a742193911489e1118f46c8a9ca32366260c101dabf5ed700f1c69af"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "1/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+16,
+1623547588,
+3208930956,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "1/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+16,
+1623547588,
+3208930956,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "1/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+64,
+1623547588,
+3208930956,
+0
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "1/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+64,
+1623547588,
+3208930956,
+1
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "1/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+12345,
+256,
+1623547588,
+3208930956,
+0
+],
+"edge_sha256": "c55bd63df647472405b25488cf0860fa9a88dad857562b8ed7273232c181da32"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "2/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+16,
+1829500091,
+3995961829,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "2/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+16,
+1829500091,
+3995961829,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "2/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+64,
+1829500091,
+3995961829,
+0
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "2/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+2026102017,
+64,
+1829500091,
+3995961829,
+1
+],
+"edge_sha256": "a112a2552828c646de0b3c4267e6d029500123078b89e878838da4dd30fe6223"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "2/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+12345,
+256,
+1829500091,
+3995961829,
+0
+],
+"edge_sha256": "3c054f9e9314668495a4ad84a87a6372d0b4f2fa9ab98bdbb74a3a4c5fa6912d"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "3/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+16,
+2931834178,
+1912038781,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "3/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+16,
+2931834178,
+1912038781,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "3/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+64,
+2931834178,
+1912038781,
+0
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "3/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+2026102017,
+64,
+2931834178,
+1912038781,
+1
+],
+"edge_sha256": "fb1d546b4639c07bbdb17865ce3ed35d1782302180db8779aa1e195449bc0bf9"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "3/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 5,
+"seed": [
+1465074227,
+12345,
+256,
+2931834178,
+1912038781,
+0
+],
+"edge_sha256": "bc329ac524f3b6624f417aa3d9924a4d6c2dfbbda2cca0d17ced2e470a6b64ab"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "4/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+16,
+3133250337,
+3433218468,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "4/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 2,
+"seed": [
+1465074227,
+2026102017,
+16,
+3133250337,
+3433218468,
+1
+],
+"edge_sha256": "7b5017c540cf111a87d82d9eef133a748c380098cbd28ccde26ed55671a45312"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "4/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 2,
+"seed": [
+1465074227,
+2026102017,
+64,
+3133250337,
+3433218468,
+0
+],
+"edge_sha256": "9b99f9917c88ee86612fd432fe280d32243c83c9da3e4169659e552dddfbadd7"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "4/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 2,
+"seed": [
+1465074227,
+2026102017,
+64,
+3133250337,
+3433218468,
+1
+],
+"edge_sha256": "63f0afa7723adbe020e859c712c6819987be0484e66f9fdf9ec3d94818798419"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "4/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 8,
+"seed": [
+1465074227,
+12345,
+256,
+3133250337,
+3433218468,
+0
+],
+"edge_sha256": "fb74cfa63edc9b8d399512d39451b811b25a934ba8c38d697a2a3bfd1e6bbd16"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "5/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+2026102017,
+16,
+2493087918,
+2581317186,
+0
+],
+"edge_sha256": "ce6e391b84f7ba74daa67241e5f401b25222ac1a7bab927024e9ba52a6b2d178"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "5/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+16,
+2493087918,
+2581317186,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "5/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 6,
+"seed": [
+1465074227,
+2026102017,
+64,
+2493087918,
+2581317186,
+0
+],
+"edge_sha256": "627283521188d32f8b3113f46bd71a395c0e0c6b61c34a51ac5e75078cbfa978"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "5/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+2026102017,
+64,
+2493087918,
+2581317186,
+1
+],
+"edge_sha256": "c8c82c7ced346be44c91ec796d9314483cda43814ed1dd76f094940fe680c0e1"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "5/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 16,
+"seed": [
+1465074227,
+12345,
+256,
+2493087918,
+2581317186,
+0
+],
+"edge_sha256": "945f7d10c8b2d66c0e54eff8528f27557e2c033446268b9d0d6bae2c664fc004"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "6/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074227,
+2026102017,
+16,
+3666241264,
+3365793751,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "6/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+2026102017,
+16,
+3666241264,
+3365793751,
+1
+],
+"edge_sha256": "0e4ed60cde1d4e04f90c4162e42d6157327b9a0252e36b988426774d7480ea20"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "6/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+2026102017,
+64,
+3666241264,
+3365793751,
+0
+],
+"edge_sha256": "98e774b4a84c3665e879a8a424818cc6237755bd093ee40fedea3605cab54ca6"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "6/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 4,
+"seed": [
+1465074227,
+2026102017,
+64,
+3666241264,
+3365793751,
+1
+],
+"edge_sha256": "7472a953ef682165b2c0e347e041504a1297a63b73e6c8b868814d76ba4a3283"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "6/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 16,
+"seed": [
+1465074227,
+12345,
+256,
+3666241264,
+3365793751,
+0
+],
+"edge_sha256": "1e90dc1d4323b88e74aad6391a749eebc728873e31db0165fcca0cdaac028e6b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "1/7"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+2026102017,
+16,
+3876384192,
+3639741023,
+0
+],
+"edge_sha256": "4ccb5274f8e5468d8ac8a432782ea425a1c6671faf9894575d75c6d2a19b6e20"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "1/7"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+2026102017,
+16,
+3876384192,
+3639741023,
+1
+],
+"edge_sha256": "9e2d526dfc73109806370aaa83611312ed8e0dbb0bb7fd1572437c62a022f926"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "1/7"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 4,
+"seed": [
+1465074227,
+2026102017,
+64,
+3876384192,
+3639741023,
+0
+],
+"edge_sha256": "5fa973d2751f36d1a1d355138b09e5c41e2f7396716d309a9a083988aedfddc5"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "1/7"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 9,
+"seed": [
+1465074227,
+2026102017,
+64,
+3876384192,
+3639741023,
+1
+],
+"edge_sha256": "ffdb495979fc86084fcbb76d12e58226e6d50830f8ce258fedf8df6b7e9d827e"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "1/7"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074227,
+12345,
+256,
+3876384192,
+3639741023,
+0
+],
+"edge_sha256": "dddb97a58863f4b9eab8be789ff4b02dbc283dbcb89e3bf505aed25cd1e56efe"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "8/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 4,
+"seed": [
+1465074227,
+2026102017,
+16,
+1767147006,
+2873097024,
+0
+],
+"edge_sha256": "201c61419e580dbe8bc9efe905932cb8904d80f8000a5beebfd1736d083bc056"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "8/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+2026102017,
+16,
+1767147006,
+2873097024,
+1
+],
+"edge_sha256": "64a1681f77928ed6faa78a8cd3cbcc831134df6f214d62de586cdfa0594c869a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "8/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 10,
+"seed": [
+1465074227,
+2026102017,
+64,
+1767147006,
+2873097024,
+0
+],
+"edge_sha256": "49c4b56716a05f7b5bda3fed8a05c8d09ede021c913376a4066bee8ddd96d126"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "8/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 13,
+"seed": [
+1465074227,
+2026102017,
+64,
+1767147006,
+2873097024,
+1
+],
+"edge_sha256": "2a48fd5c5dc94dfec32a4e39e5d02981f29594124eed0a33bc96160f40903895"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "8/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 28,
+"seed": [
+1465074227,
+12345,
+256,
+1767147006,
+2873097024,
+0
+],
+"edge_sha256": "ab0528300137d07682eb92f3cef0e24dc03267bf239335a47490747dc50466ac"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "9/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 5,
+"seed": [
+1465074227,
+2026102017,
+16,
+2460688661,
+1234101675,
+0
+],
+"edge_sha256": "90a328e0ee64cb9c4978fda9151ac54245638773dd92fd7eaa58af3f9ce771fb"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "9/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074227,
+2026102017,
+16,
+2460688661,
+1234101675,
+1
+],
+"edge_sha256": "9786e002e75d65a09e450790e23ac2e066729d03cd4d7847aeb160867066e4f8"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "9/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 13,
+"seed": [
+1465074227,
+2026102017,
+64,
+2460688661,
+1234101675,
+0
+],
+"edge_sha256": "0ecf2fce92acf09cc735138517da568df28b413459de310d884231872f935ed6"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "9/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 7,
+"seed": [
+1465074227,
+2026102017,
+64,
+2460688661,
+1234101675,
+1
+],
+"edge_sha256": "bb534ac3aee1beba4776286aa1daf878c6b4ab51641fca84da63ca1345255e26"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "9/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 36,
+"seed": [
+1465074227,
+12345,
+256,
+2460688661,
+1234101675,
+0
+],
+"edge_sha256": "173e5a39717377a220dcb9babd43d0dc5346c3693121f15e958ca459926e2c76"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "10/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 3,
+"seed": [
+1465074227,
+2026102017,
+16,
+439771685,
+3334581317,
+0
+],
+"edge_sha256": "c8f65f03b98633e8ecb4c50d6de20ef93a328137670eefe594016013edb5e9bc"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "10/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 4,
+"seed": [
+1465074227,
+2026102017,
+16,
+439771685,
+3334581317,
+1
+],
+"edge_sha256": "443d24950a0ec5be31ede55c39ac44972f3cc494cf86b5f865988c6ecaf87e2f"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "10/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 17,
+"seed": [
+1465074227,
+2026102017,
+64,
+439771685,
+3334581317,
+0
+],
+"edge_sha256": "920951ab356a732d67cdce9c834c2c4c7fe79d88a0a134dd2c3a5364dbd2c78a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "10/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 16,
+"seed": [
+1465074227,
+2026102017,
+64,
+439771685,
+3334581317,
+1
+],
+"edge_sha256": "012ef57ed341141e0ba1b81cd9841dc1128f5da3bde518e74b214b1d82957d63"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "10/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 51,
+"seed": [
+1465074227,
+12345,
+256,
+439771685,
+3334581317,
+0
+],
+"edge_sha256": "a253e311da1ef5c5127003ffcd93da52561745d017b475239c5fd7966b998320"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "11/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 3,
+"seed": [
+1465074227,
+2026102017,
+16,
+1969286244,
+384063955,
+0
+],
+"edge_sha256": "09ded27858d25436b5c2b41253cd82e8a6d2988f58acc81de3cb514748da03e7"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "11/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 3,
+"seed": [
+1465074227,
+2026102017,
+16,
+1969286244,
+384063955,
+1
+],
+"edge_sha256": "17e263231ae0f3cbc80ab1ebf0394302b960eb88c171b5bd1a421bc940313eac"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "11/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 22,
+"seed": [
+1465074227,
+2026102017,
+64,
+1969286244,
+384063955,
+0
+],
+"edge_sha256": "6b438354a7188e5da1cdb2a680322e39424cb07c5628b0328763ab1cbb113b33"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "11/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 15,
+"seed": [
+1465074227,
+2026102017,
+64,
+1969286244,
+384063955,
+1
+],
+"edge_sha256": "81ac9ea2497fd232086d1e9e1c7c1b0e0ec1d36e8d58fa8c9b28533ff3f62ef9"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "11/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 67,
+"seed": [
+1465074227,
+12345,
+256,
+1969286244,
+384063955,
+0
+],
+"edge_sha256": "7cce52f1f2b93b749ece872e23aebe35366d79b4514f1ac63f5de484d3cc337b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "12/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 4,
+"seed": [
+1465074227,
+2026102017,
+16,
+918243921,
+3256821214,
+0
+],
+"edge_sha256": "b9747abf339901d47ebe19cd4b90152da76b5a393d7ffc90756db99cad7d5674"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "12/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 5,
+"seed": [
+1465074227,
+2026102017,
+16,
+918243921,
+3256821214,
+1
+],
+"edge_sha256": "02ed5f174304d7495245974b7c3a2cd311a9c08cc42ec860ffc530896152c9d5"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "12/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 23,
+"seed": [
+1465074227,
+2026102017,
+64,
+918243921,
+3256821214,
+0
+],
+"edge_sha256": "9855c921aa656e2ae03e2cb3164d8c3a26bbef5c41f0096afeaa112ab65a6da4"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "12/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 28,
+"seed": [
+1465074227,
+2026102017,
+64,
+918243921,
+3256821214,
+1
+],
+"edge_sha256": "8fa329b452715ba7cfcff15eac3a50d49e333b4f5cbc81837eb1d304005abf1f"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "12/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 77,
+"seed": [
+1465074227,
+12345,
+256,
+918243921,
+3256821214,
+0
+],
+"edge_sha256": "efbda83c9804698f11709513b2fcd03af8f788ad92b1de72e3c549328986a45e"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "13/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 7,
+"seed": [
+1465074227,
+2026102017,
+16,
+1933191946,
+2094401805,
+0
+],
+"edge_sha256": "b2fe4bbeeba83ab22b55ed700bbe97e99bc179541d95f2eb6a59119886d1178a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "13/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 2,
+"seed": [
+1465074227,
+2026102017,
+16,
+1933191946,
+2094401805,
+1
+],
+"edge_sha256": "29accd4a11838a43195fcbfc543579415faf96de597aa68c16effeccaf9be341"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "13/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 19,
+"seed": [
+1465074227,
+2026102017,
+64,
+1933191946,
+2094401805,
+0
+],
+"edge_sha256": "1e2dc0c5d4bf074585737e6a59c3baffdc4dcb21d4ccda3b88cbfab9e3e76757"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "13/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 15,
+"seed": [
+1465074227,
+2026102017,
+64,
+1933191946,
+2094401805,
+1
+],
+"edge_sha256": "b2b87af650962504ace9ff8f1a4ade2a09eed9f049c373926d03b146a7e7d796"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "13/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 74,
+"seed": [
+1465074227,
+12345,
+256,
+1933191946,
+2094401805,
+0
+],
+"edge_sha256": "48beb8415f27b18c3dda38c35422dc681c80374299ad0cd8a832d64b4881b372"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "2/7"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 8,
+"seed": [
+1465074227,
+2026102017,
+16,
+3391259685,
+3623145414,
+0
+],
+"edge_sha256": "fa20358f11959bb865a904da3e6e879cf8ff0b279da1b73f4cab5c44b5810b2e"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "2/7"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 4,
+"seed": [
+1465074227,
+2026102017,
+16,
+3391259685,
+3623145414,
+1
+],
+"edge_sha256": "ab4873778b54eb909db37dd6b36d894d9f7f12be121be96e68691a461ef251cf"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "2/7"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 26,
+"seed": [
+1465074227,
+2026102017,
+64,
+3391259685,
+3623145414,
+0
+],
+"edge_sha256": "eb05ac9217850f9bb3f6c03b4284d493f1ca6fc030255740279892ee1911510c"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "2/7"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 25,
+"seed": [
+1465074227,
+2026102017,
+64,
+3391259685,
+3623145414,
+1
+],
+"edge_sha256": "636b7ee8d5ff369fcddf5f62d35aca2fcd90fc7cb0a2b8dbaae0c84815e4d356"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "2/7"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 110,
+"seed": [
+1465074227,
+12345,
+256,
+3391259685,
+3623145414,
+0
+],
+"edge_sha256": "83f84dc5a5f582a2aee964bc0f403d7dbb26f5cb15346d7df06fdd2082b31d26"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "15/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 6,
+"seed": [
+1465074227,
+2026102017,
+16,
+2819711185,
+253841240,
+0
+],
+"edge_sha256": "1b87a8e5ad8468806efc42b316c7d5b5e431acbf001d7d316928c3b97100d836"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "15/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 11,
+"seed": [
+1465074227,
+2026102017,
+16,
+2819711185,
+253841240,
+1
+],
+"edge_sha256": "90695c585f3eaf55e17ea85e63593b0e37d2edc30cf65f86726d9e586e4fb340"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "15/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 38,
+"seed": [
+1465074227,
+2026102017,
+64,
+2819711185,
+253841240,
+0
+],
+"edge_sha256": "d8e71e95edfb61cc51d0ec6478a002fac1192f1827a1c3bf5ee627a2539d8981"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "15/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 21,
+"seed": [
+1465074227,
+2026102017,
+64,
+2819711185,
+253841240,
+1
+],
+"edge_sha256": "8cf0ff786f3ce36e45a5f890b189d35f97900588726ba713f11390ce0907ebc7"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "15/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 104,
+"seed": [
+1465074227,
+12345,
+256,
+2819711185,
+253841240,
+0
+],
+"edge_sha256": "ec6237b13e4fc61c109e07b7c77140c278c4501241d79bd8b02952c8a1058c5e"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "16/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 5,
+"seed": [
+1465074227,
+2026102017,
+16,
+561341597,
+2758753601,
+0
+],
+"edge_sha256": "06ed6d8dee95a5f68bbbb5fb94a48fc2bdc43afd7b8c4cf08214b2fff6207c96"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "16/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 7,
+"seed": [
+1465074227,
+2026102017,
+16,
+561341597,
+2758753601,
+1
+],
+"edge_sha256": "8acbae4c44bab318ef7b7168a12a5a759e20fcef816ec54bdfb49f081b030715"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "16/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 36,
+"seed": [
+1465074227,
+2026102017,
+64,
+561341597,
+2758753601,
+0
+],
+"edge_sha256": "e741f6e6e86ab21f31d10f566311797ec0c288ae6f0aa3c233f91af784aea8e7"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "16/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 35,
+"seed": [
+1465074227,
+2026102017,
+64,
+561341597,
+2758753601,
+1
+],
+"edge_sha256": "abdee001306da30a939fe25244613366c038940590e0358aa6f72292c39886ca"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "16/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 113,
+"seed": [
+1465074227,
+12345,
+256,
+561341597,
+2758753601,
+0
+],
+"edge_sha256": "ae1e3517231b26ab483af30cd2ba61ff129d516e501180372df53e2fc024fd6e"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "17/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 5,
+"seed": [
+1465074227,
+2026102017,
+16,
+3487054015,
+2849481288,
+0
+],
+"edge_sha256": "51967959443db0bc850a5c99f1527eb81ee1c38ccc6dabc1069e6b8ff3fc5b20"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "17/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 10,
+"seed": [
+1465074227,
+2026102017,
+16,
+3487054015,
+2849481288,
+1
+],
+"edge_sha256": "90c4b2ef5e8bbf528abf5676f8574ebc538663e64c8f97030477d16c43f5c92d"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "17/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 28,
+"seed": [
+1465074227,
+2026102017,
+64,
+3487054015,
+2849481288,
+0
+],
+"edge_sha256": "0add86b0cf9d1065c63e38f7c0b874bc6fc03a6e07322d5c59167ab25cf5d9a5"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "17/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 43,
+"seed": [
+1465074227,
+2026102017,
+64,
+3487054015,
+2849481288,
+1
+],
+"edge_sha256": "a7db9f42474fa401e197329559fd888c21e221dc15d1cce4e72905e8fc493926"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "17/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 129,
+"seed": [
+1465074227,
+12345,
+256,
+3487054015,
+2849481288,
+0
+],
+"edge_sha256": "661af02185d73a0ecc99d48a80e37ac78f1de0153b691fa0250f226d2561bbc4"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "18/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 10,
+"seed": [
+1465074227,
+2026102017,
+16,
+1809302254,
+2696307763,
+0
+],
+"edge_sha256": "00f9e7482ac6a51cb93aa525fd2590c3c8f5e9b904cd16e5844cf26855b5cca9"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "18/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 6,
+"seed": [
+1465074227,
+2026102017,
+16,
+1809302254,
+2696307763,
+1
+],
+"edge_sha256": "18a317e77f78248cbb760f4a4384ee5651526420805c77a67089db6e9183b5de"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "18/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 42,
+"seed": [
+1465074227,
+2026102017,
+64,
+1809302254,
+2696307763,
+0
+],
+"edge_sha256": "c176323a67925c85ded392f43a47b809442b241ad7c44699b0fd6f7642bc91de"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "18/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 35,
+"seed": [
+1465074227,
+2026102017,
+64,
+1809302254,
+2696307763,
+1
+],
+"edge_sha256": "458467f04b647a82b82d44e6d729b8d760930b29b7c4fff1b33a9ffb66edbf4e"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "18/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 161,
+"seed": [
+1465074227,
+12345,
+256,
+1809302254,
+2696307763,
+0
+],
+"edge_sha256": "94fe690109878b6e6587d2c5bfdf68fd952fbc50fb9fea3411c5d0e6c4478e03"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "19/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 7,
+"seed": [
+1465074227,
+2026102017,
+16,
+2496120266,
+1463332796,
+0
+],
+"edge_sha256": "78afcf4a1e5d1bb817f0b0b856b6838e9123a01b40ddbd2c03f954089040ecdd"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "19/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 11,
+"seed": [
+1465074227,
+2026102017,
+16,
+2496120266,
+1463332796,
+1
+],
+"edge_sha256": "4760eb9fd9a0eb4412830976f50c6f3692b0a86d6222027473273fb2b3b0b823"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "19/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 55,
+"seed": [
+1465074227,
+2026102017,
+64,
+2496120266,
+1463332796,
+0
+],
+"edge_sha256": "1c6da1511facd00a6e60c16d0aa02eafdd7263fd8112f39a6cf9c5463c0075e0"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "19/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 54,
+"seed": [
+1465074227,
+2026102017,
+64,
+2496120266,
+1463332796,
+1
+],
+"edge_sha256": "b6a981bd0cd75ac53ec821599560be39b51a004c1e848e498fb3e9c2c120194c"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "19/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 160,
+"seed": [
+1465074227,
+12345,
+256,
+2496120266,
+1463332796,
+0
+],
+"edge_sha256": "1938c17745c1ff175b1aee2927ecf036bbb1c3c176d32a5560274da0b9312789"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "20/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 10,
+"seed": [
+1465074227,
+2026102017,
+16,
+3966943837,
+3079944909,
+0
+],
+"edge_sha256": "62192ad7900020560552fdf72ee6230fc74b3d5702d8b3b20082e696ec5400a8"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "20/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 15,
+"seed": [
+1465074227,
+2026102017,
+16,
+3966943837,
+3079944909,
+1
+],
+"edge_sha256": "e57c55feee3830748b9e4ae689e759939e651ec5b4cb2f3f72949b6342767988"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "20/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 54,
+"seed": [
+1465074227,
+2026102017,
+64,
+3966943837,
+3079944909,
+0
+],
+"edge_sha256": "55b9dba2c7dcda4ca1d78007f23b97e1deaea3da836905073cef6f35dcc35ce2"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "20/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 48,
+"seed": [
+1465074227,
+2026102017,
+64,
+3966943837,
+3079944909,
+1
+],
+"edge_sha256": "06ce622e6929530f17af54916d9b5cd29a01b5afbada5ef472bb156b958c28a3"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "20/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 211,
+"seed": [
+1465074227,
+12345,
+256,
+3966943837,
+3079944909,
+0
+],
+"edge_sha256": "9a40d7240a9db969667396495be031ca9ca36b8f8c56708996aec2b73c803b16"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "3/7"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 12,
+"seed": [
+1465074227,
+2026102017,
+16,
+2430984849,
+2925889671,
+0
+],
+"edge_sha256": "3f1b77abd0c7bee9182b7e00bc4d8ab7f4a4d22fedc13d3201a383141075d3bb"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "3/7"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 13,
+"seed": [
+1465074227,
+2026102017,
+16,
+2430984849,
+2925889671,
+1
+],
+"edge_sha256": "5791c5d86393072ce212c476498b79c4cb12b5c4a582e52311eca55e8c6784b7"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "3/7"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 45,
+"seed": [
+1465074227,
+2026102017,
+64,
+2430984849,
+2925889671,
+0
+],
+"edge_sha256": "88f686a999cfecf449db99ee9e33fe79d965c5215c5ff4835f776902f1dd780b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "3/7"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 46,
+"seed": [
+1465074227,
+2026102017,
+64,
+2430984849,
+2925889671,
+1
+],
+"edge_sha256": "357067ce8f6b2d6c716f8bd788fc10c9a00e0ddd0a2f5e0a7505baed513a53df"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "3/7"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 202,
+"seed": [
+1465074227,
+12345,
+256,
+2430984849,
+2925889671,
+0
+],
+"edge_sha256": "06a8ff76eb0a6592807cdd11c8a9e03481942b3494a6853d824dee76e7fef59f"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "22/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 13,
+"seed": [
+1465074227,
+2026102017,
+16,
+3051302412,
+4060390819,
+0
+],
+"edge_sha256": "9eed63fbd5471ef2e90f3554cd05176dba7bd92130332ae694ca272fdfb23db1"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "22/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 18,
+"seed": [
+1465074227,
+2026102017,
+16,
+3051302412,
+4060390819,
+1
+],
+"edge_sha256": "14fe9640dba137e645a6af87a399a1dda1611d1adf9d8049780b0c9a653fff6b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "22/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 49,
+"seed": [
+1465074227,
+2026102017,
+64,
+3051302412,
+4060390819,
+0
+],
+"edge_sha256": "d55dbb601d66caf231f1ce3d49e13cd1cbae789a6c61c9755df8694bd9e30468"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "22/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 53,
+"seed": [
+1465074227,
+2026102017,
+64,
+3051302412,
+4060390819,
+1
+],
+"edge_sha256": "f79b24a0cbdd0300792de67bdb2624ecb028168b6eabaada1a0fbc693c80b291"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "22/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 230,
+"seed": [
+1465074227,
+12345,
+256,
+3051302412,
+4060390819,
+0
+],
+"edge_sha256": "477fa4d8d537a5ccc57348b06981621f80518f474862f72460076727e204671f"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "23/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 22,
+"seed": [
+1465074227,
+2026102017,
+16,
+592135237,
+294704549,
+0
+],
+"edge_sha256": "e65291e2b900e005e272a38237d2018d6076a9cedead91f778076b3e2ff454e3"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "23/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 11,
+"seed": [
+1465074227,
+2026102017,
+16,
+592135237,
+294704549,
+1
+],
+"edge_sha256": "299dee5a01b96b3c109ac5f2ab8b3df4fe67cfbef22c2030a3297dca8e2be27c"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "23/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 50,
+"seed": [
+1465074227,
+2026102017,
+64,
+592135237,
+294704549,
+0
+],
+"edge_sha256": "faa1e59a90c1c904617b20cde6ce0d2581a7a9a48cad14436ebba65e33987cb5"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "23/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 51,
+"seed": [
+1465074227,
+2026102017,
+64,
+592135237,
+294704549,
+1
+],
+"edge_sha256": "4ce79266f870314339331fd7b6a8cf384381861a72544b5a26ef9afe3903afa1"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "23/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 242,
+"seed": [
+1465074227,
+12345,
+256,
+592135237,
+294704549,
+0
+],
+"edge_sha256": "e84a3474fc3a16b7d53618469edc0a005f3ff99a82a1178af1b6311dc7ec76d7"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "24/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 11,
+"seed": [
+1465074227,
+2026102017,
+16,
+1718422313,
+353856809,
+0
+],
+"edge_sha256": "66c37d4b931c85ede55b098e296a8b55b5f5de4b45dad88a8ead78a0a7b45145"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "24/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 21,
+"seed": [
+1465074227,
+2026102017,
+16,
+1718422313,
+353856809,
+1
+],
+"edge_sha256": "8d140c764480a5dd42c9e4186c7ca2256430fc5406d97a9f7e6ce5d6e42566ef"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "24/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 70,
+"seed": [
+1465074227,
+2026102017,
+64,
+1718422313,
+353856809,
+0
+],
+"edge_sha256": "8b69331cd1e64427a33fa3636f2540c11bdaf70cffccf9505bfd2f0f1e2b068d"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "24/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 61,
+"seed": [
+1465074227,
+2026102017,
+64,
+1718422313,
+353856809,
+1
+],
+"edge_sha256": "b1d6d231814e1ac92325a48455e2489bd6a1825ad5b0913da7bbf67bfa1c6a54"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "24/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 271,
+"seed": [
+1465074227,
+12345,
+256,
+1718422313,
+353856809,
+0
+],
+"edge_sha256": "0ca8fa623de56269d711d21464fe259b79a239b315f2106ae054fc3886d134d6"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "25/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 13,
+"seed": [
+1465074227,
+2026102017,
+16,
+2625274083,
+740892558,
+0
+],
+"edge_sha256": "96998d10d7a72f0cdb50d33469fcf0564f78faf05ce74d6eafae5899fd5ceb9e"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "25/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 14,
+"seed": [
+1465074227,
+2026102017,
+16,
+2625274083,
+740892558,
+1
+],
+"edge_sha256": "9d2d332ed5f4d7a16f1d6aaa4ed703bae6c552e82c4bfd4b2aa979f26f6f3001"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "25/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 59,
+"seed": [
+1465074227,
+2026102017,
+64,
+2625274083,
+740892558,
+0
+],
+"edge_sha256": "82896a314992bb207329c0c07c5e0dc8a550568eb369b54d6b5654bcd0d45834"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "25/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 59,
+"seed": [
+1465074227,
+2026102017,
+64,
+2625274083,
+740892558,
+1
+],
+"edge_sha256": "eb31a98910341c0223026c67c8c9db96221d44a299e2ac695b17fdd2c556117d"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "25/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 252,
+"seed": [
+1465074227,
+12345,
+256,
+2625274083,
+740892558,
+0
+],
+"edge_sha256": "c19d35403ce8ccadf6352d029cd771002b2423792d86c21b644d99665a61358f"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "26/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 22,
+"seed": [
+1465074227,
+2026102017,
+16,
+2990021497,
+2205006666,
+0
+],
+"edge_sha256": "50917c903d570ab1c37ea58483d88c296eba22eaa2b564e4aa14fbf96a85c107"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "26/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 20,
+"seed": [
+1465074227,
+2026102017,
+16,
+2990021497,
+2205006666,
+1
+],
+"edge_sha256": "c1719c9cbf810e36cd4cb68128f9e16bb284d3c8063afa777dc83986c1ff65e8"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "26/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 67,
+"seed": [
+1465074227,
+2026102017,
+64,
+2990021497,
+2205006666,
+0
+],
+"edge_sha256": "3a5a02705cf2430723a0f8fd76132472dd27497262782b02a02b3dc39c9f1b32"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "26/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 80,
+"seed": [
+1465074227,
+2026102017,
+64,
+2990021497,
+2205006666,
+1
+],
+"edge_sha256": "5c88fafd1a5a32656bdce0ef13c048e288887952018ce9857a8133aa56061ef1"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "26/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 281,
+"seed": [
+1465074227,
+12345,
+256,
+2990021497,
+2205006666,
+0
+],
+"edge_sha256": "dcefd2b2b540ef8d67d50bed6aec838b0aa02694b6f6f4005b4acef526c1a920"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "27/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 15,
+"seed": [
+1465074227,
+2026102017,
+16,
+1084930826,
+1739546684,
+0
+],
+"edge_sha256": "7e09771474bf1a8822cb482d924970edeba7d4bc6fa6fbd92cb6e46bd1ec1111"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "27/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 15,
+"seed": [
+1465074227,
+2026102017,
+16,
+1084930826,
+1739546684,
+1
+],
+"edge_sha256": "1120abd3b6d5a9ae432c8bf9fd06f52abc32ced74bed32a5614c2e304b1c828f"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "27/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 69,
+"seed": [
+1465074227,
+2026102017,
+64,
+1084930826,
+1739546684,
+0
+],
+"edge_sha256": "1dfb9bf12fa651446412ba49451f523e1a91b3645803e642806c515781f89165"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "27/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 76,
+"seed": [
+1465074227,
+2026102017,
+64,
+1084930826,
+1739546684,
+1
+],
+"edge_sha256": "fe5b6603299dba29f9be069e354398e26f94bb72fc774fabdfa90209453e8483"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "27/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 277,
+"seed": [
+1465074227,
+12345,
+256,
+1084930826,
+1739546684,
+0
+],
+"edge_sha256": "50d66da89b1b9336fac16d890b6455f6bc8d2a6cc85dbaa76fae8d44a50f949b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "4/7"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 22,
+"seed": [
+1465074227,
+2026102017,
+16,
+1132169499,
+4122680540,
+0
+],
+"edge_sha256": "8d5e1f377382b28b0f6296ceca8239d90bfc68c762de8dd58caada4de6fd85e5"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "4/7"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 21,
+"seed": [
+1465074227,
+2026102017,
+16,
+1132169499,
+4122680540,
+1
+],
+"edge_sha256": "fbd69b76d4b303d697b7c3203d475d932b3b70e172b8441723d283aecd0c96d7"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "4/7"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 75,
+"seed": [
+1465074227,
+2026102017,
+64,
+1132169499,
+4122680540,
+0
+],
+"edge_sha256": "3dc30eab4565ef5363e59aa2c64bb196b6c056639bcc8678bfd635bccc08eaaf"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "4/7"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 77,
+"seed": [
+1465074227,
+2026102017,
+64,
+1132169499,
+4122680540,
+1
+],
+"edge_sha256": "6d94fc19160018a35cc14b38baa77de5f0c0f6dce93ac12b23a805064620cd48"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "4/7"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 307,
+"seed": [
+1465074227,
+12345,
+256,
+1132169499,
+4122680540,
+0
+],
+"edge_sha256": "0f188ef0f0fe172bc4e73191e44b7eb6bb2f622675dd2c3a94c6fa00007afe5c"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "29/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 17,
+"seed": [
+1465074227,
+2026102017,
+16,
+3095839963,
+1599502607,
+0
+],
+"edge_sha256": "aff45d781ba8f70173fe9751acb52153e86a422334956d66401e22263c28e907"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "29/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 21,
+"seed": [
+1465074227,
+2026102017,
+16,
+3095839963,
+1599502607,
+1
+],
+"edge_sha256": "a0ce6fe8499356380d706ac80460eb6955bf783afdb0c0b7e44f1e76445f97fc"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "29/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 84,
+"seed": [
+1465074227,
+2026102017,
+64,
+3095839963,
+1599502607,
+0
+],
+"edge_sha256": "b72eebb180b82f8182bf893fe0924b3d37ac13ffef80b8762f4e89b7045911fc"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "29/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 86,
+"seed": [
+1465074227,
+2026102017,
+64,
+3095839963,
+1599502607,
+1
+],
+"edge_sha256": "efff958ebbbef684c24a4719d78c01803c13f8aa5f4c34d47d5224d8f48737c6"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "29/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 321,
+"seed": [
+1465074227,
+12345,
+256,
+3095839963,
+1599502607,
+0
+],
+"edge_sha256": "08ae22c5f0fa3ae2a7e05d43ef9ac02c46467443c1cb274d0b7f05701ccb7be8"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "30/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 19,
+"seed": [
+1465074227,
+2026102017,
+16,
+3608617253,
+2630459491,
+0
+],
+"edge_sha256": "ff1745b7460d7b242c917384f95e9f9ddaa197fef6cc5d42c57ba67fe16b724e"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "30/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 26,
+"seed": [
+1465074227,
+2026102017,
+16,
+3608617253,
+2630459491,
+1
+],
+"edge_sha256": "eb833e692b93c2fcfcaf094468407f14d4fc7fa2d661ec8c6ad0008482fbee39"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "30/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 85,
+"seed": [
+1465074227,
+2026102017,
+64,
+3608617253,
+2630459491,
+0
+],
+"edge_sha256": "3615287a21aa1f5548bd38b15df7301144c5922a623a59f18cde73558110a0d2"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "30/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 86,
+"seed": [
+1465074227,
+2026102017,
+64,
+3608617253,
+2630459491,
+1
+],
+"edge_sha256": "da6511349d98c7566ce10c6d198e7f5a2d85409a5ef4637d7e5f4331d638a1a9"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "30/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 352,
+"seed": [
+1465074227,
+12345,
+256,
+3608617253,
+2630459491,
+0
+],
+"edge_sha256": "b2f19160c53d79e23d53e4a4427e9cdaf5cd00edc6187aed626af85709e0a69e"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "31/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 21,
+"seed": [
+1465074227,
+2026102017,
+16,
+1446248614,
+441766552,
+0
+],
+"edge_sha256": "cde85c20d19651ee6ec8b546a17decc70e56698135107663515d4cc08e2dfc5b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "31/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 22,
+"seed": [
+1465074227,
+2026102017,
+16,
+1446248614,
+441766552,
+1
+],
+"edge_sha256": "92452e0d7315a8e75c7ef5b8d03fc115fcf1ff32b3c46b63110cb287c28dd283"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "31/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 95,
+"seed": [
+1465074227,
+2026102017,
+64,
+1446248614,
+441766552,
+0
+],
+"edge_sha256": "82e4609aa44928c92732bdb6054cf2b5230d9f9c14cbcebbf6b89efcfc6936f9"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "31/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 76,
+"seed": [
+1465074227,
+2026102017,
+64,
+1446248614,
+441766552,
+1
+],
+"edge_sha256": "6190eabb00089912c74eba7f186b904412306022909fafaa42d1acdf1e9b94a3"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "31/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 360,
+"seed": [
+1465074227,
+12345,
+256,
+1446248614,
+441766552,
+0
+],
+"edge_sha256": "20065ec3a962fe99b357117888e231385a5e23ab6206eb09dbc24e25e7ac74f4"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "32/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 25,
+"seed": [
+1465074227,
+2026102017,
+16,
+2382328111,
+2878011550,
+0
+],
+"edge_sha256": "60ed658e69ff50298a69f783ee21e52cc46a410106aaac40e13a924f449b06f4"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "32/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 23,
+"seed": [
+1465074227,
+2026102017,
+16,
+2382328111,
+2878011550,
+1
+],
+"edge_sha256": "123e52b2c722a67d5b08d38f6c678c639b6248eea7a3a889d678ed6f56d14a78"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "32/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 99,
+"seed": [
+1465074227,
+2026102017,
+64,
+2382328111,
+2878011550,
+0
+],
+"edge_sha256": "74261da7d9790170ac67aef093767cbcce019c023f70282088854a0af3b34aae"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "32/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 93,
+"seed": [
+1465074227,
+2026102017,
+64,
+2382328111,
+2878011550,
+1
+],
+"edge_sha256": "64c044f53dfd1a2caac5a601ed498166f4a201e5873b585492e4e69b891aa5d8"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "32/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 387,
+"seed": [
+1465074227,
+12345,
+256,
+2382328111,
+2878011550,
+0
+],
+"edge_sha256": "a3170969e73e54376ab1edc975886dc050ef143ba8735b48252a56fc521d5030"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "33/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 25,
+"seed": [
+1465074227,
+2026102017,
+16,
+2630184899,
+1393960402,
+0
+],
+"edge_sha256": "4a4c7ecee1e738388c7c6218d9193e5d1cbf6b2cf6c6fc1556bdb1adffbee6e9"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "33/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 29,
+"seed": [
+1465074227,
+2026102017,
+16,
+2630184899,
+1393960402,
+1
+],
+"edge_sha256": "32221b4b4885dafcdae6b03ecd3ff10ca2bbe86e12b3622df1c4b42ec1e98e93"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "33/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 94,
+"seed": [
+1465074227,
+2026102017,
+64,
+2630184899,
+1393960402,
+0
+],
+"edge_sha256": "f7d2b10cb35be6417cceba2bbe4c70c0eadf1d70b1a99c914f01031a7de156ba"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "33/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 98,
+"seed": [
+1465074227,
+2026102017,
+64,
+2630184899,
+1393960402,
+1
+],
+"edge_sha256": "5258092093c407b595d42b875dd68ac6b282819435aa5349c9b090fe7e122b29"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "33/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 356,
+"seed": [
+1465074227,
+12345,
+256,
+2630184899,
+1393960402,
+0
+],
+"edge_sha256": "742dc72244ac932671c16b88b7928914dfbb5fd9ac42a9207c5741f04ddf46ce"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "34/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 28,
+"seed": [
+1465074227,
+2026102017,
+16,
+3176963159,
+1779385193,
+0
+],
+"edge_sha256": "fd38643a60c746010c529686d928cc938b8bf0a01ac5c2a6d0a52ecc5b82060f"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "34/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 20,
+"seed": [
+1465074227,
+2026102017,
+16,
+3176963159,
+1779385193,
+1
+],
+"edge_sha256": "108beb31e7a6991326b5b8e05215c1e24d8cc1a4e84a3c7710f065ccfec7bea3"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "34/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 97,
+"seed": [
+1465074227,
+2026102017,
+64,
+3176963159,
+1779385193,
+0
+],
+"edge_sha256": "ad51847bddb783fa4d217f91898ecabf11327f1c00cdc33d3afab4b8ca8afa2c"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "34/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 107,
+"seed": [
+1465074227,
+2026102017,
+64,
+3176963159,
+1779385193,
+1
+],
+"edge_sha256": "ed23e2491715d295c182dfad376ebcfec9de90833010bb70666886fc9319ad22"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "34/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 393,
+"seed": [
+1465074227,
+12345,
+256,
+3176963159,
+1779385193,
+0
+],
+"edge_sha256": "3fce273a279e59b4b60300107c6006f567458b7f1e3fb78f6648bd65933c4681"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "5/7"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 24,
+"seed": [
+1465074227,
+2026102017,
+16,
+3757498886,
+4272286429,
+0
+],
+"edge_sha256": "21e7d321782ca65c4443e5aae2c592fe669a333d6bf3cdf565d34d4b801c7171"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "5/7"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 27,
+"seed": [
+1465074227,
+2026102017,
+16,
+3757498886,
+4272286429,
+1
+],
+"edge_sha256": "a49eb1cc5fae9f8695ee4563f5e96bcc0e212d82e30c3c6e7c31cfa2bb2ef990"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "5/7"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 101,
+"seed": [
+1465074227,
+2026102017,
+64,
+3757498886,
+4272286429,
+0
+],
+"edge_sha256": "e66122dcfe4989fa52c09ad46ce044db549f7ab10d78419b7441660650405671"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "5/7"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 103,
+"seed": [
+1465074227,
+2026102017,
+64,
+3757498886,
+4272286429,
+1
+],
+"edge_sha256": "aac9f4736428a8dea405e87b99f40dfc8f78b3fadfd4669703a0bcd1f7fa8e35"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "5/7"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 428,
+"seed": [
+1465074227,
+12345,
+256,
+3757498886,
+4272286429,
+0
+],
+"edge_sha256": "b1dcd97df577792222909186b6deb07fe163f7fb83a9ffa2929059f373f937c3"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "36/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 25,
+"seed": [
+1465074227,
+2026102017,
+16,
+1366220562,
+3284548487,
+0
+],
+"edge_sha256": "13ef730861e0c90edfb6085da7ca5e0a7ffdad9a2d7cb1435189b27246f24c90"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "36/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 29,
+"seed": [
+1465074227,
+2026102017,
+16,
+1366220562,
+3284548487,
+1
+],
+"edge_sha256": "e539cc8ddc64345648446425304306e057bbf288a2e12707378c444d4334d9c7"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "36/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 112,
+"seed": [
+1465074227,
+2026102017,
+64,
+1366220562,
+3284548487,
+0
+],
+"edge_sha256": "2efffef568c532a801f159dd05edd01af188af1bca1433f5ed07afa0b2841244"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "36/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 101,
+"seed": [
+1465074227,
+2026102017,
+64,
+1366220562,
+3284548487,
+1
+],
+"edge_sha256": "ab0e23920bc538c20f2bf1fe15f736f426cdc9f11c6ba7c94f885aaf0d2f543f"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "36/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 435,
+"seed": [
+1465074227,
+12345,
+256,
+1366220562,
+3284548487,
+0
+],
+"edge_sha256": "0e756a4590ecc849b843adcd536e7e79df705c076ffe2861fc3fcb1561267444"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "37/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 26,
+"seed": [
+1465074227,
+2026102017,
+16,
+836071547,
+198349956,
+0
+],
+"edge_sha256": "2f4fd07013d16d09cb4d3eb71047ac2364731ce5bc989495c258298af579ac73"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "37/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 29,
+"seed": [
+1465074227,
+2026102017,
+16,
+836071547,
+198349956,
+1
+],
+"edge_sha256": "816bb489f27672763c40418442b1dae40ad9dfe42830eb076d0f8668deb777a0"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "37/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 108,
+"seed": [
+1465074227,
+2026102017,
+64,
+836071547,
+198349956,
+0
+],
+"edge_sha256": "e0a39a10ae86edd162df1319b94956f0b8afc73ed609f5c21fade2e597922285"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "37/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 113,
+"seed": [
+1465074227,
+2026102017,
+64,
+836071547,
+198349956,
+1
+],
+"edge_sha256": "fe300a38bfa2365afae60e04874a2d92597426dd73dd8219aec06ba1aa630d73"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "37/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 434,
+"seed": [
+1465074227,
+12345,
+256,
+836071547,
+198349956,
+0
+],
+"edge_sha256": "af21acde7fc6de773f341965711811ab55594a80ca5d9d328ebf5c9d97a5c350"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "38/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 27,
+"seed": [
+1465074227,
+2026102017,
+16,
+3866363042,
+2069649996,
+0
+],
+"edge_sha256": "e0a6cbd1630be6e878ed89aceb7a949c75f4679c612f13e1aea9a957bcf31f1f"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "38/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 26,
+"seed": [
+1465074227,
+2026102017,
+16,
+3866363042,
+2069649996,
+1
+],
+"edge_sha256": "2af973f42bba8c404bde424baca3f33e74846914525215870f02cc43a1d39289"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "38/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 112,
+"seed": [
+1465074227,
+2026102017,
+64,
+3866363042,
+2069649996,
+0
+],
+"edge_sha256": "276f356b756412cbf8fee174e97e0117eb9d9b69f429ca211f91f9d9ba64a338"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "38/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 113,
+"seed": [
+1465074227,
+2026102017,
+64,
+3866363042,
+2069649996,
+1
+],
+"edge_sha256": "6b0de7696b2d826e4262a34ff87e9f19439cd81c6c397e2a1045d2524faed31e"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "38/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 459,
+"seed": [
+1465074227,
+12345,
+256,
+3866363042,
+2069649996,
+0
+],
+"edge_sha256": "c9f4abe04e72b57aa074e0f59e3c92200326143526b27a51df83db698d33e92f"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "39/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 29,
+"seed": [
+1465074227,
+2026102017,
+16,
+2421545980,
+1397582577,
+0
+],
+"edge_sha256": "ab869cb482a483ad941d8747c165733a0b10d7e71603b45585623b8634e709a2"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "39/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 29,
+"seed": [
+1465074227,
+2026102017,
+16,
+2421545980,
+1397582577,
+1
+],
+"edge_sha256": "49ad86e21cadbeb5c5dd0b311025a8c6b6097d3a4286f875268c68b15949079c"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "39/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 115,
+"seed": [
+1465074227,
+2026102017,
+64,
+2421545980,
+1397582577,
+0
+],
+"edge_sha256": "53b2352fb5270af5bc8de8050dc3ad9691434689d0d6e3e4a1664fa05784ce58"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "39/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 112,
+"seed": [
+1465074227,
+2026102017,
+64,
+2421545980,
+1397582577,
+1
+],
+"edge_sha256": "8b36ca0258d07c591aab84d08e42ae2a6d4a9ecbcbdcc5047e59441164e39481"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "39/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 457,
+"seed": [
+1465074227,
+12345,
+256,
+2421545980,
+1397582577,
+0
+],
+"edge_sha256": "ec73ad3af94a4c6301cd26a56b25b962687da1b31d1f214b2861437c0e1dde43"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "40/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 31,
+"seed": [
+1465074227,
+2026102017,
+16,
+1337397817,
+715208466,
+0
+],
+"edge_sha256": "48d13b63fcc0b43537bfca5b495125e5292eca616ca80abf28a18b170bd2888d"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "40/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 30,
+"seed": [
+1465074227,
+2026102017,
+16,
+1337397817,
+715208466,
+1
+],
+"edge_sha256": "8636dd8ccd6e51aa65cd5043f827c55f716398f7a8ff836f8ca2fb4cc588fe78"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "40/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 120,
+"seed": [
+1465074227,
+2026102017,
+64,
+1337397817,
+715208466,
+0
+],
+"edge_sha256": "68df2c4b4335f0eb00f8e10d1dcd40e63b7bb588f9b223e64caa3287a2fda70c"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "40/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 120,
+"seed": [
+1465074227,
+2026102017,
+64,
+1337397817,
+715208466,
+1
+],
+"edge_sha256": "2e99c2a0544b687aa0166af12caa11c37bc0e8286f3b55e2cd83634f6b04d938"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "40/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 474,
+"seed": [
+1465074227,
+12345,
+256,
+1337397817,
+715208466,
+0
+],
+"edge_sha256": "5528b1cd0033b969e92d4b29581e9c8fdff333168a7b447872d85bc40126b38b"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "41/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 31,
+"seed": [
+1465074227,
+2026102017,
+16,
+3935344941,
+2405898128,
+0
+],
+"edge_sha256": "63347750798096e7c7b7fa66ca8bae1ccad4be09d46a73e0ce1b4cc02d362884"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "41/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 31,
+"seed": [
+1465074227,
+2026102017,
+16,
+3935344941,
+2405898128,
+1
+],
+"edge_sha256": "2ae8f6123c1693ea3fde03c3dce564928388478c0da85c187f3394c7a3e7db85"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "41/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 121,
+"seed": [
+1465074227,
+2026102017,
+64,
+3935344941,
+2405898128,
+0
+],
+"edge_sha256": "20f391a94cff4473240b06c24c507795a181c79915aff61c0be0b95781065008"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "41/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 115,
+"seed": [
+1465074227,
+2026102017,
+64,
+3935344941,
+2405898128,
+1
+],
+"edge_sha256": "2431868d6c310aa8433723b2b9d381824002fe3b4ac86a2f5d4fd9a17f9a7bd0"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "41/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 476,
+"seed": [
+1465074227,
+12345,
+256,
+3935344941,
+2405898128,
+0
+],
+"edge_sha256": "7583d7a43f92280de61c1741c9263610ea7e3307fb008f80f8da90770745a935"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "6/7"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 28,
+"seed": [
+1465074227,
+2026102017,
+16,
+141306098,
+3766944051,
+0
+],
+"edge_sha256": "054f6297a72136c68eadca7ee046319ce254def58ce035ecce2bb6a8fc9b8ed0"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "6/7"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 30,
+"seed": [
+1465074227,
+2026102017,
+16,
+141306098,
+3766944051,
+1
+],
+"edge_sha256": "294553ac0749bef89132243b63744c1197b3954527933ae33c8282314ed55825"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "6/7"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 122,
+"seed": [
+1465074227,
+2026102017,
+64,
+141306098,
+3766944051,
+0
+],
+"edge_sha256": "6027cc19f38ea6282b9577fe458239a44c1afcc3a99ebd9b442b2ef7ebdbea54"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "6/7"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 124,
+"seed": [
+1465074227,
+2026102017,
+64,
+141306098,
+3766944051,
+1
+],
+"edge_sha256": "0f960eaaa23035296b8e0aab74c614ca3f44e58c622fda56894caae862209b23"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "6/7"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 494,
+"seed": [
+1465074227,
+12345,
+256,
+141306098,
+3766944051,
+0
+],
+"edge_sha256": "d1439651bb98c5050758c7a4acce0c3b53b2d2c5f613529920a1ca4094659c95"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "43/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 31,
+"seed": [
+1465074227,
+2026102017,
+16,
+697263950,
+2346986330,
+0
+],
+"edge_sha256": "8947f0f3bf9eae2c9b8ccb833423a7b07a0e874aecc372a9947bb824da4280a0"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "43/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 30,
+"seed": [
+1465074227,
+2026102017,
+16,
+697263950,
+2346986330,
+1
+],
+"edge_sha256": "050490284ca748799653163fc6704d682f8593ec59ad1f60039c21e94caa5660"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "43/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 123,
+"seed": [
+1465074227,
+2026102017,
+64,
+697263950,
+2346986330,
+0
+],
+"edge_sha256": "feaf4e3da476ef3c74809b8dc82fe01c8985d7a46da4a132e272a58671d28f0c"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "43/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 124,
+"seed": [
+1465074227,
+2026102017,
+64,
+697263950,
+2346986330,
+1
+],
+"edge_sha256": "4f9d0043e54f42afe1cd4ac6be497645c149df96950671e55e687206cd02e3fe"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "43/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 493,
+"seed": [
+1465074227,
+12345,
+256,
+697263950,
+2346986330,
+0
+],
+"edge_sha256": "3f9b0be3a7595337f63cfaf41e044265574e5ea1c302ff194b471e7bd6180c95"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "44/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074227,
+2026102017,
+16,
+1734844560,
+3812928696,
+0
+],
+"edge_sha256": "1d5d6f258832d2726ceabbe60a2e1d79b8e7120457097be8ba5ffadbdc83c037"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "44/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074227,
+2026102017,
+16,
+1734844560,
+3812928696,
+1
+],
+"edge_sha256": "e1e9a44fba40981ebac647f1a6ff96ab715debda5ac6ce5d107a0b6de664f052"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "44/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 125,
+"seed": [
+1465074227,
+2026102017,
+64,
+1734844560,
+3812928696,
+0
+],
+"edge_sha256": "bd52242dee5095d46f6410052aacc73cbb118a7311243c64673751520a8df5d2"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "44/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 125,
+"seed": [
+1465074227,
+2026102017,
+64,
+1734844560,
+3812928696,
+1
+],
+"edge_sha256": "1be431ffcef382d265c94755eb8330df15a29135924ac926f203a017342ca67a"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "44/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 498,
+"seed": [
+1465074227,
+12345,
+256,
+1734844560,
+3812928696,
+0
+],
+"edge_sha256": "9f4f069b2ab8f42c5187d9b9e266582331a3d9e5aac13f4063519931a520baa8"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "45/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 31,
+"seed": [
+1465074227,
+2026102017,
+16,
+3172838796,
+1642303275,
+0
+],
+"edge_sha256": "7cc05fe2fc9af4e9cdec1f128015d0f3414cbce2e618f112f9cb8f30aae9ad32"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "45/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074227,
+2026102017,
+16,
+3172838796,
+1642303275,
+1
+],
+"edge_sha256": "73dbb81c684f70a20b1092e085086bedaeeff2e389a6095cf60b9eb2b3b83a20"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "45/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 127,
+"seed": [
+1465074227,
+2026102017,
+64,
+3172838796,
+1642303275,
+0
+],
+"edge_sha256": "96e95a02cdb350e347f24ad99f6f3420f9f5cbf77ab6c2e5a073b0f65eeac014"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "45/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 126,
+"seed": [
+1465074227,
+2026102017,
+64,
+3172838796,
+1642303275,
+1
+],
+"edge_sha256": "58d881a78b1a7414acb9102e0af3ab5715599464960a774f650518405a4034f8"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "45/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 507,
+"seed": [
+1465074227,
+12345,
+256,
+3172838796,
+1642303275,
+0
+],
+"edge_sha256": "904aeed615166f699144936cac382bd44441760b256133195adb27d35af380ff"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "46/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074227,
+2026102017,
+16,
+1564152929,
+53202076,
+0
+],
+"edge_sha256": "66b3de592f6cff8db408ff25f3d1ed9f3334bfc293e5e7646b10d728884b33d9"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "46/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 30,
+"seed": [
+1465074227,
+2026102017,
+16,
+1564152929,
+53202076,
+1
+],
+"edge_sha256": "d22c11a18dd9de329a9447e37edc55eb76b79261c24a9cbd20f5acdfe5008a40"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "46/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 127,
+"seed": [
+1465074227,
+2026102017,
+64,
+1564152929,
+53202076,
+0
+],
+"edge_sha256": "8566bf6eba28bf7e76e5bffc661f58bd06ca58f278340ec521b2f950f7d73789"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "46/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 127,
+"seed": [
+1465074227,
+2026102017,
+64,
+1564152929,
+53202076,
+1
+],
+"edge_sha256": "c5ff7d3ec6f6b1841b5c4e1089935407d04efe7dbf5d35e93dc5469c0320ee51"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "46/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 506,
+"seed": [
+1465074227,
+12345,
+256,
+1564152929,
+53202076,
+0
+],
+"edge_sha256": "0589ed3d55b2454f77e1528f276363dc6aa79e2ad7611c943ec69e9c78e4b6df"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "47/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074227,
+2026102017,
+16,
+3264270055,
+1778008194,
+0
+],
+"edge_sha256": "6dbac4cad7fdce0f561876044ac0d1e8ea9524ac07c14e43add053c77f135b70"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "47/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074227,
+2026102017,
+16,
+3264270055,
+1778008194,
+1
+],
+"edge_sha256": "1c52d6fdd145299fd326076c133340be4014b739f338ad2a8e5496f27a94dff5"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "47/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 127,
+"seed": [
+1465074227,
+2026102017,
+64,
+3264270055,
+1778008194,
+0
+],
+"edge_sha256": "4d6e451df84a16b07cddf770e7781d326a0604cdcfeb1248f4cc5176b92918f2"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "47/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074227,
+2026102017,
+64,
+3264270055,
+1778008194,
+1
+],
+"edge_sha256": "50fa4542d511427fd586b48ac8a65ced4b24643c78f7fe72e91a0da3e0e7b297"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "47/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 510,
+"seed": [
+1465074227,
+12345,
+256,
+3264270055,
+1778008194,
+0
+],
+"edge_sha256": "e5c9052a49efa4f810ca53dace4b5d3123e0fc84ed7e06ae6b6073824ffc0ef4"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "48/49"
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074227,
+2026102017,
+16,
+21439598,
+317923148,
+0
+],
+"edge_sha256": "776d08cd780d573806b29d9161bfd7a74906b75cc67b6ee582edc954b651125d"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "48/49"
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074227,
+2026102017,
+16,
+21439598,
+317923148,
+1
+],
+"edge_sha256": "3acf36dce332bbde997226d0c8d669b16bb1e025a6f183c34cd2099509ea8d47"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "48/49"
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074227,
+2026102017,
+64,
+21439598,
+317923148,
+0
+],
+"edge_sha256": "2cc085dd85836aacf23e1f0caea49588ccc2b0e3c05e8156c7be8932dcdbc50c"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "48/49"
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074227,
+2026102017,
+64,
+21439598,
+317923148,
+1
+],
+"edge_sha256": "f6adce28d232c107f8d6addf7d6319860cdccbd42ff93584392b7e38d92bfc03"
+},
+{
+"stratum": {
+"kind": "theta",
+"t": "48/49"
+},
+"n": 256,
+"g": 0,
+"master": 12345,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 511,
+"seed": [
+1465074227,
+12345,
+256,
+21439598,
+317923148,
+0
+],
+"edge_sha256": "1fa8ac7045b99979aeffce8f5f6bdf1bf280a3fa3c446e9b963b9a91887c347e"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+16,
+1868290723,
+511692398,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+16,
+1868290723,
+511692398,
+1
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 16,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+16,
+1868290723,
+511692398,
+2
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+16,
+1868290723,
+511692398,
+0
+],
+"edge_sha256": "77f8d62b6e8bee46c9ba8cbe4fb54bcf0039a25042cd53e3cc78a819875d473a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+16,
+1551214737,
+138589118,
+0
+],
+"edge_sha256": "6e2b2909ccc1256c6b1bbb747ea7652c8dc4793aab7fac241333e6bdf0513101"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+16,
+1551214737,
+138589118,
+1
+],
+"edge_sha256": "fac0fa23dfce977e07c20ee3de634cc824a20e105290476a7de1680f09cc1856"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 16,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+16,
+1551214737,
+138589118,
+2
+],
+"edge_sha256": "12732294486ede41ab28c8bed55bedea983e196f2e14e52244c5c3c58f81bac3"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+16,
+1551214737,
+138589118,
+0
+],
+"edge_sha256": "da1beba3af0f78fe7d9340098365a1e3e15785f0910e0a6243f4b964b6ab6cc3"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 8
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 8,
+"seed": [
+1465074226,
+2026102017,
+16,
+4238895915,
+708637226,
+0
+],
+"edge_sha256": "c81027eaded82a0840ab2a638d74bfd933a32f7416142e9b1aef27517a74571a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 8
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 8,
+"seed": [
+1465074226,
+2026102017,
+16,
+4238895915,
+708637226,
+1
+],
+"edge_sha256": "be1649042235c67c6b901fdc152a5295ad1ed77983656e9ef64bfa6400423da8"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 8
+},
+"n": 16,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 8,
+"seed": [
+1465074226,
+2026102017,
+16,
+4238895915,
+708637226,
+2
+],
+"edge_sha256": "db0dfa2db78d21ca59ba89817bd5882763ad957e3f61811453e0c6dc7a64f3ad"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 8
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 8,
+"seed": [
+1465074226,
+2026102017,
+16,
+4238895915,
+708637226,
+0
+],
+"edge_sha256": "cf21eae7912d28b6b910694d2e4eade8fed87f8489507c80ad9df020daae3d2a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 16
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 16,
+"seed": [
+1465074226,
+2026102017,
+16,
+991911299,
+346854677,
+0
+],
+"edge_sha256": "5db33c683715a4f534ddbe20106b1398ed93a09306a4c15d47a452947b3b284e"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 16
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 16,
+"seed": [
+1465074226,
+2026102017,
+16,
+991911299,
+346854677,
+1
+],
+"edge_sha256": "1489575403bcd247ea20a3f07a35a5d75a755d040563649cdf4aaef50223081f"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 16
+},
+"n": 16,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 16,
+"seed": [
+1465074226,
+2026102017,
+16,
+991911299,
+346854677,
+2
+],
+"edge_sha256": "e7941717b29b54b5e3fabbbc584c69b6e9a14bed9114a8968791d541d662c5e1"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 16
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 16,
+"seed": [
+1465074226,
+2026102017,
+16,
+991911299,
+346854677,
+0
+],
+"edge_sha256": "cca1d5579c2e6aa3ba54771e97bad0525341d406b1015a14f15ce88192363b5a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 31
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 31,
+"seed": [
+1465074226,
+2026102017,
+16,
+2129216269,
+53484499,
+0
+],
+"edge_sha256": "fe50b56563a0cd8e108de3354916c430a1ff05ff72a7d6d36f6c4f6d903c8ade"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 31
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 31,
+"seed": [
+1465074226,
+2026102017,
+16,
+2129216269,
+53484499,
+1
+],
+"edge_sha256": "0b6be03aec4d10c93c4fd204cde9b8aee17a0d9769b43b1ba6e7a0e6b5cec9db"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 31
+},
+"n": 16,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 31,
+"seed": [
+1465074226,
+2026102017,
+16,
+2129216269,
+53484499,
+2
+],
+"edge_sha256": "2d0fb7df9a39cf9ab4f527a80ffd0381b9a2e08d1880357b9df48d220e803a2e"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 31
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 31,
+"seed": [
+1465074226,
+2026102017,
+16,
+2129216269,
+53484499,
+0
+],
+"edge_sha256": "ce81585540e68b863854d2a7b1165b032ed153c3d646a3ae3f5054148396a7d3"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 32
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074226,
+2026102017,
+16,
+1852327085,
+2192943132,
+0
+],
+"edge_sha256": "5d7bf87ee5050fbb7921765fe5144db96f136d5223aadb41ef1edc17a065f3f6"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 32
+},
+"n": 16,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074226,
+2026102017,
+16,
+1852327085,
+2192943132,
+1
+],
+"edge_sha256": "1f362e3e47aa4872b00b0c4eaf006d6361981916408edb03593fd1bd184004ef"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 32
+},
+"n": 16,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074226,
+2026102017,
+16,
+1852327085,
+2192943132,
+2
+],
+"edge_sha256": "70c39090d368bd2b9cbf51446511fb79f995f8f263e4ff64d4af2f43c287ec0f"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 32
+},
+"n": 16,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 32,
+"seed": [
+1465074226,
+2026102017,
+16,
+1852327085,
+2192943132,
+0
+],
+"edge_sha256": "1d6e19581f9a4a506dbb141c4da2149e95811121e77130218f8903c2df0a5040"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+64,
+1868290723,
+511692398,
+0
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+64,
+1868290723,
+511692398,
+1
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 64,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+64,
+1868290723,
+511692398,
+2
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+64,
+1868290723,
+511692398,
+0
+],
+"edge_sha256": "27c57c703ac2ed821e0c1541254fa74ce613c4c01341342744e5601332970f0b"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+64,
+1551214737,
+138589118,
+0
+],
+"edge_sha256": "bbb117c3a9738b040a5269b09e98082550dc3eb473ed003d4e8b27016bb816dc"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+64,
+1551214737,
+138589118,
+1
+],
+"edge_sha256": "4e6c0b6aabb006581bb6a95600637989b06289d931598121045b866ee774dc22"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 64,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+64,
+1551214737,
+138589118,
+2
+],
+"edge_sha256": "ec6ee803b23ac3d853a463573b2155238e0b97848003b43d88060867ad8b2224"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+64,
+1551214737,
+138589118,
+0
+],
+"edge_sha256": "2cc5c16f393baca00371294f219570bb532634b50315af022f746b93a111bc1e"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 32
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074226,
+2026102017,
+64,
+1852327085,
+2192943132,
+0
+],
+"edge_sha256": "ef0cbedb3e68468f297ad8501168ed1ff6eeaa2eaa1abf9c2b2b46805b8f79ef"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 32
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074226,
+2026102017,
+64,
+1852327085,
+2192943132,
+1
+],
+"edge_sha256": "f93d5df0479d80dbd02f1d8a462f19343dce153c91356f3784c246d0eb5f3a8d"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 32
+},
+"n": 64,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 32,
+"seed": [
+1465074226,
+2026102017,
+64,
+1852327085,
+2192943132,
+2
+],
+"edge_sha256": "13f4f9833462a326a872d6bedcd5f97e57fc505cd193f9e98829c11e20c7172a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 32
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 32,
+"seed": [
+1465074226,
+2026102017,
+64,
+1852327085,
+2192943132,
+0
+],
+"edge_sha256": "ccea965870fb8f7f67b186de1fd1121f6f401d56a4fd4f2496c32360785ac656"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 64
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 64,
+"seed": [
+1465074226,
+2026102017,
+64,
+289836440,
+921284119,
+0
+],
+"edge_sha256": "4446fa2a8dc5b5545859a6ffb5bf023ca51105c47731f43a39b095ad1f6e47da"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 64
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 64,
+"seed": [
+1465074226,
+2026102017,
+64,
+289836440,
+921284119,
+1
+],
+"edge_sha256": "466cd9b75e55372685e9ddf84ab125c8944d0ffbd61587598ba74daa9b00eaf2"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 64
+},
+"n": 64,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 64,
+"seed": [
+1465074226,
+2026102017,
+64,
+289836440,
+921284119,
+2
+],
+"edge_sha256": "a907ffa3324ee0f8067903dde5462e59ad6c8484efb6c123b8e992c8a3dabd26"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 64
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 64,
+"seed": [
+1465074226,
+2026102017,
+64,
+289836440,
+921284119,
+0
+],
+"edge_sha256": "029bdadf4877274761764a7c83eb6679a89668557a879cf8b0a7d7218c0eac0a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 127
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 127,
+"seed": [
+1465074226,
+2026102017,
+64,
+3624352173,
+1566634496,
+0
+],
+"edge_sha256": "40e372d47be096c22fd6e460890e7154ce0334a57af84c942dd8a6bda00019c4"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 127
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 127,
+"seed": [
+1465074226,
+2026102017,
+64,
+3624352173,
+1566634496,
+1
+],
+"edge_sha256": "e55f0f26a6445611fe6a716974a98f77f44f8be65e262dfaeea3f821d5085164"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 127
+},
+"n": 64,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 127,
+"seed": [
+1465074226,
+2026102017,
+64,
+3624352173,
+1566634496,
+2
+],
+"edge_sha256": "905e433352e797ef984d5f877f02b71cc75ca8bfdddc670eee698e82a996ac2a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 127
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 127,
+"seed": [
+1465074226,
+2026102017,
+64,
+3624352173,
+1566634496,
+0
+],
+"edge_sha256": "ca75c8222a9bae920ea59ac40e93081ca83329c25fffde088b7719903908b258"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 128
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074226,
+2026102017,
+64,
+132555186,
+339930901,
+0
+],
+"edge_sha256": "bd4ae7d285c0365836e51c916fcdfa58c6216a45be6287694d75c1d03d51c1be"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 128
+},
+"n": 64,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074226,
+2026102017,
+64,
+132555186,
+339930901,
+1
+],
+"edge_sha256": "ae7c8d545e9715071b2bb436d660ccb43119fb190a26b23a610c08661718c627"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 128
+},
+"n": 64,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074226,
+2026102017,
+64,
+132555186,
+339930901,
+2
+],
+"edge_sha256": "93dea51d1feced03807e756772b6d09ac710589df301f829f544ffedbeb500aa"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 128
+},
+"n": 64,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 128,
+"seed": [
+1465074226,
+2026102017,
+64,
+132555186,
+339930901,
+0
+],
+"edge_sha256": "9d7e19253c1e26711b3d833e860dba37ceddf351d0bcc12bd62130c00cf44e5c"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+256,
+1868290723,
+511692398,
+0
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+256,
+1868290723,
+511692398,
+1
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 256,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+256,
+1868290723,
+511692398,
+2
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 0
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 0,
+"seed": [
+1465074226,
+2026102017,
+256,
+1868290723,
+511692398,
+0
+],
+"edge_sha256": "791714a29fdb09b5a8cb947a5935803cfb9b9a989c94180783f06f6fb8d35af5"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+256,
+1551214737,
+138589118,
+0
+],
+"edge_sha256": "927aa3c4e1e0685f847f8e2bb68cba7abf125061d1a02dcac7d4d6cef3fad102"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+256,
+1551214737,
+138589118,
+1
+],
+"edge_sha256": "ad1f1d5391d128dda3bbdf1c35bc09c73b21c3f5a82190e2977f66e3e056fc23"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 256,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+256,
+1551214737,
+138589118,
+2
+],
+"edge_sha256": "43c2cdfb696ee34229d1cec668e9705ab58d0928e12de2b7130ceaadbe821065"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 1
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 1,
+"seed": [
+1465074226,
+2026102017,
+256,
+1551214737,
+138589118,
+0
+],
+"edge_sha256": "c1e34893d5eb0b8102d39503df6312cd2c2108bbc66ade07cd6878449aecfedf"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 128
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074226,
+2026102017,
+256,
+132555186,
+339930901,
+0
+],
+"edge_sha256": "d714a4d393a1f303fc6164d723d00a314a0ac0e4e2edaea461741e54f5ae59f8"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 128
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074226,
+2026102017,
+256,
+132555186,
+339930901,
+1
+],
+"edge_sha256": "c17a5d0b845c16f3223c4ea41447a55c70e9098c15b778ad2af4e90ec8f9c340"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 128
+},
+"n": 256,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 128,
+"seed": [
+1465074226,
+2026102017,
+256,
+132555186,
+339930901,
+2
+],
+"edge_sha256": "cf4317178f1ba6326e3cf99284cdfd42d9a547aaee6a04e93be46915e4da1aa7"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 128
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 128,
+"seed": [
+1465074226,
+2026102017,
+256,
+132555186,
+339930901,
+0
+],
+"edge_sha256": "494d557bae088483258c15135bbd503a79ffa6e88bd59fefbb4eb98f4deff2c3"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 256
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 256,
+"seed": [
+1465074226,
+2026102017,
+256,
+2747185399,
+1857911875,
+0
+],
+"edge_sha256": "7cf30008ab2877ed150388d58e8bd3854571722c9c27c6a7ec42d41b8dd7737c"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 256
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 256,
+"seed": [
+1465074226,
+2026102017,
+256,
+2747185399,
+1857911875,
+1
+],
+"edge_sha256": "de18dfbe2c34cfe9ce254f1a8ce26ac6126ae5a0b4883863e237f5981002afc5"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 256
+},
+"n": 256,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 256,
+"seed": [
+1465074226,
+2026102017,
+256,
+2747185399,
+1857911875,
+2
+],
+"edge_sha256": "62d19991abf33142b99a402b9ddb21da837054e56aa43f1abdacaedd0116ccba"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 256
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 256,
+"seed": [
+1465074226,
+2026102017,
+256,
+2747185399,
+1857911875,
+0
+],
+"edge_sha256": "b516a1de120b790abfa81521ca6040fd9461b38db207e82bd5fa117a3ba83598"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 511
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 511,
+"seed": [
+1465074226,
+2026102017,
+256,
+2964889020,
+3886045639,
+0
+],
+"edge_sha256": "c7f8a326800381e93d0b8038e7268d728b276e0209ac9a9eadf80dba33c58fb6"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 511
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 511,
+"seed": [
+1465074226,
+2026102017,
+256,
+2964889020,
+3886045639,
+1
+],
+"edge_sha256": "1eb9b6a03e287a0358f04ed566ade0686469694ff61f948f2ef396d51ec0ab29"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 511
+},
+"n": 256,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 511,
+"seed": [
+1465074226,
+2026102017,
+256,
+2964889020,
+3886045639,
+2
+],
+"edge_sha256": "8d8d9344444ac6c9d38323f516c4662be82119fe8a9096a99f29a16576662bbd"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 511
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 511,
+"seed": [
+1465074226,
+2026102017,
+256,
+2964889020,
+3886045639,
+0
+],
+"edge_sha256": "e3769171eb17e4e9278bb2de31d7b66494968de59b41a90960ef541ce1c7727a"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 512
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 512,
+"seed": [
+1465074226,
+2026102017,
+256,
+3362337222,
+3680378589,
+0
+],
+"edge_sha256": "15ae345966798f06469c3359aee68db131aa3f606fa9b5984af9283dedc008c4"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 512
+},
+"n": 256,
+"g": 1,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 512,
+"seed": [
+1465074226,
+2026102017,
+256,
+3362337222,
+3680378589,
+1
+],
+"edge_sha256": "ea234f7a51f585d69dd0976b2487710693c2cceda642e45eb76f2d7c8325dc3e"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 512
+},
+"n": 256,
+"g": 2,
+"master": 2026102017,
+"law": "ws-range2-vertex-major/2",
+"attempted_m": 512,
+"seed": [
+1465074226,
+2026102017,
+256,
+3362337222,
+3680378589,
+2
+],
+"edge_sha256": "c882306c4950259a38f720eb7305583ef913dbbca242f4125d5db3b247596894"
+},
+{
+"stratum": {
+"kind": "fixed_m",
+"m": 512
+},
+"n": 256,
+"g": 0,
+"master": 2026102017,
+"law": "ws-range2-offset-major/1",
+"attempted_m": 512,
+"seed": [
+1465074226,
+2026102017,
+256,
+3362337222,
+3680378589,
+0
+],
+"edge_sha256": "c0bf84ad4fbebbe6dfca60de6f24b9b97e507960d10290fc622d202667b59427"
+}
+]
+}
