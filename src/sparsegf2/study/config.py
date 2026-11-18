@@ -1107,7 +1107,8 @@ def _graph_analyses(cfg: dict, errors: list) -> None:
     if not isinstance(entries, list):
         errors.append('"graph_analyses" must be a list')
         return
-    names = {a.get("name") for a in cfg.get("analyses") or [] if isinstance(a, dict)}
+    analyses = cfg["analyses"] if isinstance(cfg.get("analyses"), list) else []
+    names = {a.get("name") for a in analyses if isinstance(a, dict)}
     for i, raw in enumerate(entries):
         name = raw.get("name") if isinstance(raw, dict) else None
         w = f'graph_analyses "{name}"' if isinstance(name, str) else f"graph_analyses[{i}]"

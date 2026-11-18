@@ -160,7 +160,36 @@ def _part(v):
     )
 
 
+def _has_matplotlib() -> bool:
+    """Whether matplotlib imports. The config checks need it only to look a color, colormap or marker up; without
+    it (the core install, no ``[study]`` extra) such a value is accepted as a non-empty string and looked up when a
+    figure is drawn."""
+    try:
+        import matplotlib  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+def _is_color(c) -> bool:
+    if not _has_matplotlib():
+        return isinstance(c, str) and bool(c)
+    from matplotlib import colors
+
+    return isinstance(c, str) and colors.is_color_like(c)
+
+
+def _is_marker(m) -> bool:
+    if not _has_matplotlib():
+        return isinstance(m, str) and bool(m)
+    from matplotlib.lines import Line2D
+
+    return isinstance(m, str) and m in Line2D.markers
+
+
 def _cmap(v):
+    if not _has_matplotlib():
+        return None if v is None or (isinstance(v, str) and v) else "a colormap name"
     if v is None or (isinstance(v, str) and colormap(v)):
         return None
     import importlib.util
@@ -179,13 +208,7 @@ def _cmap(v):
 
 
 def _color(v):
-    from matplotlib import colors
-
-    return (
-        None
-        if isinstance(v, str) and colors.is_color_like(v)
-        else "a matplotlib color (a name or #rrggbb)"
-    )
+    return None if _is_color(v) else "a matplotlib color (a name or #rrggbb)"
 
 
 def _t_lines(v):
@@ -251,11 +274,7 @@ def _fraction(v):
 
 
 def _tau_colors(v):
-    from matplotlib import colors
-
-    ok = isinstance(v, dict) and all(
-        k.isdigit() and isinstance(c, str) and colors.is_color_like(c) for k, c in v.items()
-    )
+    ok = isinstance(v, dict) and all(k.isdigit() and _is_color(c) for k, c in v.items())
     return None if ok else 'an object {"<l>": color}, such as {"0": "black", "1": "#7b2cbf"}'
 
 
@@ -1015,18 +1034,12 @@ def _deltas(v):
 
 
 def _colors(v):
-    from matplotlib import colors
-
-    ok = (
-        isinstance(v, list) and v and all(isinstance(c, str) and colors.is_color_like(c) for c in v)
-    )
+    ok = isinstance(v, list) and v and all(_is_color(c) for c in v)
     return None if ok else "a non-empty list of matplotlib colors"
 
 
 def _shapes(v):
-    from matplotlib.lines import Line2D
-
-    ok = isinstance(v, list) and v and all(isinstance(m, str) and m in Line2D.markers for m in v)
+    ok = isinstance(v, list) and v and all(_is_marker(m) for m in v)
     return None if ok else 'a non-empty list of matplotlib marker shapes, such as ["v", "D", "o"]'
 
 

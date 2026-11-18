@@ -249,3 +249,25 @@ def test_an_analysis_entry_needs_only_a_name_and_bad_keys_are_named(tmp_path):
         raise AssertionError("an unknown key passed")
     except config_mod.ConfigError as e:
         assert 'did you mean "rate_fit"?' in str(e)
+
+
+def test_a_config_with_plots_loads_without_matplotlib_or_cmasher(monkeypatch):
+    """The core checks need neither plotting library: a color, colormap or marker is accepted as a name."""
+    import sys
+
+    for name in [m for m in sys.modules if m.split(".")[0] in ("matplotlib", "cmasher")]:
+        monkeypatch.delitem(sys.modules, name)
+    monkeypatch.setitem(
+        sys.modules, "matplotlib", None
+    )  # makes `import matplotlib` raise ImportError
+    monkeypatch.setitem(sys.modules, "cmasher", None)
+    c = check(copy.deepcopy(EXAMPLE))
+    assert c["plots"][0]["color"]["cmap"] == "inferno"
+    raw = copy.deepcopy(EXAMPLE)
+    raw["plots"][0]["color"]["cmap"] = "no-such-map"  # unchecked without matplotlib
+    assert check(raw)["plots"][0]["color"]["cmap"] == "no-such-map"
+    assert plot_options._cmap("") == "a colormap name"
+    assert plot_options._color("red") is None and plot_options._color(3) is not None
+    assert plot_options._colors(["red", "#fff"]) is None and plot_options._colors([]) is not None
+    assert plot_options._shapes(["v", "o"]) is None and plot_options._shapes([1]) is not None
+    assert plot_options._tau_colors({"0": "k"}) is None
