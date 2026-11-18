@@ -1,0 +1,28 @@
+{
+  "n": 16,
+  "betas": ["0", "0.3"],
+  "rates": ["0.1", "0.3"],
+  "graphs": 3,
+  "circuits": 2,
+  "cases": {
+    "full": {
+      "study": "fixture-full",
+      "betas": {"list": ["0", "0.3"]},
+      "sampling": {"mode": "direct", "graphs_per_beta": 3},
+      "sizes": [16],
+      "rates": {"list": ["0.1", "0.3"]},
+      "depth": 40,
+      "record": ["k", "d_cont", "N_log", {"name": "site_information", "depths": [0, 5, 20]}, "first_touch"]
+    },
+    "rule": {
+      "study": "fixture-rule",
+      "betas": {"list": ["0", "0.3"]},
+      "sampling": {"mode": "direct", "graphs_per_beta": 3},
+      "sizes": [16],
+      "rates": {"list": ["0.1", "0.3"]},
+      "depth": 40,
+      "record": ["k", {"name": "d_cont", "cap": 2}, "N_log"],
+      "circuit": {"stop_at_distance": {"at_least": 2, "not_before": 4}}
+    }
+  }
+}
