@@ -1,0 +1,26 @@
+{
+ "circuit": {
+  "gates_per_layer": 8,
+  "periodic": true,
+  "picture": "purification",
+  "random_orientation": false,
+  "schedule": "random_edges",
+  "stop_at_purification": true
+ },
+ "format": "ws-survey/1",
+ "k": 4,
+ "law": "ws-range2-vertex-major/2",
+ "n": 16,
+ "p": "0.15",
+ "seeds": {
+  "circuit": 2026102029,
+  "graph": 2026102017,
+  "measurement": 2026102039
+ },
+ "stratum": {
+  "beta": "1",
+  "key": "1",
+  "kind": "rational",
+  "theta": 1.5707963267948966
+ }
+}

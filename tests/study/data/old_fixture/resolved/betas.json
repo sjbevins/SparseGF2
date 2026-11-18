@@ -1,0 +1,22 @@
+{
+ "inputs": {
+  "list": [
+   "0",
+   "1"
+  ]
+ },
+ "betas": [
+  {
+   "key": "0",
+   "kind": "rational",
+   "theta": 0.0,
+   "beta": "0"
+  },
+  {
+   "key": "1",
+   "kind": "rational",
+   "theta": 1.5707963267948966,
+   "beta": "1"
+  }
+ ]
+}

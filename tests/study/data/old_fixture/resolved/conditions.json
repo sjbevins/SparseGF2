@@ -1,0 +1,160 @@
+{
+ "summary": {
+  "conditions": 12,
+  "by_work": {
+   "done": 0,
+   "new": 12,
+   "rows": 0,
+   "extend": 0,
+   "rerecord": 0
+  },
+  "trajectories_to_simulate": 72,
+  "engines_stored": []
+ },
+ "conditions": [
+  {
+   "n": 16,
+   "stratum": "0",
+   "p": "0.05",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 16,
+   "stratum": "0",
+   "p": "0.15",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 16,
+   "stratum": "0",
+   "p": "0.3",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 16,
+   "stratum": "1",
+   "p": "0.05",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 16,
+   "stratum": "1",
+   "p": "0.15",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 16,
+   "stratum": "1",
+   "p": "0.3",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 24,
+   "stratum": "0",
+   "p": "0.05",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 24,
+   "stratum": "0",
+   "p": "0.15",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 24,
+   "stratum": "0",
+   "p": "0.3",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 24,
+   "stratum": "1",
+   "p": "0.05",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 24,
+   "stratum": "1",
+   "p": "0.15",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  },
+  {
+   "n": 24,
+   "stratum": "1",
+   "p": "0.3",
+   "T": 30,
+   "target_rows": 6,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 6
+  }
+ ]
+}

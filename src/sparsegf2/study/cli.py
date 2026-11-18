@@ -9,6 +9,7 @@
     sparsegf2 study run [config.json] [--threads N] [--sizes N ...]
     sparsegf2 study status [config.json] [--json]      what is stored, running, drawn and analyzed
     sparsegf2 study verify [config.json] [--samples N] [--seed S] [--adopt] [--threads N]
+    sparsegf2 study digest DIR [--sample K] [--json]   canonical digests of a data folder
 
 plan     checks the config, lists what will be simulated (per condition: new, more rows, an extension to a larger
          depth, a new observable) and stores the resolved values under <data>/resolved/. Simulates nothing;
@@ -19,6 +20,9 @@ verify   reruns randomly chosen stored trajectories from scratch and compares th
          final layers, stops, contiguous distances, N_log, first touches, I(i:R) at the stored site layers, graphs).
          --adopt: if every rerun is identical, record this SparseGF2 as an engine the data folder takes
          (resolved/engines.json); trajectory files are never rewritten.
+
+digest   the canonical digests (sparsegf2.study.digest) of every stored condition, K sampled trajectories of each
+         and the whole folder: equal digests mean bit-for-bit equal trajectories, however they were stored.
 
 ``plot``, ``analyze`` and ``all`` belong to the optional plotting and analysis layer, which this SparseGF2 does not
 have yet: they are registered and say so (exit status 2).
@@ -46,6 +50,7 @@ from typing import Any
 import numpy as np
 
 from sparsegf2.study import config as config_mod
+from sparsegf2.study import digest as digest_mod
 from sparsegf2.study import engine as engine_mod
 from sparsegf2.study import planner, progress, run, simulate, store, tune
 
@@ -1349,7 +1354,26 @@ def cmd_optional(args) -> int:
 # the parser and the dispatch
 # ---------------------------------------------------------------------------
 
+
+def cmd_digest(args) -> int:
+    data = Path(args.dir)
+    if not (data / "conditions").is_dir():
+        print(f"error: {data}: no conditions folder (not a study data folder)")
+        return 2
+    result = digest_mod.digest_folder(data, args.sample)
+    if args.json:
+        print(json.dumps(result, indent=1))
+        return 0
+    for name, c in result["conditions"].items():
+        print(f"{name}  {c['digest']}  ({c['trajectories']} trajectories)")
+        for t in c["sample"]:
+            print(f"    g={t['g']} c={t['c']}  {t['digest']}")
+    print(f"dataset  {result['digest']}  ({len(result['conditions'])} conditions)")
+    return 0
+
+
 _COMMANDS = {
+    "digest": cmd_digest,
     "plan": cmd_plan,
     "run": cmd_run,
     "verify": cmd_verify,
@@ -1425,6 +1449,16 @@ def configure(parser, parser_class=None) -> None:
             )
         if name in ("plan", "run", "verify"):
             p.add_argument("--json", action="store_true", help="print one JSON object on stdout")
+    p = sub.add_parser("digest", help="canonical digests of a data folder")
+    p.add_argument("dir", help="a study's data folder (the one holding conditions/)")
+    p.add_argument(
+        "--sample",
+        type=int,
+        default=0,
+        metavar="K",
+        help="also list K trajectory digests per condition",
+    )
+    p.add_argument("--json", action="store_true", help="print one JSON object on stdout")
     p = sub.add_parser("new", help="start a study: write NAME.json, checked, and print what to run")
     p.add_argument("name", help="the study's name (its data folder): letters, digits, _, -, .")
     p.add_argument(

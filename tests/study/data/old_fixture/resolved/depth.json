@@ -1,0 +1,10 @@
+{
+ "inputs": {
+  "scaling": "const",
+  "coefficient": 30
+ },
+ "T": {
+  "16": 30,
+  "24": 30
+ }
+}

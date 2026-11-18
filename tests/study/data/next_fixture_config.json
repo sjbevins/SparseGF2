@@ -1,0 +1,11 @@
+{
+  "study": "fx-next",
+  "location": {"data": "data"},
+  "betas": {"list": ["0", "1"]},
+  "sampling": {"mode": "direct", "graphs_per_beta": 6},
+  "sizes": [16, 24],
+  "rates": {"list": ["0.05", "0.15", "0.3"]},
+  "depth": {"scaling": "const", "coefficient": 30},
+  "record": ["k", "d_cont", "N_log"],
+  "run": {"threads": 2, "chunk": 4}
+}
