@@ -139,50 +139,86 @@ def test_the_worker_reports_a_mismatch_and_an_error(tmp_path, monkeypatch):
 # resume and growth -----------------------------------------------------------------------------------------------
 
 
-def test_resume_after_interrupt(tmp_path, monkeypatch):
-    """A run that dies after some chunks leaves them stored; running again simulates only what is missing and ends
-    with exactly the trajectories of a run that was never interrupted."""
-    changes = {
-        "sizes": [16],
-        "sampling": {"mode": "direct", "graphs_per_beta": 12},
-        "run": {"chunk": 5},
-    }
-    cfg = _cfg(tmp_path, "cut", **changes)
-    real = simulate._segment
-    calls = []
+CUT = {
+    "sizes": [16],
+    "sampling": {"mode": "direct", "graphs_per_beta": 12},
+    "run": {"chunk": 5},
+}
 
-    def dying(*a, **k):
-        if len(calls) == 3:
-            raise KeyboardInterrupt  # in the middle of the second condition
-        calls.append(1)
-        return real(*a, **k)
 
-    monkeypatch.setattr(simulate, "_segment", dying)
-    plan, msgs = _drive(cfg, 2)
-    monkeypatch.setattr(simulate, "_segment", real)
-    assert msgs[-1][0] == "error" and "KeyboardInterrupt" in msg_text(msgs)
-    # chunks of 5 rows: three stored, the 4th (of the second condition) was lost
-    again = planner.make(cfg)
-    first, second = again.conditions[0], again.conditions[1]
-    assert first.stored == 12 and first.done  # 5 + 5 + 2 rows
-    assert second.stored == 0 and second.actions == ["new"] and not again.problems
-    assert [c.actions for c in again.conditions[1:]] == [["new"]] * (len(again.conditions) - 1)
-    # the interrupted condition resumes: some rows stored, the rest planned
-    cut = [c for c in again.conditions if 0 < c.stored < len(c.target)]
-    assert not cut or cut[0].actions == ["rows"]
-    # run again: the real run, in its own process
+def _resumes_to_a_fresh_run(tmp_path, cfg, name: str) -> None:
     lines: list[str] = []
     assert run.run(cfg, threads=2, display=_silent(), out=lines.append) == 0
-    assert lines[-1].startswith(f"done: {len(again.conditions) - 1} conditions")
     resumed = planner.make(cfg)
-    assert all(c.done for c in resumed.conditions)
+    assert all(c.done for c in resumed.conditions) and not resumed.problems
     assert not (resumed.data / store.MARKER).exists()
-    fresh_plan, _ = _drive(_cfg(tmp_path, "fresh", **changes), 2)
+    assert not list(
+        resumed.data.rglob("*.tmp")
+    )  # a torn temporary file is gone or ignored, never read
+    fresh_plan, _ = _drive(_cfg(tmp_path, name, **CUT), 2)
     _same_data(resumed, fresh_plan)
     lines.clear()
     assert run.run(cfg, display=_silent(), out=lines.append) == 0 and lines == [
         "nothing to simulate"
     ]
+
+
+def test_resume_after_interrupt(tmp_path, monkeypatch):
+    """A run that dies inside a condition, after its first chunk of 5 of 12 rows, keeps that chunk; running again
+    simulates only the other rows and ends with exactly the trajectories of a run that was never interrupted."""
+    cfg = _cfg(tmp_path, "cut", **CUT)
+    real = simulate._segment
+    calls = []
+
+    def dying(*a, **k):
+        if len(calls) == 1:
+            raise KeyboardInterrupt  # the second chunk of the first condition
+        calls.append(1)
+        return real(*a, **k)
+
+    monkeypatch.setattr(simulate, "_segment", dying)
+    _, msgs = _drive(cfg, 2)
+    monkeypatch.setattr(simulate, "_segment", real)
+    assert msgs[-1][0] == "error" and "KeyboardInterrupt" in msg_text(msgs)
+    again = planner.make(cfg)
+    first = again.conditions[0]
+    assert 0 < first.stored < len(first.target) and first.stored == 5
+    assert first.actions == ["rows"] and len(first.new_rows) == 7 and not again.problems
+    assert [c.actions for c in again.conditions[1:]] == [["new"]] * (len(again.conditions) - 1)
+    _resumes_to_a_fresh_run(tmp_path, cfg, "fresh")
+    # the first chunk was kept, not rerun: its segment is the one written before the interrupt
+    assert len(store.segments(planner.make(cfg).conditions[0].folder)) == 3
+
+
+def test_resume_after_a_torn_segment_write(tmp_path, monkeypatch):
+    """The interrupt comes while a segment is being written (after its temporary file, before the rename): the file
+    the run leaves is a temporary one that no reader takes for data, and the next run redoes that chunk."""
+    cfg = _cfg(tmp_path, "torn", **CUT)
+    real = store.os.replace
+    hits = []
+
+    def tearing(src, dst):
+        if str(dst).endswith(".npz") and "seg-" in str(dst) and len(hits) == 1:
+            hits.append(1)
+            raise KeyboardInterrupt
+        if str(dst).endswith(".npz") and "seg-" in str(dst):
+            hits.append(0)
+        return real(src, dst)
+
+    monkeypatch.setattr(store.os, "replace", tearing)
+    _, msgs = _drive(cfg, 2)
+    monkeypatch.setattr(store.os, "replace", real)
+    assert msgs[-1][0] == "error" and "KeyboardInterrupt" in msg_text(msgs)
+    folder = planner.make(cfg).conditions[0].folder
+    assert len(list(folder.glob("seg-*.npz.tmp"))) == 1  # the torn write's leftover
+    tmp = next(folder.glob("seg-*.npz.tmp"))
+    tmp.write_bytes(tmp.read_bytes()[:100])  # and it is a truncated file, as a crash would leave
+    again = planner.make(cfg)
+    first = again.conditions[0]
+    assert first.stored == 5 and first.actions == ["rows"] and not again.problems
+    s = store.read(first.folder)  # readable: the partial file is not a segment
+    assert len(s["g"]) == 5
+    _resumes_to_a_fresh_run(tmp_path, cfg, "fresh_torn")
 
 
 def msg_text(msgs) -> str:
