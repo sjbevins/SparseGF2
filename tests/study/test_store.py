@@ -294,11 +294,21 @@ def test_another_machines_fresh_marker_refuses_the_lock(tmp_path):
 def test_the_marker_is_renewed_and_removed_only_by_its_writer(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "HEARTBEAT_SECONDS", 0.05)
     with store.lock(tmp_path, {"command": "run"}):
-        first = store.marker(tmp_path)
         deadline = time.time() + 20
-        while store.marker(tmp_path)["heartbeat"] == first["heartbeat"] and time.time() < deadline:
+
+        def read() -> dict:
+            # marker() is None on any OSError, including a read while the heartbeat replaces the file: retry
+            while time.time() < deadline:
+                m = store.marker(tmp_path)
+                if m is not None:
+                    return m
+                time.sleep(0.01)
+            raise AssertionError("no readable marker before the deadline")
+
+        first = read()
+        while read()["heartbeat"] == first["heartbeat"] and time.time() < deadline:
             time.sleep(0.05)
-        assert store.marker(tmp_path)["heartbeat"] > first["heartbeat"]
+        assert read()["heartbeat"] > first["heartbeat"]
         mine = json.loads((tmp_path / store.MARKER).read_text(encoding="utf-8"))
         (tmp_path / store.MARKER).write_text(
             json.dumps(mine | {"token": "another writer"}), encoding="utf-8"

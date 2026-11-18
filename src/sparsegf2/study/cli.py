@@ -30,10 +30,13 @@ message says what to change), 1 a mismatch or an internal error, 130 stopped (Ct
 from __future__ import annotations
 
 import argparse
+import contextlib
 import importlib
 import importlib.util
+import io
 import json
 import os
+import sys
 import time
 from collections.abc import Sequence
 from fractions import Fraction
@@ -611,13 +614,45 @@ def cmd_plan(args) -> int:
 
 def cmd_run(args) -> int:
     cfg = config_mod.load(args.config)
-    return run.run(
-        cfg,
-        threads=args.threads,
-        sizes=getattr(args, "sizes", None) or None,
-        describe=describe,
-        config_path=args.config,
+    sizes = getattr(args, "sizes", None) or None
+    if not getattr(args, "json", False):
+        return run.run(
+            cfg, threads=args.threads, sizes=sizes, describe=describe, config_path=args.config
+        )
+    # --json: stdout carries one JSON object; the progress display goes to stderr, the messages into the object
+    plan = planner.make(cfg)
+    work = [c for c in plan.conditions if not c.done and (not sizes or c.n in sizes)]
+    messages: list[str] = []
+    t0 = time.perf_counter()
+    with contextlib.redirect_stdout(sys.stderr):
+        code = run.run(
+            cfg,
+            threads=args.threads,
+            sizes=sizes,
+            describe=describe,
+            display=progress.Display(stream=sys.stderr),
+            out=messages.append,
+            config_path=args.config,
+        )
+    seconds = time.perf_counter() - t0
+    done = code == 0
+    print(
+        json.dumps(
+            {
+                "ok": done,
+                "status": code,
+                "study": cfg["study"],
+                "data": str(plan.data),
+                "engine": engine_mod.record()["id"],
+                "conditions": len(work) if done else 0,
+                "trajectories": sum(c.rows_to_simulate for c in work) if done else 0,
+                "seconds": seconds,
+                "messages": messages,
+            },
+            indent=1,
+        )
     )
+    return code
 
 
 # ---------------------------------------------------------------------------
@@ -632,12 +667,38 @@ def _stored_dcont(c) -> bool:
 
 
 def cmd_verify(args) -> int:
+    """Rerun stored trajectories and compare. With --json one object: seed, trajectories and conditions compared,
+    the records compared, identical, the mismatches, and with --adopt whether the engine was adopted."""
+    if not getattr(args, "json", False):
+        return _verify(args, {})
+    report: dict = {}
+    text = io.StringIO()
+    with contextlib.redirect_stdout(text):
+        code = _verify(args, report)
+    out = {
+        "ok": code == 0,
+        "status": code,
+        "seed": None,
+        "trajectories": 0,
+        "conditions": [],
+        "records_compared": [],
+        "identical": None,
+        "mismatches": [],
+        "adopt": None,
+    } | report
+    out["messages"] = text.getvalue().splitlines()
+    print(json.dumps(out, indent=1))
+    return code
+
+
+def _verify(args, report: dict) -> int:
     cfg = config_mod.load(args.config)
     threads = _threads(cfg, args.threads)
     plan = planner.make(cfg)
     stored = [c for c in plan.conditions if c.stored]
     if not stored:
         print("nothing stored yet")
+        report["identical"] = True
         return 0
     seed = (
         args.seed if args.seed is not None else int(np.random.SeedSequence().entropy % 2**32)  # type: ignore[operator]
@@ -649,12 +710,17 @@ def cmd_verify(args) -> int:
     for j in sorted(pick):
         ci, i = pool[j]
         chosen.setdefault(ci, []).append(i)
+    report["seed"] = seed
+    report["trajectories"] = len(pick)
     print(
         f"verify: {len(pick)} trajectories from {len(chosen)} conditions "
         f"(seed {seed}; repeat with --seed {seed})"
     )
     bad: list = []
     compared_dcont = 0
+    report["conditions"] = []
+    mismatches: list = report.setdefault("mismatches", [])
+    kinds: list = []
     for ci, idx in sorted(chosen.items()):
         c = stored[ci]
         s = store.read(
@@ -692,6 +758,9 @@ def cmd_verify(args) -> int:
             )
             if on
         ]
+        for name in (["d_cont"] if s["dcont"] else []) + others:
+            if name not in kinds:
+                kinds.append(name)
         for ch in simulate.chunks(cfg, c.stratum, c.n, c.p, rows, T, threads, record):
             for j, r in enumerate(ch["rows"]):
                 one = {"rows": [r], "site_layers": ch["site_layers"]} | {
@@ -733,6 +802,25 @@ def cmd_verify(args) -> int:
                 why.append("graph")
             if why:
                 bad.append(f"{c.describe()} (g, c) = {r}: {', '.join(why)} differ")
+                mismatches.append(
+                    {
+                        "condition": c.describe(),
+                        "n": c.n,
+                        "p": c.p,
+                        "g": r[0],
+                        "c": r[1],
+                        "fields": why,
+                    }
+                )
+        report["conditions"].append(
+            {
+                "condition": c.describe(),
+                "trajectories": len(idx),
+                "layers": T,
+                "records": (["d_cont"] if s["dcont"] else []) + others,
+                "identical": not any(b.startswith(c.describe()) for b in bad),
+            }
+        )
         print(
             f"  {c.describe()}: {len(idx)} trajectories over 0..{T}"
             + (f" (with {', '.join(others)})" if others else "")
@@ -740,21 +828,28 @@ def cmd_verify(args) -> int:
             + ("identical" if not any(b.startswith(c.describe()) for b in bad) else "MISMATCH"),
             flush=True,
         )
+    report["records_compared"] = ["k", *kinds]
+    report["identical"] = not bad
     if bad:
         print("\n".join(bad))
         if getattr(args, "adopt", False):
             print("not adopted: stored trajectories differ with this engine")
+            report["adopt"] = {"adopted": False, "reason": "stored trajectories differ"}
         return 1
     print(f"all {len(pick)} identical")
     if getattr(args, "adopt", False):
-        return _adopt(plan, args, seed, len(pick), len(chosen), compared_dcont)
+        return _adopt(plan, args, seed, len(pick), len(chosen), compared_dcont, report)
     return 0
 
 
-def _adopt(plan, args, seed: int, checked: int, conditions: int, compared_dcont: int) -> int:
+def _adopt(
+    plan, args, seed: int, checked: int, conditions: int, compared_dcont: int, report=None
+) -> int:
     """Record this SparseGF2's engine as one the data folder takes (resolved/engines.json), after verify reproduced
     `checked` stored trajectories with it, bit for bit. Only that file is written: trajectory files never change."""
+    report = {} if report is None else report
     eng = engine_mod.record()
+    report["adopt"] = {"adopted": False, "engine": eng["id"]}
     stored = (plan.stored_study or {}).get("engine", {}).get("id")
     if not stored:
         print("nothing to adopt: the data folder records no engine yet")
@@ -764,6 +859,7 @@ def _adopt(plan, args, seed: int, checked: int, conditions: int, compared_dcont:
             f"engine {eng['id']} is already this data folder's"
             + ("" if eng["id"] == stored else " (adopted)")
         )
+        report["adopt"]["already"] = True
         return 0
     if checked < ADOPT_MIN:
         print(
@@ -801,6 +897,7 @@ def _adopt(plan, args, seed: int, checked: int, conditions: int, compared_dcont:
             }
         )
         planner._atomic_json(path, rec)
+    report["adopt"]["adopted"] = True
     print(
         f"adopted engine {eng['id']} (sparsegf2 {eng['sparsegf2']}, commit "
         f"{eng['provenance']['git_commit'][:10]}) for {plan.data}: `run` now continues its stored "
@@ -1326,7 +1423,7 @@ def configure(parser, parser_class=None) -> None:
                 help="if every rerun is identical, let `run` continue the data with this SparseGF2 "
                 f"(an engine other than the one that made the data; at least {ADOPT_MIN} samples)",
             )
-        if name in ("plan", "verify"):
+        if name in ("plan", "run", "verify"):
             p.add_argument("--json", action="store_true", help="print one JSON object on stdout")
     p = sub.add_parser("new", help="start a study: write NAME.json, checked, and print what to run")
     p.add_argument("name", help="the study's name (its data folder): letters, digits, _, -, .")

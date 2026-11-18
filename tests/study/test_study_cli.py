@@ -586,3 +586,56 @@ def test_the_study_command_is_in_the_help_and_runs_on_its_own(tmp_path, capsys):
     assert study_cli.main(["check", cfg]) == 0
     assert study_cli.main(["config", cfg]) == 0
     assert "ok: " in capsys.readouterr().out
+
+
+def test_run_and_verify_print_one_json_object(tmp_path, capfd):
+    cfg = _write(tmp_path, "c", rates={"list": ["0.2", "0.3"]})
+    capfd.readouterr()
+    assert study("run", cfg, "--threads", 2, "--json") == 0
+    out, err = capfd.readouterr()
+    r = json.loads(out)  # stdout is the object alone: the progress went to stderr
+    assert r["ok"] and r["status"] == 0 and r["conditions"] == 2 and r["trajectories"] == 8
+    assert r["seconds"] > 0 and r["engine"] == engine_mod.record()["id"]
+    assert any(m.startswith("done: 2 conditions") for m in r["messages"]) or r["messages"] == []
+    assert "conditions" in err  # the display
+    assert study("run", cfg, "--json") == 0
+    r = json.loads(capfd.readouterr().out)
+    assert r["ok"] and r["conditions"] == 0 and r["messages"][-1] == "nothing to simulate"
+    assert study("run", cfg, "--sizes", 99, "--json") == 2
+    r = json.loads(capfd.readouterr().out)
+    assert not r["ok"] and r["status"] == 2 and "not switched on" in r["messages"][0]
+    # verify: identical
+    assert (
+        study("verify", cfg, "--samples", 6, "--seed", 4, "--threads", 2, "--json", "--adopt") == 0
+    )
+    v = json.loads(capfd.readouterr().out)
+    assert v["ok"] and v["identical"] is True and v["seed"] == 4 and v["trajectories"] == 6
+    assert v["records_compared"] == ["k", "d_cont"] and v["mismatches"] == []
+    assert sum(c["trajectories"] for c in v["conditions"]) == 6 and all(
+        c["identical"] for c in v["conditions"]
+    )
+    assert v["adopt"]["adopted"] is False and v["adopt"]["already"] is True
+    assert v["adopt"]["engine"] == engine_mod.record()["id"]
+    # verify: a mismatch, with the fields and the (g, c) of each
+    c = planner.make(config_mod.load(cfg)).conditions[0]
+    seg = store.segments(c.folder)[0]
+    with np.load(seg) as f:
+        z = dict(f)
+    z["dcont_values"] = z["dcont_values"].copy()
+    z["dcont_values"][1] += 1
+    seg.unlink()
+    np.savez(seg, **z)
+    assert (
+        study("verify", cfg, "--samples", 8, "--seed", 0, "--threads", 2, "--json", "--adopt") == 1
+    )
+    v = json.loads(capfd.readouterr().out)
+    assert not v["ok"] and v["status"] == 1 and v["identical"] is False
+    assert v["mismatches"] and v["mismatches"][0]["fields"] == ["contiguous distance"]
+    assert {"condition", "g", "c", "n", "p"} <= set(v["mismatches"][0])
+    assert v["adopt"] == {"adopted": False, "reason": "stored trajectories differ"}
+    assert not all(c["identical"] for c in v["conditions"])
+    # nothing stored: identical, no seed
+    empty = _write(tmp_path, "empty", location={"data": "empty"})
+    assert study("verify", empty, "--json") == 0
+    v = json.loads(capfd.readouterr().out)
+    assert v["ok"] and v["seed"] is None and v["conditions"] == []
