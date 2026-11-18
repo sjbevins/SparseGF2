@@ -38,6 +38,7 @@ examples:
       --couplings 0 0.5 1 2
   sparsegf2 curves runs/erasure --eps 0.05 0.1 0.2 --delta 0.01
   sparsegf2 sweep run sweep.json runs/ws   # a Watts-Strogatz sweep (docs/SWEEPS.md)
+  sparsegf2 study run study.json           # a JSON-config survey study (sparsegf2 study --help)
   sparsegf2 mcp                   # MCP server over stdio (for Claude and other agents)
 
 Every command accepts --json: one JSON object on stdout, logs on stderr.
@@ -149,6 +150,20 @@ _SWEEP_HELP = """examples:
 
 docs/SWEEPS.md describes the spec, the files and the seeds. Ctrl-C keeps every saved part;
 running again resumes.
+"""
+
+
+_STUDY_HELP = """examples:
+  sparsegf2 study new mystudy --data runs/mystudy   # write mystudy.json, checked
+  sparsegf2 study check mystudy.json --json
+  sparsegf2 study plan mystudy.json --estimate      # what will be simulated, and how long it takes
+  sparsegf2 study run mystudy.json --threads 16     # resume or grow by running again
+  sparsegf2 study status mystudy.json --json
+  sparsegf2 study verify mystudy.json --samples 20  # rerun stored trajectories, compare bit for bit
+
+The config is one JSON file (sparsegf2 study schema, sparsegf2 study options). plot, analyze and all belong
+to the optional plotting and analysis layer. Exit codes: 0 done, 2 a config or data problem, 1 a mismatch
+or internal error, 130 stopped.
 """
 
 
@@ -384,6 +399,11 @@ def _build_parser() -> _Parser:
         q.add_argument(name, metavar=name.upper() if name != "directory" else "DIR")
     for q in actions.choices.values():
         q.add_argument("--json", action="store_true", help="print one JSON object on stdout")
+
+    p = add("study", "Run, plan, check and verify a survey study (a JSON config).", _STUDY_HELP)
+    from sparsegf2.study import cli as study_cli
+
+    study_cli.configure(p, _Parser)
 
     add("mcp", "Start the MCP server over stdio.", _MCP_HELP)
     return parser
@@ -992,6 +1012,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             _error("UsageError", str(exc), as_json)
             return EXIT_USAGE
         return mcp_server.main([])
+    if args.command == "study":
+        from sparsegf2.study import cli as study_cli
+
+        try:
+            return study_cli.main_args(args)
+        except Exception as exc:  # an internal error: reported, never a traceback on stdout
+            _error(type(exc).__name__, f"internal error: {exc}", as_json)
+            return EXIT_INTERNAL
     start = time.perf_counter()
     try:
         result, code = _COMMANDS[args.command](args)
