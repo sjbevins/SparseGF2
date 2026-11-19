@@ -607,6 +607,8 @@ def cmd_plan(args) -> int:
         print(
             json.dumps(
                 {
+                    "ok": not plan.problems,
+                    "status": 2 if plan.problems else 0,
                     "summary": planner.summary(plan),
                     "problems": plan.problems,
                     "data": str(plan.data),
@@ -648,16 +650,20 @@ def cmd_run(args) -> int:
     work = [c for c in plan.conditions if not c.done and (not sizes or c.n in sizes)]
     messages: list[str] = []
     t0 = time.perf_counter()
-    with contextlib.redirect_stdout(sys.stderr):
-        code = run.run(
-            cfg,
-            threads=args.threads,
-            sizes=sizes,
-            describe=describe,
-            display=progress.Display(stream=sys.stderr),
-            out=messages.append,
-            config_path=args.config,
-        )
+    try:
+        with contextlib.redirect_stdout(sys.stderr):
+            code = run.run(
+                cfg,
+                threads=args.threads,
+                sizes=sizes,
+                describe=describe,
+                display=progress.Display(stream=sys.stderr),
+                out=messages.append,
+                config_path=args.config,
+            )
+    except BaseException:  # main_args prints the error's object; the messages so far go to stderr
+        print("\n".join(messages), file=sys.stderr)
+        raise
     seconds = time.perf_counter() - t0
     done = code == 0
     print(
@@ -697,8 +703,12 @@ def cmd_verify(args) -> int:
         return _verify(args, {})
     report: dict = {}
     text = io.StringIO()
-    with contextlib.redirect_stdout(text):
-        code = _verify(args, report)
+    try:
+        with contextlib.redirect_stdout(text):
+            code = _verify(args, report)
+    except BaseException:  # main_args prints the error's object; the text so far goes to stderr
+        print(text.getvalue(), end="", file=sys.stderr)
+        raise
     out = {
         "ok": code == 0,
         "status": code,
@@ -998,16 +1008,13 @@ def cmd_new(args) -> int:
     """Write NAME.json for a new study (the starter, or the science keys of --like CONFIG), checked, and say what
     next."""
     name = args.name[:-5] if args.name.endswith(".json") else args.name
-    if not config_mod.NAME.match(name):
-        print(
-            f'error: "{name}" is not a study name: letters, digits, "_", "-", "." '
-            "(it names the data folder)"
+    if not config_mod.NAME.match(name):  # a ValueError: "error: ..." and status 2 (main_args)
+        raise ValueError(
+            f'"{name}" is not a study name: letters, digits, "_", "-", "." (it names the data folder)'
         )
-        return 2
     path = Path(args.out) if args.out else Path(f"{name}.json")
     if path.exists() and not args.force:
-        print(f"error: {path} exists; give another name, --out FILE, or --force to replace it")
-        return 2
+        raise ValueError(f"{path} exists; give another name, --out FILE, or --force to replace it")
     if args.like:
         base = json.loads(Path(args.like).read_text(encoding="utf-8-sig"))
         raw = {
@@ -1023,11 +1030,9 @@ def cmd_new(args) -> int:
     cfg = config_mod.check(raw, source=str(path), base=path.resolve().parent)
     data = config_mod.path(cfg, cfg["location"]["data"])
     if (data / "conditions").exists() and any((data / "conditions").iterdir()):
-        print(
-            f"error: a study named {name} already has data in {data}; choose another name, or use "
-            "its own config"
+        raise ValueError(
+            f"a study named {name} already has data in {data}; choose another name, or use its own config"
         )
-        return 2
     path.write_text(json.dumps(raw, indent=2) + "\n", encoding="utf-8")
     shown = path.name if path.resolve().parent == Path.cwd().resolve() else str(path.resolve())
     nxt = [
@@ -1065,7 +1070,18 @@ def cmd_check(args) -> int:
         cfg = config_mod.load(args.config)
     except config_mod.ConfigError as e:
         if args.json:
-            print(json.dumps({"ok": False, "config": here, "problems": e.problems}, indent=1))
+            print(
+                json.dumps(
+                    {
+                        "ok": False,
+                        "status": 2,
+                        "config": here,
+                        "problems": e.problems,
+                        "messages": str(e).splitlines(),
+                    },
+                    indent=1,
+                )
+            )
         else:
             print(e)
         return 2
@@ -1080,10 +1096,22 @@ def cmd_check(args) -> int:
     ]
     why += planner.records_problems(plan)  # site layers beyond a depth
     if why:  # the config is well formed, but this SparseGF2 cannot run it, or it asks what no run can record
+        text = f"{here}: {len(why)} problem(s):\n" + "\n".join(f"  - {w}" for w in why)
         if args.json:
-            print(json.dumps({"ok": False, "config": here, "problems": why}, indent=1))
+            print(
+                json.dumps(
+                    {
+                        "ok": False,
+                        "status": 2,
+                        "config": here,
+                        "problems": why,
+                        "messages": text.splitlines(),
+                    },
+                    indent=1,
+                )
+            )
         else:
-            print(f"{here}: {len(why)} problem(s):\n" + "\n".join(f"  - {w}" for w in why))
+            print(text)
         return 2
     rule = cfg["circuit"]["stop_at_distance"]
     out = {
@@ -1421,8 +1449,7 @@ def cmd_optional(args) -> int:
 def cmd_digest(args) -> int:
     data = Path(args.dir)
     if not (data / "conditions").is_dir():
-        print(f"error: {data}: no conditions folder (not a study data folder)")
-        return 2
+        raise ValueError(f"{data}: no conditions folder (not a study data folder)")
     result = digest_mod.digest_folder(data, args.sample)
     if args.json:
         print(json.dumps(result, indent=1))
@@ -1432,6 +1459,10 @@ def cmd_digest(args) -> int:
         for t in c["sample"]:
             print(f"    g={t['g']} c={t['c']}  {t['digest']}")
     print(f"dataset  {result['digest']}  ({len(result['conditions'])} conditions)")
+    for name, gr in result["graphs"].items():
+        print(f"graphs {name}  {gr['digest']}  ({gr['graphs']} graphs)")
+        for t in gr["sample"]:
+            print(f"    g={t['g']}  {t['digest']}")
     return 0
 
 
@@ -1561,27 +1592,50 @@ def configure(parser, parser_class=None) -> None:
     )
 
 
+def _failure(args, code: int, kind: str, message: str, text: str, extra: dict | None = None) -> int:
+    """How a command that failed ends, returning its exit status: its text on stdout; with --json instead one object on
+    stdout, {"ok": false, "status": code, "error": {"type": kind, "message": message}, "messages": the text's lines}
+    (and `extra`, such as a config error's "problems"), and the text on stderr."""
+    if not getattr(args, "json", False):
+        print(text)
+        return code
+    print(text, file=sys.stderr)
+    out = {
+        "ok": False,
+        "status": code,
+        "error": {"type": kind, "message": message},
+        "messages": text.splitlines(),
+    }
+    print(json.dumps(out | (extra or {}), indent=1))
+    return code
+
+
 def main_args(args: argparse.Namespace) -> int:
-    """Run the parsed study command; returns the exit status."""
+    """Run the parsed study command; returns the exit status. With --json an error is one JSON object on stdout too
+    (_failure), whatever the command."""
     try:
         return _COMMANDS[args.study_command](args)
     except config_mod.ConfigError as e:
-        print(e)
-        return 2
+        return _failure(args, 2, "ConfigError", str(e), str(e), {"problems": e.problems})
     except (FileNotFoundError, NotImplementedError, ValueError, store.Busy) as e:
-        print(f"error: {e}")
-        return 2
+        return _failure(args, 2, type(e).__name__, str(e), f"error: {e}")
     except simulate.Mismatch as e:
-        print(f"MISMATCH: {e}")
-        return 1
+        return _failure(args, 1, "Mismatch", str(e), f"MISMATCH: {e}")
     except (
         KeyboardInterrupt
     ):  # the simulation has its own message (run.run_worker); this covers the rest
-        print()
-        print(
+        text = (
             "stopped (Ctrl+C): everything already stored is kept; run the command again to continue"
         )
+        if getattr(args, "json", False):
+            return _failure(args, 130, "Interrupted", text, text)
+        print()
+        print(text)
         return 130
+    except Exception as e:  # internal: the sparsegf2 command reports it on stderr, or here as JSON
+        if not getattr(args, "json", False):
+            raise
+        return _failure(args, 1, type(e).__name__, f"internal error: {e}", f"internal error: {e}")
 
 
 def main(argv: Sequence[str] | None = None) -> int:

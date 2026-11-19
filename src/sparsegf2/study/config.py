@@ -977,8 +977,11 @@ def _record_extras(cfg: dict, errors: list) -> list:
                     f'"{where}": "{name}" cannot be recorded under "circuit.stop_at_distance" (a row the '
                     "rule ends has no later layers): remove the rule or the record"
                 )
-            if ok:
-                cfg.setdefault("extras", {})[name] = {"depths": depths, **spec}
+            if ok:  # the settings in canonical form (at_depths' observables in one order)
+                cfg.setdefault("extras", {})[name] = {
+                    "depths": depths,
+                    **extras_mod.canonical_params(name, spec),
+                }
         v = {k: x for k, x in v.items() if k in ("name", "enabled")}
         out.append(v)
     return out

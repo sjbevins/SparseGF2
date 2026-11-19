@@ -1,0 +1,10 @@
+{
+ "inputs": {
+  "scaling": "const",
+  "coefficient": 24
+ },
+ "T": {
+  "16": 24
+ },
+ "stop_at_distance": null
+}

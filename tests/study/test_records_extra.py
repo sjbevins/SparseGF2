@@ -298,6 +298,67 @@ def test_a_grown_depth_and_a_run_in_one_go_digest_the_same(tmp_path):
     )
 
 
+def _headers(data: Path) -> list[dict]:
+    """The extra records of every segment header of a data folder, as written."""
+    out = []
+    for folder in digest.condition_folders(data):
+        for seg in store.segments(folder):
+            with np.load(seg) as z:
+                out.append(json.loads(bytes(z["header"]).decode("utf-8")).get("extras", {}))
+    return out
+
+
+def test_observables_in_any_order_grow_verify_and_digest(tmp_path, capsys):
+    """at_depths with its observables listed N_log first: the settings are kept in one canonical order, so a study
+    grown by graphs and then by depth reads, verifies and digests, and equals a run in one go of either order."""
+    entry = {"name": "at_depths", "depths": [0, 5, 12], "observables": ["N_log", "d_cont"]}
+    base = copy.deepcopy(SMALL) | {
+        "record": ["k", entry],
+        "depth": 14,
+        "sampling": {"mode": "direct", "graphs_per_beta": 3},
+    }
+    assert config.check(base)["extras"]["at_depths"]["observables"] == ["d_cont", "N_log"]
+    data = run_config(write(tmp_path, "g3", base, "grown"))
+    more = base | {"sampling": {"mode": "direct", "graphs_per_beta": 5}}
+    plan = planner.make(config.load(write(tmp_path, "g5", more, "grown")))
+    assert {tuple(c.actions) for c in plan.conditions} == {("rows",)}
+    run_config(write(tmp_path, "g5", more, "grown"))
+    deep = copy.deepcopy(more) | {"depth": 30}
+    deep["record"][1]["depths"] = LAYERS
+    final = write(tmp_path, "deep", deep, "grown")
+    plan = planner.make(config.load(final))
+    assert any("extend" in c.actions for c in plan.conditions) and not any(
+        c.rerecord for c in plan.conditions
+    )
+    run_config(final)
+    assert all(len(store.segments(f)) > 1 for f in digest.condition_folders(data))
+    assert all(
+        h["at_depths"]["params"]["observables"] == ["d_cont", "N_log"] for h in _headers(data)
+    )
+    capsys.readouterr()
+    assert study("verify", final, "--samples", 10, "--seed", 3) == 0
+    assert "all 10 identical" in capsys.readouterr().out
+    grown = digest.digest_folder(data)
+    one = run_config(write(tmp_path, "one", deep, "one"))
+    canon = copy.deepcopy(deep)
+    canon["record"][1]["observables"] = ["d_cont", "N_log"]
+    two = run_config(write(tmp_path, "two", canon, "two"))
+    assert grown == digest.digest_folder(one) == digest.digest_folder(two)
+    # a folder whose segments wrote the settings in another order (before they were canonical) reads as one record
+    folder = digest.condition_folders(data)[0]
+    seg = store.segments(folder)[0]
+    with np.load(seg) as z:
+        arrays = {k: z[k] for k in z.files}
+    header = json.loads(bytes(arrays["header"]).decode("utf-8"))
+    header["extras"]["at_depths"]["params"]["observables"] = ["N_log", "d_cont"]
+    arrays["header"] = np.frombuffer(json.dumps(header, sort_keys=True).encode("utf-8"), np.uint8)
+    np.savez_compressed(seg, **arrays)
+    assert _headers(data)[0]["at_depths"]["params"]["observables"] == ["N_log", "d_cont"]
+    s = store.read(folder, want_extras=True)
+    assert s["extras"]["at_depths"]["params"]["observables"] == ["d_cont", "N_log"]
+    assert digest.digest_folder(data) == grown
+
+
 def test_a_study_without_the_records_is_recorded_again_and_keeps_them(tmp_path):
     plain = write(tmp_path, "plain", SMALL, "grow", record=["k"])
     data = run_config(plain)

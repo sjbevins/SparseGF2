@@ -2,7 +2,8 @@
 
 <data>/conditions/n<nnnn>_<stratum tag>_p<p>/      (tag b<beta key>, or m<mmmm> for a fixed-m stratum)
     seg-t<t_from>-<t_to>-<part>.npz   one segment: some rows simulated over layers t_from..t_to
-    condition.json                    the condition's identity (what every segment must agree with)
+    condition.json                    the condition's identity (what every segment must agree with; compared
+                                      without the stratum's derived theta, same_identity)
 
 A segment holds, for each of its rows (one trajectory, graph g and circuit c):
     g, c (int64)              the trajectory (its engine index is u = g * 2^32 + c)
@@ -88,6 +89,27 @@ UNKNOWN_SITE = (
 
 def condition_dir(data: Path, n: int, tag: str, p: str) -> Path:
     return Path(data) / "conditions" / f"n{n:04d}_{tag}_p{p}"
+
+
+# the stratum fields of an identity derived from the others: theta = arcsin(sqrt(beta)) is a float from math.asin,
+# which is not correctly rounded on every platform, so its last digit can differ between the OS that wrote a folder
+# and the one that grows it. The stratum's exact key and beta string identify it; theta is stored, never compared.
+DERIVED = ("theta",)
+
+
+def identity_key(identity: dict) -> dict:
+    """A condition's identity as it is compared (a copy, JSON types): without the derived stratum fields (DERIVED)."""
+    out = json.loads(json.dumps(identity))
+    stratum = out.get("stratum")
+    if isinstance(stratum, dict):
+        for key in DERIVED:
+            stratum.pop(key, None)
+    return out
+
+
+def same_identity(a: dict, b: dict) -> bool:
+    """Whether two identities are the same condition (identity_key: every field but the derived theta)."""
+    return identity_key(a) == identity_key(b)
 
 
 # change points ----------------------------------------------------------------------------------
@@ -203,8 +225,8 @@ def write_segment(
     folder.mkdir(parents=True, exist_ok=True)
     ident_path = folder / "condition.json"
     text = json.dumps(identity, indent=1, sort_keys=True)
-    if ident_path.exists():
-        if ident_path.read_text(encoding="utf-8") != text:
+    if ident_path.exists():  # kept as written; compared without the derived theta (same_identity)
+        if not same_identity(json.loads(ident_path.read_text(encoding="utf-8")), identity):
             raise ValueError(f"{folder}: identity differs from the stored condition.json")
     else:
         _atomic_write(ident_path, text.encode("utf-8"))
@@ -329,8 +351,19 @@ def read_segment(
         )
         header.setdefault("dcont_cap", None)
         header.setdefault("stop", None)
-        header.setdefault("extras", {})
+        header["extras"] = _canonical_extras(header.get("extras") or {})
     return arrays, header
+
+
+def _canonical_extras(held: dict) -> dict:
+    """A segment header's extra records with their settings in canonical form (extras.canonical_params), so segments
+    written with the same settings listed in another order read as one record."""
+    from sparsegf2.study import extras as extras_mod
+
+    return {
+        kind: {**e, "params": extras_mod.canonical_params(kind, e["params"])}
+        for kind, e in held.items()
+    }
 
 
 def read(
@@ -390,7 +423,7 @@ def read(
         a, h = read_segment(path, want_dcont, want_nlog, want_touch, want_sites, want_extras)
         if identity is None:
             identity = h["identity"]
-        elif h["identity"] != identity:
+        elif not same_identity(h["identity"], identity):
             raise ValueError(f"{path}: identity differs from the condition's other segments")
         engines.add(h["engine"]["id"])
         dcont &= h["has_dcont"]

@@ -6,7 +6,8 @@ Each is a probe of the engine with its own checkpoints, so none changes a trajec
 
 ``at_depths``
     d_cont and/or N_log at the listed layers: ``{"name": "at_depths", "depths": [64], "observables": ["d_cont"]}``
-    (``"cap": c`` records min(d_cont, c)). Arrays: ``dcont`` and ``nlog`` (uint16, rows x layers), 0 where k = 0.
+    (``"cap": c`` records min(d_cont, c)); the observables are kept in the order d_cont, N_log whatever order the
+    config lists them in (``canonical_params``). Arrays: ``dcont`` and ``nlog`` (uint16, rows x layers), 0 where k = 0.
     This is the zero-extension convention of the engine (``engine.ZERO_EXTENSION``, ``d0-zero-after-purification/1``:
     d_cont = 0 wherever k = 0, so a purified row has a defined value at every layer). It differs from the older
     per-layer script ``sim_rd.py`` of the Watts-Strogatz studies, which stored NaN there: a value read from an old
@@ -113,15 +114,26 @@ def resolve(spec: dict, n: int) -> list[int]:
     return sorted(int(x) for x in layers)
 
 
+def canonical_params(kind: str, params: dict) -> dict:
+    """A kind's settings in their one canonical form (a copy): at_depths lists its observables in the order of
+    OBSERVABLES, whatever order a config or a stored segment wrote them in. Equal settings then compare equal (a
+    grown folder stays readable) and digest equal (the settings are part of every trajectory digest)."""
+    out = json.loads(json.dumps(params))
+    if kind == "at_depths" and isinstance(out.get("observables"), list):
+        out["observables"] = [o for o in OBSERVABLES if o in out["observables"]]
+    return out
+
+
 def at(cfg: dict, n: int) -> dict[str, dict]:
-    """The extra records the config asks at size n: kind -> {"layers": (...), "params": {...}} (empty: none)."""
+    """The extra records the config asks at size n: kind -> {"layers": (...), "params": {...}} (empty: none); the
+    settings in canonical form (canonical_params)."""
     out = {}
     for kind, spec in (cfg.get("extras") or {}).items():
         layers = resolve(spec, n)
         if layers:
             out[kind] = {
                 "layers": tuple(layers),
-                "params": {k: v for k, v in spec.items() if k != "depths"},
+                "params": canonical_params(kind, {k: v for k, v in spec.items() if k != "depths"}),
             }
     return out
 
@@ -164,7 +176,7 @@ def merge(a: dict | None, b: dict | None) -> dict[str, dict]:
             if kind not in out:
                 out[kind] = {
                     "layers": tuple(e["layers"]),
-                    "params": json.loads(json.dumps(e["params"])),
+                    "params": canonical_params(kind, e["params"]),
                 }
                 continue
             mine = out[kind]

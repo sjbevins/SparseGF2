@@ -1,0 +1,25 @@
+{
+ "circuit": {
+  "gates_per_layer": 4,
+  "periodic": true,
+  "picture": "purification",
+  "random_orientation": false,
+  "schedule": "random_edges",
+  "stop_at_purification": true
+ },
+ "format": "ws-survey/1",
+ "k": 4,
+ "law": "ws-range2-vertex-major/2",
+ "n": 8,
+ "p": "0.2",
+ "seeds": {
+  "circuit": 2026102029,
+  "graph": 2026102017,
+  "measurement": 2026102039
+ },
+ "stratum": {
+  "key": "m10",
+  "kind": "fixed_m",
+  "m": 10
+ }
+}

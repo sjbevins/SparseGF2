@@ -1,0 +1,221 @@
+{
+ "summary": {
+  "conditions": 17,
+  "by_work": {
+   "done": 0,
+   "new": 17,
+   "rows": 0,
+   "extend": 0,
+   "rerecord": 0
+  },
+  "trajectories_to_simulate": 28,
+  "rows_stopped_on_rule": 0,
+  "engines_stored": []
+ },
+ "conditions": [
+  {
+   "n": 8,
+   "stratum": "0",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 2,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 2
+  },
+  {
+   "n": 8,
+   "stratum": "t1-4",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 2,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 2
+  },
+  {
+   "n": 8,
+   "stratum": "0.5",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 3,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 3
+  },
+  {
+   "n": 8,
+   "stratum": "t3-4",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 2,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 2
+  },
+  {
+   "n": 8,
+   "stratum": "1",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 2,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 2
+  },
+  {
+   "n": 8,
+   "stratum": "m0",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 3,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 3
+  },
+  {
+   "n": 8,
+   "stratum": "m2",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 1,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 1
+  },
+  {
+   "n": 8,
+   "stratum": "m3",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 1,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 1
+  },
+  {
+   "n": 8,
+   "stratum": "m4",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 1,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 1
+  },
+  {
+   "n": 8,
+   "stratum": "m5",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 1,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 1
+  },
+  {
+   "n": 8,
+   "stratum": "m6",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 1,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 1
+  },
+  {
+   "n": 8,
+   "stratum": "m8",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 1,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 1
+  },
+  {
+   "n": 8,
+   "stratum": "m10",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 1,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 1
+  },
+  {
+   "n": 8,
+   "stratum": "m13",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 1,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 1
+  },
+  {
+   "n": 8,
+   "stratum": "m14",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 2,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 2
+  },
+  {
+   "n": 8,
+   "stratum": "m15",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 1,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 1
+  },
+  {
+   "n": 8,
+   "stratum": "m16",
+   "p": "0.2",
+   "T": 16,
+   "target_rows": 3,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 3
+  }
+ ]
+}

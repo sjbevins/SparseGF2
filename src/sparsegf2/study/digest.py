@@ -1,4 +1,4 @@
-"""Canonical digests of stored trajectories, conditions and data folders (the bit-for-bit criterion).
+"""Canonical digests of stored trajectories, conditions, data folders and graphs (the bit-for-bit criterion).
 
 A digest says "these are exactly the numbers the simulation produced", independent of how they were stored: how the
 rows were split into chunks and segments, how many threads wrote them, the file compression and the segment headers
@@ -32,7 +32,10 @@ Trajectory digest = sha256 of, in this order,
 
 Extra records (the same version 1: a folder without them digests as before, byte for byte). For each kind a folder
 holds (``at_depths``, ``erasure``, ``prefix_information``; study/extras.py), in this order, after the lines above:
-    ``str("<kind> settings")``, ``str(json)``         the kind's settings as compact JSON with sorted keys
+    ``str("<kind> settings")``, ``str(json)``         the kind's settings as compact JSON with sorted keys, in
+                                                       canonical form (extras.canonical_params: at_depths lists its
+                                                       observables in the order d_cont, N_log), so the order a config
+                                                       or a segment wrote them in does not matter
                                                        (``{"cap": null, "observables": ["d_cont"]}``, ...)
     ``arr("<kind>_layers", int32[L])``                 the condition's layers of the kind (every stored one)
     ``arr("<kind>_<name>", dtype[L, ...])``            each array of the kind in name order, the row's slice: at_depths
@@ -55,21 +58,40 @@ Condition digest = sha256 of ``str("sparsegf2.study.digest/1 condition")`` and t
 ascending (as bytes) and concatenated. Dataset digest = the same over the condition digests, with ``str("... dataset")``.
 Because the identity is inside every trajectory digest, equal digests mean the same trajectories of the same
 conditions, whatever order the rows or conditions were stored in.
+
+Graph digests (the same version 1, beside the others: they enter no trajectory, condition or dataset digest, which
+are unchanged by them). A data folder caches the graphs of each size n and stratum in ``graphs/n<nnnn>_<tag>.npz``
+(tag: the stratum's part of the condition folder name, ``b<beta key>`` or ``m<mmmm>``; ``edges`` and ``ptr`` hold
+graph g's edge list as ``edges[ptr[g]:ptr[g + 1]]``; a name ending in ``.tmp.npz`` is a save in progress and is
+skipped). Per cache file, with n the decimal number of its name:
+    graph digest of graph g = ``identity.edge_digest(edges_g, n)`` as 32 bytes: sha256 of the bytes
+                              ``b"SGF2EDGES1\\x00"``, n as a uint32, then the canonical edge list (rows (a, b) with
+                              a < b, sorted, as the cache holds them; anything else is a ValueError) as int32 pairs in
+                              row-major order
+    graphs digest           = sha256 of ``str("sparsegf2.study.digest/1 graphs")``, ``str(n)`` (decimal),
+                              ``str(tag)``, the number of graphs G as a uint64, then the G graph digests in the order
+                              g = 0, 1, ..., G - 1 (not sorted: the index names the graph)
+The graphs are the stored ones, compared with nothing: equal graphs digests of two folders mean the same graphs, edge
+for edge, for the same graph indices; a fresh run of a config draws them from the graph law, so its digests check a
+stored folder's graphs against the law. A folder grown by more graphs holds as many as a fresh run of the final
+config.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 import struct
 from collections.abc import Iterable
 from pathlib import Path
 
 import numpy as np
 
-from sparsegf2.study import extras, store
+from sparsegf2.study import extras, identity, store
 
 VERSION = "sparsegf2.study.digest/1"
+GRAPH_FILE = re.compile(r"^n(\d+)_(.+)\.npz$")  # graphs/n<nnnn>_<tag>.npz
 
 
 def _str(s: str) -> bytes:
@@ -171,7 +193,13 @@ def trajectory_digests(stored: dict) -> list[bytes]:
             e = stored["extras"][kind]
             parts += [
                 _str(f"{kind} settings"),
-                _str(json.dumps(e["params"], sort_keys=True, separators=(",", ":"))),
+                _str(
+                    json.dumps(
+                        extras.canonical_params(kind, e["params"]),
+                        sort_keys=True,
+                        separators=(",", ":"),
+                    )
+                ),
                 _arr(f"{kind}_layers", e["layers"], "<i4"),
             ]
             parts += [
@@ -203,20 +231,62 @@ def condition_folders(data: Path) -> list[Path]:
     return sorted(p for p in (Path(data) / "conditions").glob("*") if store.segments(p))
 
 
+def graph_files(data: Path) -> list[Path]:
+    """The graph caches of a data folder (graphs/n<nnnn>_<tag>.npz, saves in progress skipped), sorted by name."""
+    return sorted(
+        p
+        for p in (Path(data) / "graphs").glob("n*_*.npz")
+        if GRAPH_FILE.match(p.name) and not p.name.endswith(".tmp.npz")
+    )
+
+
+def graph_digests(path: Path) -> tuple[int, str, list[bytes]]:
+    """(n, tag, the 32-byte digest of every graph in index order) of a graph cache file (module docstring)."""
+    m = GRAPH_FILE.match(Path(path).name)
+    if m is None:
+        raise ValueError(f"{path}: not a graph cache (graphs/n<nnnn>_<tag>.npz)")
+    n, tag = int(m.group(1)), m.group(2)
+    with np.load(path, allow_pickle=False) as z:
+        ptr, edges = z["ptr"], z["edges"]
+    return (
+        n,
+        tag,
+        [
+            bytes.fromhex(identity.edge_digest(edges[ptr[g] : ptr[g + 1]], n))
+            for g in range(len(ptr) - 1)
+        ],
+    )
+
+
+def graphs_digest(n: int, tag: str, digests: list[bytes]) -> bytes:
+    """The digest of one stratum's graphs at size n: in index order, not sorted (module docstring)."""
+    h = hashlib.sha256(
+        _str(f"{VERSION} graphs") + _str(str(n)) + _str(tag) + struct.pack("<Q", len(digests))
+    )
+    for d in digests:
+        h.update(d)
+    return h.digest()
+
+
+def _spread(count: int, sample: int) -> np.ndarray:
+    """`sample` indices spread evenly over 0..count-1 (fewer when count is smaller)."""
+    if sample <= 0 or count == 0:
+        return np.zeros(0, dtype=int)
+    return np.unique(np.linspace(0, count - 1, min(sample, count)).astype(int))
+
+
 def digest_folder(data: Path, sample: int = 0) -> dict:
-    """{"digest": dataset digest, "conditions": {name: {"digest", "trajectories", "sample": [{"g", "c", "digest"}]}}}
-    (hex strings). The sample is `sample` rows spread evenly over the condition's rows sorted by (g, c)."""
+    """{"digest": dataset digest, "conditions": {name: {"digest", "trajectories", "sample": [{"g", "c", "digest"}]}},
+    "graphs": {name: {"digest", "n", "graphs", "sample": [{"g", "digest"}]}}} (hex strings; graphs keyed by the
+    cache file's stem, n<nnnn>_<tag>). The sample is `sample` rows spread evenly over the condition's rows sorted by
+    (g, c), and as many graphs spread evenly over a cache's graphs."""
     conditions: dict[str, dict] = {}
     heads: list[bytes] = []
     for folder in condition_folders(data):
         s = read_condition(folder)
         digs = trajectory_digests(s)
         order = np.lexsort((s["c"], s["g"]))
-        pick = (
-            order[np.unique(np.linspace(0, len(order) - 1, min(sample, len(order))).astype(int))]
-            if sample > 0
-            else []
-        )
+        pick = order[_spread(len(order), sample)]
         heads.append(condition_digest(digs))
         conditions[folder.name] = {
             "digest": heads[-1].hex(),
@@ -225,7 +295,17 @@ def digest_folder(data: Path, sample: int = 0) -> dict:
                 {"g": int(s["g"][i]), "c": int(s["c"][i]), "digest": digs[i].hex()} for i in pick
             ],
         }
+    graphs: dict[str, dict] = {}
+    for path in graph_files(data):
+        n, tag, digs = graph_digests(path)
+        graphs[path.stem] = {
+            "digest": graphs_digest(n, tag, digs).hex(),
+            "n": n,
+            "graphs": len(digs),
+            "sample": [{"g": int(g), "digest": digs[g].hex()} for g in _spread(len(digs), sample)],
+        }
     return {
         "digest": dataset_digest(heads).hex(),
         "conditions": conditions,
+        "graphs": graphs,
     }

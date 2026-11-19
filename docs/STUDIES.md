@@ -282,14 +282,16 @@ analysis layer, which is not part of this SparseGF2 yet.
 | `run [config] [--threads N] [--sizes N ...]` | do what `plan` lists; every chunk of trajectories is stored as soon as it is done. `--sizes`: only these sizes |
 | `status [config]` | what is stored, running (a live writer and its marker), and made |
 | `verify [config] [--samples N] [--seed S] [--adopt]` | rerun stored trajectories from scratch and compare them bit for bit (below) |
-| `digest DIR [--sample K]` | the canonical digests of a data folder (below) |
+| `digest DIR [--sample K]` | the canonical digests of a data folder: trajectories, conditions, the folder and its graphs (below) |
 | `plot`, `analyze`, `all` | the plotting and analysis layer, not part of this SparseGF2 yet: they say so and exit with status 2 |
 
 `--json` (on `new`, `check`, `plan`, `run`, `status`, `verify`, `digest`) prints one JSON object on stdout and nothing
 else there (progress goes to stderr). `run --json` gives `{ok, status, study, data, engine, conditions,
-trajectories, seconds, messages}`; `plan --json` gives `{summary: {conditions, by_work, trajectories_to_simulate,
-...}, problems, data, estimate}`; `verify --json` gives `{ok, status, seed, trajectories, conditions,
-records_compared, identical, mismatches, adopt, messages}`.
+trajectories, seconds, messages}`; `plan --json` gives `{ok, status, summary: {conditions, by_work,
+trajectories_to_simulate, ...}, problems, data, estimate}`; `verify --json` gives `{ok, status, seed, trajectories,
+conditions, records_compared, identical, mismatches, adopt, messages}`. A command that fails prints one object as
+well, `{ok: false, status, error: {type, message}, messages}` (a config error adds its `problems`), and its text on
+stderr; the exit status is the same as without `--json`.
 
 **Exit status:** `0` done; `2` a config or data problem (the message says what to change: a config error, a missing
 folder, a refused engine, another command writing the folder, a missing layer); `1` a mismatch (`verify` found a
@@ -297,7 +299,8 @@ trajectory that differs, or a chunk failed its audit) or an internal error; `130
 stored is kept; run again to continue).
 
 One writer at a time: a `.lock` file in the data folder is held while `run` or `verify --adopt` writes, and a second
-writer exits with status 2 saying who has it. `status` and `plan` only read.
+writer exits with status 2 saying who has it. `status` only reads; `plan` writes only what it resolved (`resolved/`,
+with `estimate.json` after `--estimate`), never a trajectory, and takes no lock.
 
 `--threads` overrides `run.threads`. With `"auto"`, `run` and `plan --estimate` time a short wave at the first
 condition of each size from n = 2048 and use the fastest thread count (more threads than the memory system can feed
@@ -319,6 +322,8 @@ trajectories never change.
 An interrupted run (Ctrl+C, a crash, a power cut) leaves complete chunks; the next `run` continues. A new size, beta
 or rate is added by adding it to the config. Seeds, the picture, the circuit settings, a stop rule and a stored
 condition's identity cannot change: `plan` names the field and `run` refuses; give the config a new `location.data`.
+The identity's theta = arcsin √β is stored but not compared: it is derived from the exact β, and `math.asin` can round
+its last digit differently on another operating system, where the folder still grows.
 
 An extended or grown folder holds the same numbers as one run in one go. The example below grows a study (more graphs
 and a deeper depth, so some rows extend), runs the final config from scratch into another folder, and compares the
@@ -364,7 +369,8 @@ recorded, some with d_cont) are reproduced identically by this SparseGF2, the en
 mismatch adopts nothing. The criterion that two folders or two engines hold the same trajectories is the digest.
 
 **Digests.** `sparsegf2 study digest DIR [--sample K] [--json]` prints a sha256 of every stored trajectory (K per
-condition on request), of every condition and of the whole folder, computed from what the reader returns: the digest
+condition on request), of every condition, of the whole folder and of its graphs (per size and stratum, with K graph
+digests on request), computed from what the reader returns: the digest
 does not depend on how rows were split into chunks and segments, how many threads wrote them, the compression or the
 engine id, and a row grown by extension digests the same as the row run to the final depth in one go. Equal digests
 mean bit-for-bit equal trajectories of the same conditions. A folder written before a record kind existed digests as
@@ -374,11 +380,13 @@ The encoding is version `sparsegf2.study.digest/1`. **`src/sparsegf2/study/diges
 specification** (its docstring is complete enough to reimplement the digest); in summary:
 
 - A trajectory digest is the sha256 of a byte string made of length-prefixed UTF-8 strings (`uint32` length) and named
-  arrays (the byte `A`, the name, numpy's little-endian dtype code, the dimensions as `int64`, then the elements in C
-  order), little-endian throughout. It starts with the version string, then the identity (n, stratum key, p, graph
-  g, circuit c), then the first passages (`int32[n + 1]`), the final layer and, with a stop rule, the stopped flag;
-  then, for each record the folder holds, its arrays: d_cont's cap and change points, N_log's change points, the
-  first touches, the diagnostic layers and I(i:R), and the extra records' settings and arrays.
+  arrays (the byte `A`, the name, numpy's little-endian dtype code, the number of dimensions as one byte (`uint8`),
+  each dimension as an `int64`, then the elements in C order), little-endian throughout. It starts with the version
+  string, then the identity (n, stratum key, p, graph g, circuit c), then the first passages (`int32[n + 1]`), the
+  final layer and, with a stop rule, the stopped flag; then, for each record the folder holds, its arrays: d_cont's
+  cap and change points, N_log's change points, the first touches, the diagnostic layers and I(i:R), and the extra
+  records' settings (compact JSON with sorted keys, in canonical form: `at_depths` lists its observables as d_cont,
+  N_log in whatever order the config gave them) and arrays.
 - Change points are the layers where the value changes, from layer 0; segment boundaries are not change points; runs
   after the row's final layer are dropped (a stopped row's later values are unknown, a purified row's are 0).
 - A condition digest is the sha256 of a label and the sorted 32-byte trajectory digests; the dataset digest is the
@@ -386,10 +394,16 @@ specification** (its docstring is complete enough to reimplement the digest); in
   were stored in does not matter.
 - A folder that holds d_cont, N_log or first touches in only some of the segments that must hold them is refused
   with a `ValueError` naming the condition, not digested without them.
+- Graph digests sit beside these and change none of them. Per graph cache `graphs/n<nnnn>_<tag>.npz`, each graph's
+  digest is `identity.edge_digest` (the sha256 of the bytes `SGF2EDGES1\0`, n as a `uint32`, then the canonical edge
+  list, a < b and sorted, as `int32` pairs), and the stratum's graphs digest is the sha256 of the label
+  `sparsegf2.study.digest/1 graphs`, n and the tag (as strings), the number of graphs as a `uint64`, then the graph
+  digests in index order. `--json` lists them under `graphs`, keyed `n<nnnn>_<tag>`.
 
 ```python
 result = digest.digest_folder("runs/demo", sample=1)  # what `sparsegf2 study digest runs/demo --sample 1 --json` prints
 assert len(result["digest"]) == 64 and len(result["conditions"]) == 4
+assert set(result["graphs"]) == {"n0016_b0", "n0016_b0.3"}  # the graphs of each (n, beta)
 ```
 
 ## Adopting an existing `ws-survey/1` folder
@@ -435,7 +449,7 @@ graph first) and take errors from the graph means; the module's functions do.
 ```
 <data>/
   conditions/n<nnnn>_<stratum>_p<p>/    one folder per condition
-      condition.json                    its identity: graph law, seeds, circuit settings, stop rule, extras
+      condition.json                    its identity: n, stratum, p, graph law, seeds, circuit settings, stop rule
       seg-t<from>-<to>-<part>.npz       one file per segment of rows over layers from..to
   graphs/n<nnnn>_<stratum>.npz          the cached graphs of (n, beta)
   resolved/                             what plan worked out: betas, rates, depths, conditions, mixture, study

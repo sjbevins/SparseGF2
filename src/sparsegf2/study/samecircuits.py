@@ -4,8 +4,9 @@ A study can be made of the circuits of an earlier one (the same graphs, gates an
 observables of them: set ``"same_circuits_as": "<the other study's data folder>"``. The check compares, at every
 condition (n, stratum, p) that both folders hold:
 
-``identity``  the condition's identity (condition.json: n, stratum, p, graph law, seeds, circuit settings) is equal.
-              This is checked by ``plan`` (a mismatch is a problem that blocks `run`): the circuits would differ.
+``identity``  the condition's identity (condition.json: n, stratum, p, graph law, seeds, circuit settings) is equal
+              (all but the stratum's derived theta: store.same_identity). This is checked by ``plan`` (a mismatch
+              is a problem that blocks `run`): the circuits would differ.
 ``graphs``    the graphs of the two studies, edge for edge, for the graphs both caches hold (<data>/graphs/).
 ``rows``      the stored trajectories, row by row where both hold the row: the final layer and the first passages (k at
               every layer) over the layers both cover. Equal first passages of rows run from the same seeds mean the same
@@ -50,10 +51,12 @@ def identity_problems(plan) -> list[str]:
     if not (other / "conditions").is_dir():
         return [f'"same_circuits_as": {other} holds no conditions (is it a study data folder?)']
     out = []
-    for c, theirs in _shared(plan):
-        mine = simulate.identity(plan.cfg, c.stratum, c.n, c.p)
-        got = json.loads((theirs / "condition.json").read_text(encoding="utf-8"))
-        if json.loads(json.dumps(mine)) != got:
+    for c, theirs in _shared(plan):  # compared without the derived theta (store.identity_key)
+        mine = store.identity_key(simulate.identity(plan.cfg, c.stratum, c.n, c.p))
+        got = store.identity_key(
+            json.loads((theirs / "condition.json").read_text(encoding="utf-8"))
+        )
+        if mine != got:
             keys = sorted(k for k in set(mine) | set(got) if mine.get(k) != got.get(k))
             out.append(
                 f'"same_circuits_as": {c.describe()} is not the circuits of {other}: its '

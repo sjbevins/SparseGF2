@@ -1,0 +1,65 @@
+{
+ "summary": {
+  "conditions": 4,
+  "by_work": {
+   "done": 0,
+   "new": 4,
+   "rows": 0,
+   "extend": 0,
+   "rerecord": 0
+  },
+  "trajectories_to_simulate": 12,
+  "rows_stopped_on_rule": 0,
+  "engines_stored": []
+ },
+ "conditions": [
+  {
+   "n": 16,
+   "stratum": "t1-6",
+   "p": "0.1",
+   "T": 24,
+   "target_rows": 3,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 3
+  },
+  {
+   "n": 16,
+   "stratum": "t1-6",
+   "p": "0.3",
+   "T": 24,
+   "target_rows": 3,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 3
+  },
+  {
+   "n": 16,
+   "stratum": "t5-6",
+   "p": "0.1",
+   "T": 24,
+   "target_rows": 3,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 3
+  },
+  {
+   "n": 16,
+   "stratum": "t5-6",
+   "p": "0.3",
+   "T": 24,
+   "target_rows": 3,
+   "stored_rows": 0,
+   "work": [
+    "new"
+   ],
+   "rows_to_simulate": 3
+  }
+ ]
+}

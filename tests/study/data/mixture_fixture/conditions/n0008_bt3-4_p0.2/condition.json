@@ -1,0 +1,28 @@
+{
+ "circuit": {
+  "gates_per_layer": 4,
+  "periodic": true,
+  "picture": "purification",
+  "random_orientation": false,
+  "schedule": "random_edges",
+  "stop_at_purification": true
+ },
+ "format": "ws-survey/1",
+ "k": 4,
+ "law": "ws-range2-vertex-major/2",
+ "n": 8,
+ "p": "0.2",
+ "seeds": {
+  "circuit": 2026102029,
+  "graph": 2026102017,
+  "measurement": 2026102039
+ },
+ "stratum": {
+  "beta": "0.85355339059327376220042218105242451964241796884424",
+  "formula": "beta = sin^2(pi t / 2)",
+  "key": "t3-4",
+  "kind": "theta",
+  "t": "3/4",
+  "theta": 1.1780972450961724
+ }
+}

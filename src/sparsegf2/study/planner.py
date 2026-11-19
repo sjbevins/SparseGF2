@@ -412,13 +412,23 @@ def mixture_inputs(cfg: dict, pts: list) -> dict:
     }
 
 
+def _inputs_key(inputs) -> Any:
+    """A design's inputs as they are compared: the anchors without their derived fields (store.DERIVED: theta, whose
+    last digit can differ between platforms), so a design stored on one OS is reused on another."""
+    out = json.loads(json.dumps(inputs))
+    for anchor in out.get("anchors", []) if isinstance(out, dict) else []:
+        for key in store.DERIVED:
+            anchor.pop(key, None)
+    return out
+
+
 def mixture_designs(cfg: dict, data: Path, pts: list) -> dict:
     """The design of every size (mixture.design_size), reusing the stored allocation and quotas of a size whose
     inputs are unchanged."""
     path = data / "resolved" / "mixture.json"
     stored = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    if stored is not None and stored.get("inputs") != json.loads(
-        json.dumps(mixture_inputs(cfg, pts))
+    if stored is not None and _inputs_key(stored.get("inputs")) != _inputs_key(
+        mixture_inputs(cfg, pts)
     ):
         stored = None
     out = {}

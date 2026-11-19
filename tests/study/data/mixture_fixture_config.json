@@ -1,0 +1,11 @@
+{
+  "study": "fx-mixture",
+  "location": {"data": "data"},
+  "betas": {"theta_grid": {"count": 5}},
+  "sampling": {"mode": "mixture", "allocation": {"ess_target": 4}, "anchor_graphs": {"share": 0.5}, "ess_check_points": 201},
+  "sizes": [8],
+  "rates": {"list": ["0.2"]},
+  "depth": {"scaling": "const", "coefficient": 16},
+  "record": ["k", "d_cont"],
+  "run": {"threads": 2, "chunk": 8}
+}

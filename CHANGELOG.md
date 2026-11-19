@@ -3,23 +3,29 @@
 ## Unreleased
 
 * **`sparsegf2 study`: studies from a JSON config** (`sparsegf2.study`), ported from a survey framework that ran
-  Watts–Strogatz ensembles. One config gives sizes, betas (a list or a grid uniform in theta), rates, depth and what to
-  record; `new`, `check`, `schema`, `options`, `config`, `plan [--estimate]`, `run`, `status`, `verify [--adopt]` and
-  `digest` print `--json` and exit 0, 2 (config or data problem), 1 (mismatch) or 130. A run stores every chunk of
-  trajectories as it finishes, resumes after an interruption and grows (more graphs, a larger depth, more
-  observables) without changing a stored trajectory. Direct and mixture graph sampling; stop rules; records of k,
-  d_cont (capped or full), N_log, site information and first touches, and the new `record` kinds `at_depths`
-  (d_cont and N_log at given layers, zero where k = 0: `d0-zero-after-purification/1`, unlike the older script that
-  stored NaN), `erasure` and `prefix_information`; the graph analysis `graph_measures`; `same_circuits_as`.
-  `sparsegf2 study digest` gives canonical sha256 digests of trajectories, conditions and folders, independent of how
-  the rows were stored (specification: the docstring of `sparsegf2/study/digest.py`); `verify --adopt` lets this
-  engine continue a folder another engine wrote after reproducing its trajectories; folders of the earlier
-  `ws-survey/1` format are read as they are. `plot`, `analyze` and `all` (the plotting and analysis layer) are not
-  part of it yet and say so. Guide: `docs/STUDIES.md`; the option tables are generated into `docs/STUDY_OPTIONS.md`
+  Watts–Strogatz ensembles. One config gives sizes, betas (a list or a grid uniform in theta), rates, depth and what
+  to record; `new`, `check`, `schema`, `options`, `config`, `plan [--estimate]`, `run`, `status`, `verify [--adopt]`
+  and `digest` exit 0, 2 (config or data problem), 1 (mismatch) or 130, and all but `schema`, `options` and `config`
+  take `--json`: one JSON object on stdout, also when they fail (`{ok: false, status, error, messages}`, the text on
+  stderr). A run stores every chunk of trajectories as it finishes, resumes after an interruption and grows (more
+  graphs, a larger depth, more observables) without changing a stored trajectory. Direct and mixture graph sampling;
+  stop rules; records of k, d_cont (capped or full), N_log, site information and first touches, and the new `record`
+  kinds `at_depths` (d_cont and N_log at given layers, zero where k = 0: `d0-zero-after-purification/1`, unlike the
+  older script that stored NaN), `erasure` and `prefix_information`; the graph analysis `graph_measures`;
+  `same_circuits_as`. `sparsegf2 study digest` gives canonical sha256 digests of trajectories, conditions and folders,
+  independent of how the rows were stored, and of the graphs of each size and stratum, edge for edge (specification:
+  the docstring of `sparsegf2/study/digest.py`). A condition's identity is compared without its theta, derived from
+  the exact beta (`math.asin` may round its last digit otherwise on another OS), so a folder grows on any platform;
+  the settings of `at_depths` are kept in one canonical order. `verify --adopt` lets this engine continue a folder
+  another engine wrote after reproducing its trajectories; folders of the earlier `ws-survey/1` format are read as
+  they are. `plot`, `analyze` and `all` (the plotting and analysis layer) are not part of it yet and say so. Guide:
+  `docs/STUDIES.md`; the option tables are generated into `docs/STUDY_OPTIONS.md`
   (`python -m sparsegf2.study.options`).
   - **Tests:** `tests/study/` (config, planner, store, engine, simulation against recorded values, the commands end to
-    end, resume after interruption, golden digests); `tests/test_docs.py` runs the examples of `docs/STUDIES.md` and
-    checks that `docs/STUDY_OPTIONS.md` is current.
+    end, resume after interruption, golden digests; data folders made by the original framework, of rational betas, of
+    theta points and of a mixture design with fixed-m strata, reproduced digest for digest; its trajectory seeds,
+    quotas, allocations and designs in `next_strata.json`); `tests/test_docs.py` runs the examples of
+    `docs/STUDIES.md` and checks that `docs/STUDY_OPTIONS.md` is current.
 * **Docstrings and messages of `sparsegf2.study`** point at `docs/STUDIES.md`; the engine id is documented as
   provenance that depends on the source text of `simulate.build_circuit`.
 

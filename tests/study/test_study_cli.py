@@ -596,7 +596,7 @@ def test_run_and_verify_print_one_json_object(tmp_path, capfd):
     r = json.loads(out)  # stdout is the object alone: the progress went to stderr
     assert r["ok"] and r["status"] == 0 and r["conditions"] == 2 and r["trajectories"] == 8
     assert r["seconds"] > 0 and r["engine"] == engine_mod.record()["id"]
-    assert any(m.startswith("done: 2 conditions") for m in r["messages"]) or r["messages"] == []
+    assert any(m.startswith("done: 2 conditions") for m in r["messages"]), r["messages"]
     assert "conditions" in err  # the display
     assert study("run", cfg, "--json") == 0
     r = json.loads(capfd.readouterr().out)
@@ -639,3 +639,71 @@ def test_run_and_verify_print_one_json_object(tmp_path, capfd):
     assert study("verify", empty, "--json") == 0
     v = json.loads(capfd.readouterr().out)
     assert v["ok"] and v["seed"] is None and v["conditions"] == []
+
+
+def _one_object(capfd) -> tuple[dict, str]:
+    """stdout parsed as the one JSON object it must be, and stderr."""
+    out, err = capfd.readouterr()
+    return json.loads(out), err
+
+
+def test_json_errors_are_one_object_on_stdout(tmp_path, capfd, monkeypatch):
+    """With --json a command that fails prints one JSON object on stdout too: ok false, the exit status, the error
+    and the messages; the human text goes to stderr. The exit statuses are those without --json."""
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"study": "bad", "beta": {"list": ["1"]}}), encoding="utf-8")
+    capfd.readouterr()
+    for command in ("plan", "run", "status", "verify", "check"):  # a config error
+        assert study(command, bad, "--json") == 2, command
+        r, err = _one_object(capfd)
+        assert r["ok"] is False and r["status"] == 2, command
+        assert any('did you mean "betas"' in p for p in r["problems"]), command
+        assert any('did you mean "betas"' in m for m in r["messages"]), command
+        if command != "check":
+            assert r["error"]["type"] == "ConfigError" and 'did you mean "betas"' in err
+    for args, kind, text in (  # a missing config, a folder that is not a data folder, a bad name
+        (("plan", tmp_path / "missing.json"), "FileNotFoundError", "missing.json"),
+        (("digest", tmp_path), "ValueError", "not a study data folder"),
+        (("new", "bad name", "--out", tmp_path / "b.json"), "ValueError", "not a study name"),
+    ):
+        assert study(*args, "--json") == 2, args
+        r, err = _one_object(capfd)
+        assert r["ok"] is False and r["status"] == 2 and r["error"]["type"] == kind, args
+        assert text in r["error"]["message"] and r["messages"][0].startswith("error: ")
+        assert text in err
+    # a data error: a condition that holds a row twice (store.read refuses it), in every reading command
+    cfg = _write(tmp_path, "c", rates={"list": ["0.2"]})
+    assert study("run", cfg, "--threads", 2) == 0
+    c = planner.make(config_mod.load(cfg)).conditions[0]
+    seg = store.segments(c.folder)[0]
+    (c.folder / seg.name.replace("-00000.npz", "-00009.npz")).write_bytes(seg.read_bytes())
+    capfd.readouterr()
+    for command in ("plan", "status", "verify", "run"):
+        assert study(command, cfg, "--json") == 2, command
+        r, _ = _one_object(capfd)
+        assert r["status"] == 2 and r["error"]["type"] == "ValueError", command
+        assert "stored twice" in r["error"]["message"], command
+    # errors raised during a run: another writer (2), a mismatch (1), Ctrl+C (130), an internal error (1)
+    cfg = _write(tmp_path, "d", location={"data": "d"})
+    for exc, code, kind in (
+        (store.Busy("busy now"), 2, "Busy"),
+        (simulate.Mismatch("differs"), 1, "Mismatch"),
+        (KeyboardInterrupt(), 130, "Interrupted"),
+        (RuntimeError("broken"), 1, "RuntimeError"),
+    ):
+        monkeypatch.setattr(
+            study_cli.run, "run", lambda *a, exc=exc, **k: (_ for _ in ()).throw(exc)
+        )
+        assert study("run", cfg, "--json") == code, kind
+        r, err = _one_object(capfd)
+        assert (
+            r
+            == {
+                "ok": False,
+                "status": code,
+                "error": r["error"],
+                "messages": r["messages"],
+            }
+            and r["error"]["type"] == kind
+        ), kind
+        assert r["messages"] and r["messages"][-1] in err
