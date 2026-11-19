@@ -21,6 +21,8 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+from sparsegf2.study import extras as extras_mod
+
 DEPTH_SCALINGS = ("const", "log2n", "sqrtn", "n", "n2")
 RECORDABLE = {
     "k": "the first passages of k = S(R): k(t) at every layer, exactly",
@@ -34,6 +36,16 @@ RECORDABLE = {
     'list, or per size {"<n>": [...], "default": [...]}',
     "first_touch": "the first layer in which each qubit took part in a gate or a measurement (-1: not by "
     "the row's last layer): N_bare(t), the qubits untouched by layer t, and tau_bare exactly",
+    "at_depths": '{"name": "at_depths", "depths": [...], "observables": ["d_cont", "N_log"], "cap": c}: '
+    "d_cont (optionally capped) and N_log at the listed depths only (0 where k = 0), instead of "
+    "at every layer; k at those depths is read from the first passages",
+    "erasure": '{"name": "erasure", "depths": [...], "max_size": w, "orderings": M, "logical_sites": '
+    'false, "snapshots": false}: at the listed depths the exact number of uncorrectable m-qubit '
+    "regions for m = 1..w, and the histogram of the first-failure sizes over M random orderings with "
+    "its prefix levels (10, 100, ... orderings); N_log and the tableau of the joint state as options",
+    "prefix_information": '{"name": "prefix_information", "depths": [...]}: I(A:R) of the first a '
+    "qubits in the label order, a = 0..n, at the listed depths (two passes, the label order and its "
+    "reverse; k must agree), -1 where k = 0",
 }
 QUANTITIES: dict[str, tuple[str, ...]] = {
     "k/n": ("k",),
@@ -73,6 +85,7 @@ DEFAULTS: dict[str, Any] = {
     "plots": [],
     "analyses": [],
     "graph_analyses": [],
+    "same_circuits_as": None,  # the data folder of a study whose circuits these are (checked by plan and verify)
 }
 SAMPLING_DEFAULTS: dict[str, dict[str, Any]] = {
     "direct": {"graphs_per_beta": 1000},
@@ -145,6 +158,7 @@ def check(raw: dict, source: str = "config", base=None) -> dict:
         "plots",
         "analyses",
         "graph_analyses",
+        "same_circuits_as",
     }
     _unknown(raw, top, "", errors)
     cfg = _merge(copy.deepcopy(DEFAULTS), raw)
@@ -179,6 +193,7 @@ def check(raw: dict, source: str = "config", base=None) -> dict:
     _circuit(cfg["circuit"], errors)
     cfg["dcont_cap"] = None
     if isinstance(cfg.get("record"), list):
+        cfg["record"] = _record_extras(cfg, errors)
         cfg["record"] = _record_caps(cfg, errors)
         cfg["record"] = _record_depths(cfg, errors)
         cfg["record"], cfg["record_off"] = _switches(cfg["record"], "name", "record", errors)
@@ -190,6 +205,7 @@ def check(raw: dict, source: str = "config", base=None) -> dict:
                 )
     _record(cfg, errors)
     _stop_rule(cfg, errors)
+    _same_circuits(cfg, errors)
     _seeds(cfg["seeds"], errors)
     _run(cfg["run"], errors)
     _plots(cfg, errors)
@@ -908,6 +924,108 @@ def _record_depths(cfg: dict, errors: list) -> list:
     return out
 
 
+EXTRA_OPTIONS: dict[str, set] = {
+    "at_depths": {"observables", "cap"},
+    "erasure": {"max_size", "orderings", "logical_sites", "snapshots"},
+    "prefix_information": set(),
+}
+
+
+def _record_extras(cfg: dict, errors: list) -> list:
+    """The "record" list with the entries of the extra records (extras.KINDS) reduced to their names, and their
+    settings, with every default filled in, taken out into cfg["extras"] (kind -> {"depths": ..., options}); the
+    key is set only when one is recorded (and switched on), so configs without them are filled in exactly as before.
+    Each needs "depths"; none runs under circuit.stop_at_distance (a row the rule ends has no later layers)."""
+    out = []
+    for i, v in enumerate(cfg["record"]):
+        name = v if isinstance(v, str) else v.get("name") if isinstance(v, dict) else None
+        if name not in extras_mod.KINDS:
+            out.append(v)
+            continue
+        where = f"record[{i}]"
+        if not isinstance(v, dict):
+            errors.append(
+                f'"{where}": "{name}" needs the depths at which to record it: '
+                f'{{"name": "{name}", "depths": [8, 16, 32]}} (or per size: {{"64": [...], "default": [...]}})'
+            )
+            out.append(v)
+            continue
+        v = dict(v)
+        on = v.get("enabled", True) is not False
+        _unknown(
+            {k: x for k, x in v.items() if k not in ("name", "enabled")},
+            {"depths"} | EXTRA_OPTIONS[name],
+            f"{where}.",
+            errors,
+        )
+        spec = copy.deepcopy(extras_mod.DEFAULTS[name])
+        for k in EXTRA_OPTIONS[name]:
+            if k in v:
+                spec[k] = v.pop(k)
+        depths = v.pop("depths", None)
+        if depths is None:
+            if on:
+                errors.append(
+                    f'"{where}": "{name}" needs "depths": the layers at which to record it, such as [8, 16, 32]'
+                )
+        elif _site_depths(depths, f"{where}.depths", cfg, errors) and on:
+            ok = _extra_options(name, spec, where, errors)
+            circuit = cfg["circuit"]
+            if isinstance(circuit, dict) and circuit.get("stop_at_distance") is not None:
+                errors.append(
+                    f'"{where}": "{name}" cannot be recorded under "circuit.stop_at_distance" (a row the '
+                    "rule ends has no later layers): remove the rule or the record"
+                )
+            if ok:
+                cfg.setdefault("extras", {})[name] = {"depths": depths, **spec}
+        v = {k: x for k, x in v.items() if k in ("name", "enabled")}
+        out.append(v)
+    return out
+
+
+def _extra_options(name: str, spec: dict, where: str, errors: list) -> bool:
+    """The settings of an extra record checked (errors appended); whether they were all fine."""
+    n0 = len(errors)
+    if name == "at_depths":
+        obs = spec["observables"]
+        if (
+            not isinstance(obs, list)
+            or not obs
+            or any(o not in extras_mod.OBSERVABLES for o in obs)
+            or len(set(map(str, obs))) < len(obs)
+        ):
+            errors.append(
+                f'"{where}.observables" must be a non-empty list of distinct {list(extras_mod.OBSERVABLES)} '
+                f"(got {json.dumps(obs)})"
+            )
+        elif (
+            spec["cap"] is not None
+            and _int(spec["cap"], f"{where}.cap", errors, low=2)
+            and "d_cont" not in obs
+        ):
+            errors.append(f'"{where}.cap" caps d_cont: add "d_cont" to "observables"')
+    elif name == "erasure":
+        _int(spec["max_size"], f"{where}.max_size", errors, low=1)
+        if _int(spec["orderings"], f"{where}.orderings", errors, low=1) and (
+            spec["orderings"] > extras_mod.MAX_ORDERINGS
+        ):
+            errors.append(f'"{where}.orderings" must be at most {extras_mod.MAX_ORDERINGS}')
+        for k in ("logical_sites", "snapshots"):
+            if spec[k] not in (True, False):
+                errors.append(f'"{where}.{k}" must be true or false')
+    return len(errors) == n0
+
+
+def _same_circuits(cfg: dict, errors: list) -> None:
+    """ "same_circuits_as": the data folder of another study whose circuits this config's must equal at the
+    conditions they share (samecircuits.check): null or a path."""
+    v = cfg.get("same_circuits_as")
+    if v is not None and (not isinstance(v, str) or not v):
+        errors.append(
+            '"same_circuits_as" must be the path of another study\'s data folder (a string)'
+        )
+
+
 def _layers(v, where: str, errors: list) -> bool:
     """A non-empty list of distinct layers (integers >= 0)."""
     if (
@@ -1269,6 +1387,12 @@ def site_depths(cfg: dict, n: int) -> tuple[int, ...]:
         return ()
     layers = (d.get(str(n)) or d.get("default") or []) if isinstance(d, dict) else d
     return tuple(sorted(int(x) for x in layers))
+
+
+def extras_at(cfg: dict, n: int) -> dict:
+    """The extra records (at_depths, erasure, prefix_information) asked at size n: kind -> {"layers", "params"}
+    (extras.at); empty when none is recorded."""
+    return extras_mod.at(cfg, n)
 
 
 def gates_per_layer(spec, n: int) -> int:

@@ -401,8 +401,9 @@ GRAPH_COMMON = {
         "laplacian_spectrum",
         '"laplacian_spectrum": the eigenvalues of L = D - A of every graph of each '
         "(n, beta), saved, and their ensemble means: the histogram of the eigenvalues "
-        "and the mean of the i-th smallest",
-        ("laplacian_spectrum",),
+        'and the mean of the i-th smallest; "graph_measures": per graph lambda_2, the mean path '
+        "length, the transitivity, the attempted rewires and the shortcuts (graph_measures.py)",
+        ("laplacian_spectrum", "graph_measures"),
     ),
 }
 
@@ -475,7 +476,76 @@ LAPLACIAN = {
     },
 }
 
-GRAPH_KINDS = {"laplacian_spectrum": LAPLACIAN}
+
+def _measures(v):
+    ok = (
+        isinstance(v, list)
+        and v
+        and all(x in ("lambda_2", "path", "transitivity", "attempts", "shortcuts") for x in v)
+        and len(set(v)) == len(v)
+    )
+    return (
+        None
+        if ok
+        else 'a non-empty list of distinct names from ["lambda_2", "path", "transitivity", '
+        '"attempts", "shortcuts"]'
+    )
+
+
+def _optional_int(v):
+    ok = v is None or (isinstance(v, int) and not isinstance(v, bool) and v >= 0)
+    return None if ok else "null or an integer >= 0"
+
+
+def _count_at_least_one(v):
+    return None if isinstance(v, int) and not isinstance(v, bool) and v >= 1 else "an integer >= 1"
+
+
+GRAPH_MEASURES = {
+    "sizes": LAPLACIAN["sizes"],
+    "betas": LAPLACIAN["betas"],
+    "graphs": LAPLACIAN["graphs"],
+    "measures": Opt(
+        ["lambda_2", "path", "transitivity", "attempts", "shortcuts"],
+        "what to measure per graph: lambda_2 (second-smallest Laplacian eigenvalue), path (mean "
+        "shortest-path length, with connected), transitivity (3 triangles / connected triples), "
+        "attempts (attempted rewires of the draw), shortcuts (edges of ring distance above 2)",
+        _measures,
+    ),
+    "graphs_seed": Opt(
+        None,
+        "null: the circuits' own graphs (those the survey draws and caches); an integer: graphs "
+        "drawn with the config's graph law and this master seed, which no circuit of the study uses",
+        _optional_int,
+    ),
+    "seed": Opt(
+        0,
+        "master seed of the random sources of the mean path length above all_pairs_max vertices "
+        "(the generator is seeded with (SWPS, seed, n, graph, the beta's key words))",
+        _optional_int,
+    ),
+    "dense_max": Opt(
+        512,
+        "lambda_2 by dense diagonalization up to this many vertices; above, Lanczos (needs scipy)",
+        _count_at_least_one,
+    ),
+    "all_pairs_max": Opt(
+        2048,
+        "the mean path length from every vertex up to this many vertices; above, from path_sources sources",
+        _count_at_least_one,
+    ),
+    "path_sources": Opt(
+        512, "random sources of the mean path length above all_pairs_max", _count_at_least_one
+    ),
+    "shift_invert_max": Opt(
+        4000,
+        "lambda_2 above dense_max: shift-invert Lanczos for graphs with at most this many attempted "
+        "rewires (the factorization stays sparse), else Lanczos on c I - L",
+        _count_at_least_one,
+    ),
+}
+
+GRAPH_KINDS = {"laplacian_spectrum": LAPLACIAN, "graph_measures": GRAPH_MEASURES}
 
 
 def check_graph(entry, where: str, errors: list) -> dict:
@@ -512,6 +582,7 @@ def markdown() -> str:
             ('`"kind": "G_long"`', G_LONG),
             ('Every graph analysis (`"graph_analyses"`)', GRAPH_COMMON),
             ('`"graph_analyses"`, `"kind": "laplacian_spectrum"`', LAPLACIAN),
+            ('`"graph_analyses"`, `"kind": "graph_measures"`', GRAPH_MEASURES),
         ]
     )
 

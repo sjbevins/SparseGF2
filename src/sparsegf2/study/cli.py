@@ -52,7 +52,17 @@ import numpy as np
 from sparsegf2.study import config as config_mod
 from sparsegf2.study import digest as digest_mod
 from sparsegf2.study import engine as engine_mod
-from sparsegf2.study import planner, progress, run, simulate, store, tune
+from sparsegf2.study import extras as extras_mod
+from sparsegf2.study import (
+    graph_measures,
+    planner,
+    progress,
+    run,
+    samecircuits,
+    simulate,
+    store,
+    tune,
+)
 
 ENGINES_FILE = run.ENGINES_FILE  # <data>/resolved/: the engines adopted after `verify --adopt`
 ADOPT_MIN = 20  # trajectories that must be reproduced before an engine is adopted
@@ -75,6 +85,7 @@ OPTIONS_KINDS = [
     "T_half",
     "G_long",
     "laplacian_spectrum",
+    "graph_measures",
 ]
 
 hms = run.hms
@@ -87,6 +98,12 @@ def _layer(name: str):
     if importlib.util.find_spec(f"sparsegf2.study.{name}") is None:
         return None
     return importlib.import_module(f"sparsegf2.study.{name}")
+
+
+def _graph_module(spec: dict, spectra):
+    """The module that runs a graph analysis of this kind: graph_measures belongs to the core, the Laplacian
+    spectrum to the optional layer (graph_spectra, or None while it is not installed)."""
+    return graph_measures if spec["kind"] == "graph_measures" else spectra
 
 
 class _Silent:
@@ -125,6 +142,8 @@ def _record_label(cfg: dict) -> str:
         if r == "d_cont" and cap is not None
         else f"site_information at T = {_site_label(cfg['site_depths'])}"
         if r == "site_information"
+        else f"{r} at T = {_site_label(cfg['extras'][r]['depths'])}"
+        if r in extras_mod.KINDS
         else r
         for r in cfg["record"]
     )
@@ -329,12 +348,12 @@ def _layer_lines(plan) -> list[str]:
     for spec in cfg["graph_analyses"]:
         if not spec.get("enabled", True):
             lines.append(f"graph analysis {spec['name']}: off")
-        elif graph_spectra is None:
+        elif _graph_module(spec, graph_spectra) is None:
             lines.append(
                 f"graph analysis {spec['name']}: {spec['kind']}, not run ({LAYER_MISSING})"
             )
         else:
-            st = graph_spectra.status(plan, spec)
+            st = _graph_module(spec, graph_spectra).status(plan, spec)
             lines.append(
                 f"graph analysis {spec['name']}: {spec['kind']}, n = {', '.join(map(str, st['sizes']))}, "
                 f"{len(st['betas'])} beta(s); {st['stored']} of {st['strata']} graph ensembles stored"
@@ -729,7 +748,12 @@ def _verify(args, report: dict) -> int:
     for ci, idx in sorted(chosen.items()):
         c = stored[ci]
         s = store.read(
-            c.folder, want_dcont=_stored_dcont(c), want_nlog=True, want_touch=True, want_sites=True
+            c.folder,
+            want_dcont=_stored_dcont(c),
+            want_nlog=True,
+            want_touch=True,
+            want_sites=True,
+            want_extras=True,
         )
         compared_dcont += len(idx) if s["dcont"] else 0
         rows = [(int(s["g"][i]), int(s["c"][i])) for i in idx]
@@ -748,8 +772,20 @@ def _verify(args, report: dict) -> int:
         got = {}
         # rerun exactly what is stored: the full distance where it is stored full (the strongest comparison), and
         # N_log, the first touches and I(i:R) at every stored site layer where they are stored
+        stored_extras = extras_mod.upto(
+            {
+                k: {"layers": e["layers"], "params": e["params"]}
+                for k, e in s.get("extras", {}).items()
+            },
+            T,
+        )
         record = simulate.Record(
-            s["dcont"], s["dcont_cap"], s["nlog"], tuple(s["site_layers"]), s["touch"]
+            s["dcont"],
+            s["dcont_cap"],
+            s["nlog"],
+            tuple(s["site_layers"]),
+            s["touch"],
+            stored_extras or None,
         )
         others = [
             w
@@ -759,6 +795,10 @@ def _verify(args, report: dict) -> int:
                 (
                     "I(i:R) at T = " + ", ".join(str(L) for L in s["site_layers"] if L <= T),
                     any(L <= T for L in s["site_layers"]),
+                ),
+                *(
+                    (f"{k} at T = " + ", ".join(map(str, e["layers"])), True)
+                    for k, e in stored_extras.items()
                 ),
             )
             if on
@@ -772,6 +812,7 @@ def _verify(args, report: dict) -> int:
                     k: None if ch.get(k) is None else ch[k][j : j + 1]
                     for k in ("nlog", "first_touch", "sites")
                 }
+                one["extras"] = extras_mod.slice_rows(ch.get("extras"), j)
                 got[r] = (
                     ch["first_passage"][j],
                     int(ch["final_layer"][j]),
@@ -834,6 +875,17 @@ def _verify(args, report: dict) -> int:
             flush=True,
         )
     report["records_compared"] = ["k", *kinds]
+    if cfg.get(
+        "same_circuits_as"
+    ):  # the circuits are another study's: identity, graphs and first passages
+        same = samecircuits.check(plan)
+        report["same_circuits"] = same
+        print(
+            f"same circuits as {same['other']}: {same['conditions_shared']} conditions shared, "
+            f"{same['graphs_compared']} graphs and {same['rows_compared']} rows compared: "
+            + ("identical" if same["ok"] else "MISMATCH")
+        )
+        bad += same["mismatches"]
     report["identical"] = not bad
     if bad:
         print("\n".join(bad))
@@ -1061,6 +1113,17 @@ def cmd_check(args) -> int:
         out["site_depths"] = {
             str(n): list(config_mod.site_depths(cfg, n)) for n in sorted(cfg["sizes"])
         }
+    if cfg.get("extras"):  # the extra records: settings and layers resolved per size
+        out["extras"] = {
+            kind: {
+                "settings": {k: v for k, v in spec.items() if k != "depths"},
+                "depths": {
+                    str(n): list(config_mod.extras_at(cfg, n).get(kind, {}).get("layers", ()))
+                    for n in sorted(cfg["sizes"])
+                },
+            }
+            for kind, spec in cfg["extras"].items()
+        }
     if args.json:
         print(json.dumps(out, indent=1))
     else:
@@ -1156,7 +1219,7 @@ def cmd_status(args) -> int:
             "kind": spec["kind"],
             "enabled": spec.get("enabled", True),
         }
-        if graph_spectra is None:
+        if _graph_module(spec, graph_spectra) is None:
             folder = plan.data / "analysis" / spec["name"]
             gan.append(
                 base
@@ -1168,7 +1231,7 @@ def cmd_status(args) -> int:
                 }
             )
             continue
-        st = graph_spectra.status(plan, spec)
+        st = _graph_module(spec, graph_spectra).status(plan, spec)
         gan.append(
             base
             | {

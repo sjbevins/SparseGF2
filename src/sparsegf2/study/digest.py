@@ -30,6 +30,21 @@ Trajectory digest = sha256 of, in this order,
                                                        only when I(i:R) is recorded: the condition's diagnostic layers
                                                        and the row's values at them (255: not known)
 
+Extra records (the same version 1: a folder without them digests as before, byte for byte). For each kind a folder
+holds (``at_depths``, ``erasure``, ``prefix_information``; study/extras.py), in this order, after the lines above:
+    ``str("<kind> settings")``, ``str(json)``         the kind's settings as compact JSON with sorted keys
+                                                       (``{"cap": null, "observables": ["d_cont"]}``, ...)
+    ``arr("<kind>_layers", int32[L])``                 the condition's layers of the kind (every stored one)
+    ``arr("<kind>_<name>", dtype[L, ...])``            each array of the kind in name order, the row's slice: at_depths
+                                                       dcont, nlog (uint16, L); erasure counts (int64, L x w), hist
+                                                       (uint32, L x (n + 2)), hist_levels (uint32, L x levels x
+                                                       (n + 2)), nlog (uint16, L), words (uint64, L x N x width),
+                                                       held (uint8, L); prefix_information info (int16, L x (n + 1)).
+                                                       A layer a purified row was not stored at holds the values of
+                                                       a layer without a code (extras.canonical).
+A folder that holds a record kind in some segments but not in all of those that must hold it (d_cont, N_log or first
+touches in only some segments) is refused with a ValueError naming the condition and the kind, not digested without it.
+
 Runs. A run list is the row's change points of d_cont (or N_log): the layers where its value changes, with the new
 values, from the first layer 0. Segment boundaries are not change points: two consecutive runs with the same value
 are one run. Runs that start after the row's ``final_layer`` are dropped (a stopped row's values after its stop are
@@ -45,13 +60,14 @@ conditions, whatever order the rows or conditions were stored in.
 from __future__ import annotations
 
 import hashlib
+import json
 import struct
 from collections.abc import Iterable
 from pathlib import Path
 
 import numpy as np
 
-from sparsegf2.study import store
+from sparsegf2.study import extras, store
 
 VERSION = "sparsegf2.study.digest/1"
 
@@ -82,12 +98,22 @@ def _runs(rows, starts, values, final_layer, n_rows: int):
 
 
 def read_condition(folder: Path) -> dict:
-    """What store.read returns for every record kind the folder holds."""
+    """What store.read returns for every record kind the folder holds (its extra records included). A kind that only
+    some segments hold is an error naming the condition and the kind (a digest must not silently leave it out)."""
     folder = Path(folder)
-    try:
-        return store.read(folder, True, True, True, True)
-    except KeyError:  # d_cont was not recorded in every segment: not encoded
-        return store.read(folder, False, True, True, True)
+    held: dict[str, list[bool]] = {"d_cont": [], "N_log": [], "first touches": []}
+    for path in store.segments(folder):
+        with np.load(path, allow_pickle=False) as z:  # the names of the arrays only
+            held["d_cont"].append("dcont_starts" in z.files)
+            held["N_log"].append("nlog_starts" in z.files)
+            held["first touches"].append("first_touch" in z.files)
+    for kind, flags in held.items():
+        if any(flags) and not all(flags):
+            raise ValueError(
+                f"{folder.name}: {kind} is recorded in {sum(flags)} of {len(flags)} segments, so a digest would "
+                "leave it out of the rows of the others: record it again (`sparsegf2 study run` rerecords it)"
+            )
+    return store.read(folder, all(held["d_cont"]), True, True, True, want_extras=True)
 
 
 def trajectory_digests(stored: dict) -> list[bytes]:
@@ -140,6 +166,17 @@ def trajectory_digests(stored: dict) -> list[bytes]:
             parts += [
                 _arr("site_layers", stored["site_layers"], "<i4"),
                 _arr("site_information", stored["site_information"][i], "|u1"),
+            ]
+        for kind in sorted(stored.get("extras", {})):
+            e = stored["extras"][kind]
+            parts += [
+                _str(f"{kind} settings"),
+                _str(json.dumps(e["params"], sort_keys=True, separators=(",", ":"))),
+                _arr(f"{kind}_layers", e["layers"], "<i4"),
+            ]
+            parts += [
+                _arr(f"{kind}_{name}", e["arrays"][name][i], extras.dtype_of(kind, name))
+                for name in sorted(e["arrays"])
             ]
         out.append(hashlib.sha256(b"".join(parts)).digest())
     return out

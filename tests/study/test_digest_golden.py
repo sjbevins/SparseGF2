@@ -17,5 +17,7 @@ GOLDEN = json.loads((DATA / "golden_digests.json").read_text(encoding="utf-8"))
 @pytest.mark.parametrize("kind", ["next", "old"])
 def test_fixture_digests_are_pinned(kind):
     got = digest.digest_folder(DATA / f"{kind}_fixture")
-    assert {name: c["digest"] for name, c in got["conditions"].items()} == GOLDEN[kind]["conditions"]
+    assert {name: c["digest"] for name, c in got["conditions"].items()} == GOLDEN[kind][
+        "conditions"
+    ]
     assert got["digest"] == GOLDEN[kind]["dataset"]

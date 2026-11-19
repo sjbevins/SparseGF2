@@ -14,6 +14,10 @@ The other observables of "record" are probes too, and change no trajectory: N_lo
 every layer, I(i:R) of every qubit (site_information) at the config's diagnostic depths, and the first touches
 (record_first_touch). Each chunk is audited against the identities they obey (simulate._audit).
 
+The extra records of "record" (extras.py: at_depths, erasure, prefix_information) are probes with their own checkpoints
+too; prefix_information also runs the same circuits a second time with the system in the reverse order (the pass that
+gives S of each complement), and refuses a chunk whose two passes differ in first passages or k.
+
 Use: execute(cfg, condition, engine) does a planned condition's work (new rows, extensions, a new observable);
 chunks(...) simulates rows over 0..T.
 """
@@ -27,6 +31,7 @@ from typing import Any, NamedTuple
 import numpy as np
 
 from sparsegf2.study import config as config_mod
+from sparsegf2.study import extras as extras_mod
 from sparsegf2.study import store
 
 MEMORY_BUDGET = 2e8  # bytes of per-layer probe values held at once (rows x (T + 1) doubles)
@@ -43,6 +48,7 @@ class Record(NamedTuple):
     nlog: bool = False
     sites: tuple = ()
     touch: bool = False
+    extras: dict | None = None  # extras.at(): kind -> {"layers", "params"}; None or empty: none
 
 
 _CONFIG_CAP = object()
@@ -57,6 +63,7 @@ def config_record(cfg: dict, n: int, cap=_CONFIG_CAP) -> Record:
         "N_log" in r,
         config_mod.site_depths(cfg, n),
         "first_touch" in r,
+        config_mod.extras_at(cfg, n) or None,
     )
 
 
@@ -72,12 +79,15 @@ def build_circuit(
     nlog: bool = False,
     site_layers=(),
     first_touch: bool = False,
+    extra_probes=(),
+    reverse: bool = False,
 ):
     """The monitored circuit on a list of graphs (graph g = trajectory u // 2^32); dcont_cap: record min(d_cont, cap)
     instead of d_cont (None: the full distance); stop: the stop rule {"at_least": c, "not_before": H1}
     (config.stop_rule; None: none), which reads the d_cont probe. nlog: N_log at every layer; site_layers: the layers
     (0..T) at which I(i:R) of every qubit is recorded; first_touch: record the first touches. The probes and the
-    first touches change no trajectory."""
+    first touches change no trajectory. extra_probes: more probes (extras.probes); reverse: the system in the
+    reverse label order (the second pass of prefix_information; the trajectories are the same)."""
     from sparsegf2 import mipt
 
     c = cfg["circuit"]
@@ -88,12 +98,14 @@ def build_circuit(
             raise ValueError("the stop rule reads d_cont at every layer: record d_cont")
         rule = {"stop_when_distance": stop["at_least"], "stop_not_before": stop["not_before"]}
     probes = [mipt.contiguous_distance(cap=dcont_cap)] if record_dcont else []
+    order: dict = {"system_order": list(range(n))[::-1]} if reverse else {}
     touches: dict = {}  # no key without first touches, as with an engine that predates them
     if nlog or site_layers or first_touch:
         require_records(nlog, bool(site_layers), first_touch)
         probes += [mipt.logical_sites()] if nlog else []
         probes += [mipt.site_information(checkpoints=sorted(site_layers))] if site_layers else []
         touches = {"record_first_touch": True} if first_touch else {}
+    probes += list(extra_probes)
     return mipt.MonitoredCircuit(
         num_system=n,
         edges=edges,
@@ -110,6 +122,7 @@ def build_circuit(
         circuits_per_graph=store.STRIDE,
         **rule,
         **touches,
+        **order,
     )
 
 
@@ -349,25 +362,63 @@ def chunks(cfg: dict, point, n: int, p: str, rows: list, T: int, threads=None, r
     where k = 0, held after a rule stop as d0 is; None when not recorded), site_layers (the layers of `sites`: the
     record's site layers up to T) and sites (uint8, rows x layers x n: I(i:R) in {0, 1, 2}, UNKNOWN_SITE after a
     rule stop; None when not recorded), first_touch (int32, rows x n: the first layer qubit i took part in a gate or
-    a measurement, -1 if not by final_layer; None when not recorded). record: a Record (or the 2-tuple (d_cont at
+    a measurement, -1 if not by final_layer; None when not recorded), extras (the extra records at the layers <= T,
+    extras.collect's kind -> {"layers", "params", "arrays"}; None when none). record: a Record (or the 2-tuple (d_cont at
     all, cap)), as record_of() gives it; default: the config's."""
     from sparsegf2.study import engine as engine_mod  # engine imports this module at import time
 
     rec = Record(*record) if record is not None else config_record(cfg, n)
     record_dcont, cap = rec.dcont, rec.cap
     layers = tuple(sorted(int(t) for t in rec.sites if int(t) <= T))
+    ex = extras_mod.upto(rec.extras, T)
     stop = config_mod.stop_rule(cfg, n, point)
+    if ex and stop is not None:
+        raise ValueError(
+            "the extra records (at_depths, erasure, prefix_information) need no stop rule"
+        )
     rows = sorted(rows)
     if not rows:
         return
     edges = graphs(cfg, point, n, max(g for g, _ in rows) + 1)
-    mc = build_circuit(cfg, n, T, p, edges, record_dcont, cap, stop, rec.nlog, layers, rec.touch)
+    mc = build_circuit(
+        cfg,
+        n,
+        T,
+        p,
+        edges,
+        record_dcont,
+        cap,
+        stop,
+        rec.nlog,
+        layers,
+        rec.touch,
+        extras_mod.probes(ex),
+    )
+    mc_rev = None
+    if "prefix_information" in ex:
+        mc_rev = build_circuit(
+            cfg,
+            n,
+            T,
+            p,
+            edges,
+            False,
+            None,
+            None,
+            extra_probes=extras_mod.probes({"prefix_information": ex["prefix_information"]}),
+            reverse=True,
+        )
     seed = list(point.run_seed(n, cfg["seeds"]["circuit"], cfg["seeds"]["measurement"]))
     chunk = cfg["run"]["chunk"]
-    per_row = 8 * (T + 1) * (int(record_dcont) + int(rec.nlog)) + 8 * len(layers) * n
+    per_row = (
+        8 * (T + 1) * (int(record_dcont) + int(rec.nlog))
+        + 8 * len(layers) * n
+        + extras_mod.per_row_bytes(ex, n, T)
+    )
     if per_row:
         chunk = int(min(chunk, max(1, MEMORY_BUDGET // per_row)))
-    names = {pr.kind: pr.name for pr in mc.probes}
+    extra_names = {pr.name for pr in extras_mod.probes(ex)}
+    names = {pr.kind: pr.name for pr in mc.probes if pr.name not in extra_names}
     for a in range(0, len(rows), chunk):
         part = rows[a : a + chunk]
         res = mc.run(
@@ -392,6 +443,15 @@ def chunks(cfg: dict, point, n: int, p: str, rows: list, T: int, threads=None, r
             sites = to_sites(np.asarray(res.values[names["site_information"]]), n)
         if rec.touch:
             touch = np.asarray(res.first_touch, dtype=np.int32)
+        got = None
+        if ex:
+            indices = [g * store.STRIDE + c for g, c in part]
+            rev = (
+                mc_rev.run(indices=indices, seed=seed, num_threads=threads)
+                if mc_rev is not None
+                else None
+            )
+            got = extras_mod.collect(res, rev, ex, n, T, fp, store.k_of(fp, T), threads)
         _audit(part, T, n, k, final, d0, nl0, layers, sites, touch)
         yield {
             "rows": part,
@@ -405,6 +465,7 @@ def chunks(cfg: dict, point, n: int, p: str, rows: list, T: int, threads=None, r
             "site_layers": layers,
             "sites": sites,
             "first_touch": touch,
+            "extras": got,
         }
 
 
@@ -542,6 +603,15 @@ def _segment(folder, ident, t_from, t_to, engine, ch, d0_from=None):
         keep = [j for j, L in enumerate(ch["site_layers"]) if t_from <= L <= t_to]
         if keep:
             sites = ([ch["site_layers"][j] for j in keep], ch["sites"][:, keep])
+    held = {}
+    for kind, e in (ch.get("extras") or {}).items():  # the layers this segment covers
+        keep = [j for j, L in enumerate(e["layers"]) if t_from <= L <= t_to]
+        if keep:
+            held[kind] = {
+                "layers": [e["layers"][j] for j in keep],
+                "params": e["params"],
+                "arrays": {name: a[:, keep] for name, a in e["arrays"].items()},
+            }
     return store.write_segment(
         folder,
         ident,
@@ -559,6 +629,7 @@ def _segment(folder, ident, t_from, t_to, engine, ch, d0_from=None):
         nlog=nlog,
         sites=sites,
         first_touch=ch.get("first_touch"),
+        extras=held or None,
     )
 
 
@@ -634,6 +705,10 @@ def compare_records(stored: dict, ch: dict, upto: dict):
     mine = [(j, r, index[r]) for j, r in enumerate(ch["rows"]) if r in index]
     if not mine:
         return None
+    if ch.get("extras") and stored.get("extras"):
+        why = extras_mod.compare(stored, ch, mine, upto)
+        if why:
+            return why
     if ch.get("nlog") is not None and "nlog_row" in stored:
         want = [i for _, _, i in mine]
         sel = np.isin(stored["nlog_row"], want)
@@ -688,7 +763,9 @@ def execute(cfg: dict, cond, engine: dict, threads=None, on_chunk=None) -> dict:
             on_chunk(rows, layers)
 
     if cond.rerecord:  # the stored N_log, first touches and I(i:R) are checked too (where stored)
-        stored = store.read(cond.folder, want_nlog=True, want_touch=True, want_sites=True)
+        stored = store.read(
+            cond.folder, want_nlog=True, want_touch=True, want_sites=True, want_extras=True
+        )
         rows = sorted(
             {(int(g), int(c)) for g, c in zip(stored["g"], stored["c"], strict=False)}
             | set(cond.target)
@@ -724,6 +801,7 @@ def execute(cfg: dict, cond, engine: dict, threads=None, on_chunk=None) -> dict:
             want_nlog=True,
             want_touch=True,
             want_sites=True,
+            want_extras=True,
         )
         for t_old, rows in sorted(cond.extend.items()):
             for ch in chunks(

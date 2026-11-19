@@ -21,6 +21,10 @@ A segment holds, for each of its rows (one trajectory, graph g and circuit c):
     site_layers (int32), site_information (uint8)   when I(i:R) is recorded: the diagnostic layers L of the segment
                               (t_from <= L <= t_to), and rows x layers x n values I(q:R) in {0, 1, 2}, UNKNOWN_SITE
                               (255) at a layer after the row's stop by the rule (0 after its purification: no code)
+    x_<kind>_<name>           when an extra record (study/extras.py: at_depths, erasure, prefix_information) is
+                              recorded: rows x layers x ... arrays of the kind at its layers L of the segment
+                              (t_from <= L <= t_to; the layers and the kind's settings are in the header's
+                              "extras": {kind: {"layers": [...], "params": {...}}}; no key without them)
     header                    JSON: the identity, t_from, t_to, the engine, "dcont_cap": c when d_cont was
                               recorded capped (the values are then min(d_cont, c); no key: the full distance), and
                               "stop": {"at_least": c, "not_before": H1} when the stop rule ran (no key: no rule)
@@ -54,6 +58,8 @@ diagnostic layers any segment holds. What is known of each, row by row:
                for a row, or at a layer not recorded for it)
     N_bare(t)  from the first touches, over 0..final_layer only, also for a purified row (its gates go on but are not
                simulated), and at every later layer once it is 0 (it never rises): bare_counts(), bare_known()
+The extra records are read by read() with want_extras (below). A segment that holds none has no "extras" in its header
+and no x_ arrays, so folders written before them read as before.
 """
 
 from __future__ import annotations
@@ -186,12 +192,14 @@ def write_segment(
     nlog=None,
     sites=None,
     first_touch=None,
+    extras=None,
 ) -> Path:
     """Write one segment atomically (a temporary file, then a rename): a crash never leaves a partial segment.
     dcont_cap: the cap the contiguous distance was recorded with (None: the full distance); stop: the stop rule the
     rows ran under, {"at_least": c, "not_before": H1} (None: none), and stopped (one bool per row, with stop only):
     the rows it ended. nlog: N_log's runs (starts, values, ptr) as dcont's; sites: (layers, rows x layers x n uint8)
-    of I(i:R); first_touch: rows x n."""
+    of I(i:R); first_touch: rows x n; extras: the extra records, kind -> {"layers", "params", "arrays": {name: rows x
+    layers x ...}} (extras.collect), layers within t_from..t_to."""
     folder.mkdir(parents=True, exist_ok=True)
     ident_path = folder / "condition.json"
     text = json.dumps(identity, indent=1, sort_keys=True)
@@ -222,6 +230,19 @@ def write_segment(
         arrays["site_layers"], arrays["site_information"] = np.asarray(layers, np.int32), values
     if first_touch is not None:
         arrays["first_touch"] = np.asarray(first_touch, np.int32)
+    held_extras = {}
+    for kind, e in (extras or {}).items():
+        layers = [int(L) for L in e["layers"]]
+        if any(not t_from <= L <= t_to for L in layers):
+            raise ValueError(
+                f"{kind} layers {layers} outside the segment's layers {t_from}..{t_to}"
+            )
+        for name, a in e["arrays"].items():
+            a = np.asarray(a)
+            if a.ndim < 2 or a.shape[:2] != (len(arrays["g"]), len(layers)):
+                raise ValueError(f"{kind} {name} must be rows x layers x ...")
+            arrays[f"x_{kind}_{name}"] = a
+        held_extras[kind] = {"layers": layers, "params": e["params"]}
     if (stop is None) != (stopped is None):
         raise ValueError(
             "a segment written under a stop rule needs its rows' stopped flags, and only then"
@@ -237,6 +258,8 @@ def write_segment(
     }
     if dcont is not None and dcont_cap is not None:
         header["dcont_cap"] = int(dcont_cap)
+    if held_extras:
+        header["extras"] = held_extras
     if stop is not None:
         header["stop"] = {"at_least": int(stop["at_least"]), "not_before": int(stop["not_before"])}
     arrays["header"] = np.frombuffer(
@@ -276,10 +299,12 @@ def read_segment(
     want_nlog: bool | None = None,
     want_touch: bool | None = None,
     want_sites: bool | None = None,
+    want_extras: bool = False,
 ) -> tuple[dict, dict]:
     """A segment's arrays (without the contiguous distance unless want_dcont; without N_log's runs, the first touches
-    and I(i:R) unless want_nlog, want_touch, want_sites, which default to want_dcont) and its header, with has_dcont,
-    has_nlog, has_touch and site_layers (the diagnostic layers it holds)."""
+    and I(i:R) unless want_nlog, want_touch, want_sites, which default to want_dcont; without the extra records
+    unless want_extras) and its header, with has_dcont, has_nlog, has_touch, site_layers (the diagnostic layers it
+    holds) and extras ({kind: {"layers", "params"}} of the extra records it holds)."""
     want_nlog = want_dcont if want_nlog is None else want_nlog
     want_touch = want_dcont if want_touch is None else want_touch
     want_sites = want_dcont if want_sites is None else want_sites
@@ -292,6 +317,7 @@ def read_segment(
             and (want_nlog or not k.startswith("nlog_"))
             and (want_touch or k != "first_touch")
             and (want_sites or k not in _SITE_ARRAYS)
+            and (want_extras or not k.startswith("x_"))
         ]
         arrays = {k: z[k] for k in keep}
         header = json.loads(bytes(z["header"]).decode("utf-8"))
@@ -303,6 +329,7 @@ def read_segment(
         )
         header.setdefault("dcont_cap", None)
         header.setdefault("stop", None)
+        header.setdefault("extras", {})
     return arrays, header
 
 
@@ -312,6 +339,7 @@ def read(
     want_nlog: bool = False,
     want_touch: bool = False,
     want_sites: bool = False,
+    want_extras: bool = False,
 ) -> dict:
     """A condition's trajectories over every stored segment, one entry per row:
         g, c, first_passage (as of the row's last segment), final_layer, to (the last layer the row's segments cover),
@@ -330,7 +358,15 @@ def read(
     segment holds a layer), site_information (uint8, rows x site_layers x n; UNKNOWN_SITE where not known) and
     site_held (bool, rows x site_layers: whether the row's segment stored the layer; there even an UNKNOWN_SITE entry
     is what was recorded, after a rule stop, and a rerun must give it too). A want
-    whose observable is not stored adds nothing (no error, unlike want_dcont)."""
+    whose observable is not stored adds nothing (no error, unlike want_dcont).
+
+    The extra records: "extras_segments" ((t_from, t_to, {kind: {"layers", "params"}}) of each segment, for
+    extras_cover) and "any" ({"d_cont", "N_log", "first_touch": whether some segment holds it, for a reader that
+    must refuse a folder where only some do}); with want_extras, "extras": kind -> {"layers" (sorted union),
+    "params", "arrays" ({name: rows x layers x ...}), "held" (bool, rows x layers: the row's segment stored the
+    layer)}, where a layer that was not stored for a row holds the canonical value of a layer without a code
+    (extras.canonical): right for a row purified by then, which no extension continues, and held says which are
+    stored."""
     paths = segments(folder)
     if not paths:
         raise FileNotFoundError(f"{folder}: no stored segment")
@@ -347,8 +383,11 @@ def read(
     site_parts, site_segments = [], []  # (rows, layers, values) per segment holding I(i:R)
     identity, engines, dcont, caps, stops = None, set(), True, [], set()
     nlog, touch = True, True
+    some = {"d_cont": False, "N_log": False, "first_touch": False}
+    extra_parts: dict = {}  # kind -> [(rows, layers, params, arrays)]
+    extras_segments = []
     for path in paths:
-        a, h = read_segment(path, want_dcont, want_nlog, want_touch, want_sites)
+        a, h = read_segment(path, want_dcont, want_nlog, want_touch, want_sites, want_extras)
         if identity is None:
             identity = h["identity"]
         elif h["identity"] != identity:
@@ -357,6 +396,10 @@ def read(
         dcont &= h["has_dcont"]
         nlog &= h["has_nlog"]
         touch &= h["has_touch"]
+        some["d_cont"] |= h["has_dcont"]
+        some["N_log"] |= h["has_nlog"]
+        some["first_touch"] |= h["has_touch"]
+        extras_segments.append((int(h["t_from"]), int(h["t_to"]), h["extras"]))
         site_segments.append((int(h["t_from"]), int(h["t_to"]), tuple(h["site_layers"])))
         if h["has_dcont"] and h["dcont_cap"] is not None:
             caps.append(int(h["dcont_cap"]))
@@ -396,6 +439,11 @@ def read(
             nvalues.append(a["nlog_values"])
         if want_sites and h["site_layers"]:
             site_parts.append((rows, h["site_layers"], a["site_information"]))
+        if want_extras:
+            for kind, e in h["extras"].items():
+                pre = f"x_{kind}_"
+                got = {k[len(pre) :]: v for k, v in a.items() if k.startswith(pre)}
+                extra_parts.setdefault(kind, []).append((rows, e["layers"], e["params"], got))
     if len(stops) > 1:
         raise ValueError(
             f"{folder}: its segments were written under different stop rules: {sorted(stops)}"
@@ -432,7 +480,11 @@ def read(
         "touch": touch,
         "site_segments": site_segments,
         "site_layers": sorted({L for _, _, held in site_segments for L in held}),
+        "extras_segments": extras_segments,
+        "any": some,
     }
+    if want_extras and extra_parts:
+        out["extras"] = _merge_extras(extra_parts, len(g), int((identity or {})["n"]), folder)
     if want_nlog and nlog:
         rid, st, val = np.concatenate(nrids), np.concatenate(nstarts), np.concatenate(nvalues)
         order = np.lexsort((st, rid))
@@ -464,6 +516,56 @@ def read(
         order = np.lexsort((st, rid))
         out["dcont_row"], out["dcont_start"], out["dcont_value"] = rid[order], st[order], val[order]
     return out
+
+
+def _merge_extras(parts: dict, rows: int, n: int, folder) -> dict:
+    """read()'s "extras": the segments' arrays of each kind joined over the union of their layers (see read)."""
+    from sparsegf2.study import extras as extras_mod
+
+    out = {}
+    for kind, segs in parts.items():
+        params = segs[0][2]
+        if any(q[2] != params for q in segs):
+            raise ValueError(
+                f"{folder}: the segments hold {kind} records with different settings "
+                f"({json.dumps([q[2] for q in segs], sort_keys=True)})"
+            )
+        layers = sorted({L for _, ls, _, _ in segs for L in ls})
+        at = {L: b for b, L in enumerate(layers)}
+        held = np.zeros((rows, len(layers)), dtype=bool)
+        arrays = {
+            name: extras_mod.fill(kind, name, params, n, (rows, len(layers)))
+            for name in extras_mod.arrays(kind, params, n)
+        }
+        for ridx, ls, _, got in segs:
+            for j, L in enumerate(ls):
+                held[ridx, at[L]] = True
+                for name, a in got.items():
+                    arrays[name][ridx, at[L]] = a[:, j]
+        out[kind] = {"layers": layers, "params": params, "arrays": arrays, "held": held}
+    return out
+
+
+def extras_cover(stored: dict, extras: dict) -> str | None:
+    """Why the stored segments (read()'s "extras_segments") do not hold the extra records asked (extras: kind ->
+    {"layers", "params"}, as extras.at gives them), or None when they do: a segment over t_from..t_to must hold, for
+    every kind asked, each of the asked layers within t_from..t_to, with settings that cover the ones asked (extras.covers)
+    (larger ordering counts and region sizes than asked are kept (a stored record is never shrunk)."""
+    from sparsegf2.study import extras as extras_mod
+
+    for kind, want in extras.items():
+        for t_from, t_to, have in stored["extras_segments"]:
+            need = {L for L in want["layers"] if t_from <= L <= t_to}
+            got = have.get(kind)
+            if got is None:
+                if need:
+                    return f"{kind} at layer(s) {sorted(need)}"
+                continue
+            if not need <= set(got["layers"]):
+                return f"{kind} at layer(s) {sorted(need - set(got['layers']))}"
+            if not extras_mod.covers(got["params"], want["params"]):
+                return f"{kind} with more orderings, a larger region size or other settings"
+    return None
 
 
 class Capped(ValueError):

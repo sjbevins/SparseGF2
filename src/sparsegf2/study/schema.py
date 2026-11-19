@@ -202,11 +202,45 @@ def build() -> dict:
                     "cap": {
                         "type": "integer",
                         "minimum": 2,
-                        "description": "d_cont only: record min(d_cont, cap)",
+                        "description": "d_cont, or at_depths with d_cont: record min(d_cont, cap)",
+                    },
+                    "observables": {
+                        "type": "array",
+                        "items": {"enum": ["d_cont", "N_log"]},
+                        "minItems": 1,
+                        "uniqueItems": True,
+                        "default": ["d_cont"],
+                        "description": "at_depths only: what to record at the depths",
+                    },
+                    "max_size": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "default": 4,
+                        "description": "erasure only: the largest region size w whose uncorrectable "
+                        "regions are counted exactly (every m-subset, m = 1..w)",
+                    },
+                    "orderings": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4294967295,
+                        "default": 1000,
+                        "description": "erasure only: the random orderings M of the first-failure "
+                        "histogram (a larger M extends a stored one)",
+                    },
+                    "logical_sites": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "erasure only: also N_log at the depths",
+                    },
+                    "snapshots": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "erasure only: also the tableau of the joint state at the depths",
                     },
                     "depths": {
-                        "description": "site_information only (and required there): the "
-                        "layers at which I(i:R) of every qubit is recorded; "
+                        "description": "required by site_information, at_depths, erasure and "
+                        "prefix_information: the layers at which they are recorded (for "
+                        "site_information, I(i:R) of every qubit); "
                         'a list, or per size {"<n>": [...], "default": '
                         "[...]} (without default every size is listed)",
                         "oneOf": [
@@ -429,7 +463,17 @@ def build() -> dict:
                 'for d_cont >= 2 and far cheaper at large n; "N_log" (the qubits that carry '
                 'a weight-one logical operator, at every layer); {"name": '
                 '"site_information", "depths": [...]} (I(i:R) of every qubit at those '
-                'layers); "first_touch" (each qubit\'s first gate or measurement: N_bare)',
+                'layers); "first_touch" (each qubit\'s first gate or measurement: N_bare); at '
+                'the given "depths" only: "at_depths" (d_cont, N_log), "erasure" (region '
+                'counts and the first-failure histogram) and "prefix_information" (I(A:R) of '
+                "the first a qubits)",
+            },
+            "same_circuits_as": {
+                "type": "string",
+                "minLength": 1,
+                "description": "the data folder of another study whose circuits this config's must "
+                "equal at the conditions they share (identity, graphs and first passages: "
+                "checked by plan and verify)",
             },
             "seeds": {
                 "type": "object",

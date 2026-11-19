@@ -40,7 +40,8 @@ from pathlib import Path
 from typing import Any
 
 from sparsegf2.study import config as config_mod
-from sparsegf2.study import mixture, simulate, store
+from sparsegf2.study import extras as extras_mod
+from sparsegf2.study import mixture, samecircuits, simulate, store
 from sparsegf2.study import points as points_mod
 
 FORMAT = "ws-survey/1"
@@ -369,11 +370,15 @@ def make(cfg: dict, scan: bool = True) -> Plan:
         why = simulate.stop_rule_missing()
         if why:
             plan.problems.append(why)
-    if any(r in cfg["record"] for r in ("N_log", "site_information", "first_touch")):
+    if any(
+        r in cfg["record"] for r in ("N_log", "site_information", "first_touch", *extras_mod.KINDS)
+    ):
         why = simulate.records_missing(cfg)
         if why:
             plan.problems.append(why)
         plan.problems += records_problems(plan)
+    if cfg.get("same_circuits_as"):
+        plan.problems += samecircuits.identity_problems(plan)
     bad = [c for c in conditions if c.problem]
     for c in bad[:5]:
         plan.problems.append(c.problem)
@@ -490,6 +495,13 @@ def _scan_records(cond: Condition, cfg: dict, s: dict) -> None:
     layers = [L for L in config_mod.site_depths(cfg, cond.n) if L <= cond.T]
     if layers and not store.sites_cover(s, layers):
         cond.rerecord = cond.rerecord + ["site_information"]
+    asked = extras_mod.upto(config_mod.extras_at(cfg, cond.n), cond.T)
+    held = _stored_extras(s)
+    for kind, e in asked.items():  # a layer, a setting or a larger count the segments lack
+        if store.extras_cover(s, {kind: e}):
+            cond.rerecord = cond.rerecord + [kind]
+    # every record the condition stores is kept (a new row or an extension records the stored kinds too)
+    merged = extras_mod.merge(held, asked)
     if cond.rerecord:
         want = simulate.config_record(cfg, cond.n, cond.dcont_cap)
         cond.record = simulate.Record(
@@ -498,13 +510,41 @@ def _scan_records(cond: Condition, cfg: dict, s: dict) -> None:
             want.nlog or s["nlog"],
             tuple(sorted(set(want.sites) | set(s["site_layers"]))),
             want.touch or s["touch"],
+            merged or None,
         )
+    elif held:
+        cond.record = simulate.config_record(cfg, cond.n, cond.dcont_cap)._replace(
+            extras=merged or None
+        )
+
+
+def _stored_extras(s: dict) -> dict:
+    """The extra records the segments of a condition (read()'s result) hold: kind -> {"layers", "params"} (the layers
+    of every segment joined; the settings of the first)."""
+    out: dict = {}
+    for _, _, have in s["extras_segments"]:
+        for kind, e in have.items():
+            if kind not in out:
+                out[kind] = {"layers": tuple(e["layers"]), "params": e["params"]}
+            else:
+                out[kind]["layers"] = tuple(sorted(set(out[kind]["layers"]) | set(e["layers"])))
+    return out
 
 
 def records_problems(plan: Plan) -> list[str]:
     """Site layers beyond a stratum's depth T at some size (nothing could record them there)."""
-    out, seen = [], set()
+    out: list = []
+    seen: set = set()
     for c in plan.conditions:
+        for kind, e in config_mod.extras_at(plan.cfg, c.n).items():
+            late = [L for L in e["layers"] if L > c.T]
+            if late and (c.n, c.stratum.key, kind) not in seen:
+                seen.add((c.n, c.stratum.key, kind))
+                out.append(
+                    f'"record" {kind}: depth(s) {", ".join(map(str, late))} at n = {c.n} '
+                    f"({c.stratum.key_label}) lie beyond its depth T = {c.T}: lower them, or raise "
+                    '"depth"'
+                )
         late = [L for L in config_mod.site_depths(plan.cfg, c.n) if L > c.T]
         if late and (c.n, c.stratum.key) not in seen:
             seen.add((c.n, c.stratum.key))
