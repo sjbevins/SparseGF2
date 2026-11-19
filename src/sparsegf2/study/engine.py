@@ -1,19 +1,18 @@
-"""What names the simulator, and the contiguous distance's zero extension (copied from the bank's runner.py,
-2026-10-22, so this study folder stands alone).
+"""What names the simulator, and the contiguous distance's zero extension.
 
-The record is taken once, when this module is imported (the framework this was ported from read the files at the
-first call), and ENGINE_ID is its id. record() (also called engine()) returns a copy of it. The id changed with the
-port into the package: the circuit builder's source text (`simulate.build_circuit`, hashed into "sources_sha256")
-moved from the study folder's simulate.py into sparsegf2/study/simulate.py, and the SparseGF2 version and kernels
-are the installed ones. The id is provenance: a data folder written under another engine accepts this one after
-`verify --adopt` (identical replays, recorded in resolved/engines.json). The git commit and dirty flag of the
-SparseGF2 checkout, when the package is one, are in the provenance beside the id and never change it.
+The record is taken once, when this module is imported, and ENGINE_ID is its id; record() (also called engine())
+returns a copy of it. It holds everything a trajectory depends on besides its condition and graph: the sparsegf2
+version, the fingerprint of the kernel sources, a hash of the engine modules (mipt.py, graphs.py) plus the source
+text of ``simulate.build_circuit``, a hash of the Clifford tables the kernel is called with, and the NumPy and
+llvmlite versions. ``id`` (16 hex digits) names it.
 
-engine() is a record of everything a trajectory depends on besides its condition and graph: the sparsegf2 version,
-the fingerprint of the kernel sources, a hash of the engine modules plus this study's circuit builder, a hash of the
-Clifford tables the kernel is called with, and the NumPy and llvmlite versions. engine()["id"] (16 hex digits) names
-it; a data folder refuses segments from a different id. Provenance (git commit and dirty flag of the SparseGF2
-checkout, Numba and Python versions) is recorded beside the id but never changes it.
+The id is provenance, not the criterion of equality. A data folder refuses segments written under a different id
+until `verify --adopt` has replayed stored trajectories identically and recorded this engine in resolved/engines.json;
+what says two folders hold the same trajectories is the canonical digest (digest.py). The id depends on the *source
+text* of ``simulate.build_circuit`` (hashed as written): reformatting or re-commenting that function changes the id
+without changing a trajectory, and `verify --adopt` is then how an existing folder keeps being extended. The git
+commit and dirty flag of the SparseGF2 checkout (when the package is one), Numba and Python versions are recorded
+beside the id and never change it.
 """
 
 from __future__ import annotations

@@ -41,6 +41,7 @@ def _blocks(path: Path) -> list[str]:
         "docs/EXPECTATION_VALUES.md",
         "docs/GETTING_STARTED.md",
         "docs/HOW_IT_WORKS.md",
+        "docs/STUDIES.md",
         "docs/SWEEPS.md",
         "docs/observables/code-dimension.md",
         "docs/observables/correlated-erasure.md",
@@ -119,6 +120,59 @@ def test_observables_docs_links_resolve():
         local = [t for t in targets if not t.startswith(("http://", "https://", "mailto:"))]
         missing = [t for t in local if not (path.parent / t).exists()]
         assert not missing, f"broken links in docs/observables/{path.name}: {missing}"
+
+
+# -- the study guide -------------------------------------------------------------------------
+
+
+def test_study_options_tables_are_generated_from_the_declarations():
+    from sparsegf2.study import options
+
+    path = ROOT / "docs" / "STUDY_OPTIONS.md"
+    assert path.read_text(encoding="utf-8") == options.render_docs(), (
+        "docs/STUDY_OPTIONS.md is out of date: run `python -m sparsegf2.study.options`"
+    )
+
+
+def test_study_guide_names_every_record_kind_and_command():
+    from sparsegf2.study import cli, config
+
+    guide = (ROOT / "docs" / "STUDIES.md").read_text(encoding="utf-8")
+    for kind in config.RECORDABLE:
+        assert f"`{kind}`" in guide or f'"{kind}"' in guide, (
+            f"STUDIES.md does not name the record {kind}"
+        )
+    commands = [
+        "new",
+        "check",
+        "schema",
+        "options",
+        "config",
+        "plan",
+        "run",
+        "status",
+        "verify",
+        "digest",
+    ]
+    for command in commands + ["plot", "analyze", "all"]:
+        assert f"`{command}" in guide, f"STUDIES.md does not document `{command}`"
+    for kind in cli.OPTIONS_KINDS:
+        assert kind in guide + (ROOT / "docs" / "STUDY_OPTIONS.md").read_text(encoding="utf-8")
+
+
+def test_study_docs_links_resolve():
+    for name in ("docs/STUDIES.md", "docs/STUDY_OPTIONS.md"):
+        path = ROOT / name
+        text = path.read_text(encoding="utf-8")
+        targets = re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", text)
+        local = [t for t in targets if not t.startswith(("http://", "https://", "mailto:"))]
+        missing = [t for t in local if not (path.parent / t).exists()]
+        assert not missing, f"broken links in {name}: {missing}"
+
+
+def test_study_messages_do_not_cite_a_missing_file():
+    for path in (ROOT / "src" / "sparsegf2" / "study").glob("*.py"):
+        assert "CONFIG.md" not in path.read_text(encoding="utf-8"), path.name
 
 
 # -- statements corrected in the review stay true -------------------------------------------

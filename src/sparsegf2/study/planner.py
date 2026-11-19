@@ -23,7 +23,7 @@ The work a condition can need:
 A smaller T, fewer rows or a shorter "record" need no simulation: the stored data covers them.
 
 A stored row is complete when it is purified, known to the condition's depth T, or ended by the stop rule. The depth T
-and the rule's H1 may depend on (n, beta) (a depth table, CONFIG.md): Plan.horizon(n, key) gives T, Condition.stop the
+and the rule's H1 may depend on (n, beta) (a depth table, docs/STUDIES.md): Plan.horizon(n, key) gives T, Condition.stop the
 rule; Plan.depth[n] is T where it is the same at every beta of size n, and refuses with a message where it is not.
 """
 

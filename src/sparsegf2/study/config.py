@@ -1,6 +1,6 @@
 """The survey's config file: its keys, their defaults, validation, and the values that follow from it directly.
 
-CONFIG.md documents every key. Use:
+docs/STUDIES.md documents every key. Use:
 
     from sparsegf2.study.config import load, ConfigError
     cfg = load("config.json")   # every default filled in, or ConfigError listing every problem
@@ -37,8 +37,9 @@ RECORDABLE = {
     "first_touch": "the first layer in which each qubit took part in a gate or a measurement (-1: not by "
     "the row's last layer): N_bare(t), the qubits untouched by layer t, and tau_bare exactly",
     "at_depths": '{"name": "at_depths", "depths": [...], "observables": ["d_cont", "N_log"], "cap": c}: '
-    "d_cont (optionally capped) and N_log at the listed depths only (0 where k = 0), instead of "
-    "at every layer; k at those depths is read from the first passages",
+    "d_cont (optionally capped) and N_log at the listed depths only, instead of at every layer; 0 "
+    "where k = 0 (the zero-extension convention d0-zero-after-purification/1; the older sim_rd.py "
+    "stored NaN there); k at those depths is read from the first passages",
     "erasure": '{"name": "erasure", "depths": [...], "max_size": w, "orderings": M, "logical_sites": '
     'false, "snapshots": false}: at the listed depths the exact number of uncorrectable m-qubit '
     "regions for m = 1..w, and the histogram of the first-failure sizes over M random orderings with "
@@ -80,7 +81,7 @@ DEFAULTS: dict[str, Any] = {
         "graph": 2026102017,
         "circuit": 2026102029,
         "measurement": 2026102039,
-    },  # the bank's: shared graphs
+    },  # the defaults of the ws-bank: studies with them share graphs and trajectories
     "run": {"threads": "auto", "chunk": 512},
     "plots": [],
     "analyses": [],
@@ -168,7 +169,7 @@ def check(raw: dict, source: str = "config", base=None) -> dict:
         )  # a number of layers or a table replaces the default scaling
     for key in ("study", "betas", "sizes", "rates"):
         if key not in raw:
-            errors.append(f'"{key}" is required (see CONFIG.md)')
+            errors.append(f'"{key}" is required (see docs/STUDIES.md)')
     if isinstance(cfg.get("study"), str):
         if not NAME.match(cfg["study"]):
             errors.append('"study" must be a folder name: letters, digits, "_", "-", "."')
@@ -295,7 +296,7 @@ def _graphs(g: dict, errors: list) -> None:
     _unknown(g, {"law", "k"}, "graphs.", errors)
     if g.get("law") != "ws-range2-vertex-major/2":
         errors.append(
-            '"graphs.law": only "ws-range2-vertex-major/2" (the bank\'s Watts-Strogatz law) is implemented'
+            '"graphs.law": only "ws-range2-vertex-major/2" (the Watts-Strogatz law of the ws-bank) is implemented'
         )
     if g.get("k") != 4:
         errors.append('"graphs.k": only 4 (two neighbors on each side) is implemented')
@@ -535,7 +536,7 @@ def _rate_set(r, where: str, errors: list) -> None:
 def _rates(r, errors: list, base: Path, mode=None) -> None:
     if not isinstance(r, dict):
         errors.append(
-            '"rates" must be an object (see CONFIG.md: from/to/step, list, ranges, table, window, bands or coverage)'
+            '"rates" must be an object (see docs/STUDIES.md: from/to/step, list, ranges, table, window, bands or coverage)'
         )
         return
     if "coverage" in r:
@@ -608,7 +609,7 @@ def _rates(r, errors: list, base: Path, mode=None) -> None:
 
 
 def _coverage(r: dict, errors: list, base: Path) -> None:
-    """rates.coverage: the bank's rule (bankrules.RatePlan): target windows from rate intervals (bands) or around the
+    """rates.coverage: the ws-bank's rule (bankrules.RatePlan): target windows from rate intervals (bands) or around the
     crossover p_1/2 (crossover), unioned per stratum over the targets whose coverage set holds it."""
     c = r["coverage"]
     if not isinstance(c, dict):
@@ -668,7 +669,7 @@ def _coverage(r: dict, errors: list, base: Path) -> None:
     elif not c.get("targets") and not c.get("table") and "crossover" not in c:
         errors.append(
             '"rates.coverage": without listed targets the windows run over a theta mesh of beta_range, '
-            'which needs "crossover" (the bank\'s rule)'
+            'which needs "crossover" (the ws-bank\'s rule)'
         )
 
 

@@ -1,10 +1,11 @@
 """Simulation of a condition (n, beta, p) of a survey, direct sampling, and the work plan asks of it.
 
-The circuit is the bank's protocol (runner.make_circuit) with the config's settings: purification picture,
-random_edges with n/2 gates per layer, periodic, no random orientation, every layer a checkpoint (purification is
-tested there), stopped at purification; the contiguous distance probe at every layer when d_cont is recorded (capped:
-min(d_cont, c), SparseGF2's contiguous_distance(cap=c)). With the bank's seeds a rational beta gives the bank's graphs
-and trajectories, bit for bit (test_simulate.py checks this); a probe never changes a trajectory.
+The circuit is the ws-bank's protocol with the config's settings: purification picture, random_edges with n/2 gates
+per layer, periodic, no random orientation, every layer a checkpoint (purification is tested there), stopped at
+purification; the contiguous distance probe at every layer when d_cont is recorded (capped: min(d_cont, c),
+SparseGF2's contiguous_distance(cap=c)). With the ws-bank's default seeds a rational beta gives that study's graphs
+and trajectories (tests/study/test_simulate.py and test_simulate_fixture.py pin them against recorded values: first
+passages, graphs and the digests of test_digest_golden.py); a probe never changes a trajectory.
 
 With "circuit.stop_at_distance" the circuit also stops each trajectory at the first layer t >= H1 by which
 d_cont >= c has been seen, if it still holds a code there (SparseGF2's stop_when_distance = c, stop_not_before = H1):

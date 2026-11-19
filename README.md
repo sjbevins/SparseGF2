@@ -39,6 +39,7 @@ what it is for, with measurements.
 * [Why SparseGF2](#why-sparsegf2)
 * [Getting started](#getting-started)
 * [Quickstart](#quickstart): [Simulator](#1-the-simulator-gate-by-gate), [circuits](#2-circuits-in-stims-language), [ensembles](#3-ensembles-of-random-monitored-circuits), [erasure protection](#4-erasure-protection-of-the-generated-code)
+* [Studies from a JSON config](#studies-from-a-json-config)
 * [What it shows: three standard experiments](#what-it-shows-three-standard-experiments)
 * [Performance](#performance)
 * [Phases: tracked or not](#phases-tracked-or-not)
@@ -429,6 +430,25 @@ graph alone by `sample_erasure_regions` and turned into Φ_J(e) and e_δ(J) by
 samplers, costs and worked examples are in
 [`docs/observables/correlated-erasure.md`](docs/observables/correlated-erasure.md).
 
+## Studies from a JSON config
+
+A study is one JSON config: sizes, Watts–Strogatz betas, measurement rates, depth, and what to record (first passages
+of k, the contiguous distance, N_log, first touches, records at given depths, erasure tolerance). `sparsegf2 study`
+plans the work, simulates it into a data folder in chunks, resumes after an interruption, grows when the config
+grows, and checks stored trajectories by rerunning them; a canonical digest says that two data folders hold the same
+numbers.
+
+```sh
+sparsegf2 study new demo --data runs/demo   # a starter config, checked
+sparsegf2 study plan demo.json --estimate   # the work and its cost
+sparsegf2 study run demo.json               # run again to resume or grow
+sparsegf2 study verify demo.json --samples 20
+sparsegf2 study digest runs/demo
+```
+
+[`docs/STUDIES.md`](docs/STUDIES.md) has every key with an example, every command, resume and growth, `verify
+--adopt` and the digests. (The older [`sparsegf2 sweep`](docs/SWEEPS.md) still works.)
+
 ## What it shows: three standard experiments
 
 All three figures come from [`benchmarks/physics_data.py`](benchmarks/physics_data.py)
@@ -664,6 +684,7 @@ the benchmarks that settled them.
 | document | what it covers |
 |---|---|
 | [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) | the full getting-started guide: install, concepts, a first study end to end, scaling up to a campaign (estimates, chunks, a cluster), troubleshooting |
+| [`docs/STUDIES.md`](docs/STUDIES.md) | `sparsegf2 study`: a JSON config, every key and record kind, every command, resume and growth, verify, adopting a folder, the digests ([option tables](docs/STUDY_OPTIONS.md)) |
 | [`docs/MCP_GETTING_STARTED.md`](docs/MCP_GETTING_STARTED.md) | getting started with the MCP server: install, connect a client, a first agent session, long runs |
 | [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) | how the simulator works inside, with diagrams |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | design decisions and the benchmarks behind them, roadmap |

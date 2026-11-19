@@ -30,6 +30,7 @@ couplings satisfy |J| <= 10^6.
 
 - [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md): full getting-started guide for people: install, concepts (pictures, layers, checkpoints, probes, seeds, graph collections), a first erasure study end to end, scaling up (estimates, chunks, SLURM), troubleshooting
 - [docs/MCP_GETTING_STARTED.md](docs/MCP_GETTING_STARTED.md): setting up the MCP server: install, connecting Claude Code, Claude Desktop or other clients, a worked first session, background jobs, troubleshooting
+- [docs/STUDIES.md](docs/STUDIES.md): `sparsegf2 study`: one JSON config (sizes, Watts-Strogatz betas, rates, depth, record kinds incl. at_depths, erasure, prefix_information), plan/run/status/verify/digest with --json and exit codes, resume and growth, verify --adopt, the canonical digest; option tables in docs/STUDY_OPTIONS.md. `sparsegf2 sweep` (docs/SWEEPS.md) is the older path
 - [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): how the simulator works inside (column-major tableau, reference rows, ensemble engine, randomness contract, erasure kernels), with diagrams
 - [AGENTS.md](AGENTS.md): install, which entry point to use, five-minute tour, conventions, pitfalls
 - [docs/LLM_INTERFACE.md](docs/LLM_INTERFACE.md): full CLI and MCP reference with examples and client registration

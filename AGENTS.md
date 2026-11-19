@@ -569,7 +569,26 @@ crosscheck.compare_measurements(circuit, seed=0)
 * `spec.run(indices=[...], seed=...)` runs exactly the listed trajectory indices (distinct,
   any order): row `i` is trajectory `indices[i]`, identical to what a range run gives it.
 
-## Watts–Strogatz sweeps
+## Studies: `sparsegf2 study`
+
+A study is one JSON config (sizes, Watts–Strogatz betas, rates, depth, `record`); `sparsegf2 study ...` plans,
+simulates, resumes, grows and verifies it. [`docs/STUDIES.md`](docs/STUDIES.md) is the guide (every key, record
+kind, command, exit codes, `verify --adopt`, the digests; option tables in `docs/STUDY_OPTIONS.md`).
+
+```sh
+sparsegf2 study new demo --data runs/demo && sparsegf2 study check demo.json --json
+sparsegf2 study plan demo.json --estimate --json   # then: sparsegf2 study run demo.json --json
+```
+
+* Betas and rates are decimal **strings**. Exit status: 0 done, 2 a config or data problem, 1 a mismatch or an
+  internal error, 130 stopped. `--json` prints one JSON object on stdout.
+* In a Python script, call `sparsegf2 study run` (or `cli.main`) under `if __name__ == "__main__":`: the run
+  starts a process that imports the main module again on Windows and macOS.
+* Two data folders hold the same trajectories when `sparsegf2 study digest` agrees; the engine id is provenance.
+
+## Watts–Strogatz sweeps (the older path)
+
+Studies above are the current way to run Watts–Strogatz ensembles; the sweep layer below stays for its folders.
 
 `sparsegf2.study.sweep` generates a grid of conditions `(n, beta, p)` on Watts–Strogatz graphs
 (k = 4, `n // 2` random edges per layer, the purification picture, phase-free) into a

@@ -1,10 +1,10 @@
-"""The bank's planning rules, copied verbatim (2026-10-22) so this study folder stands alone: the exact binomial
-weight, the total-mass coverage sets A_n(beta) and the rate rule of the strata (RatePlan).
+"""The planning rules of the mixture designs (the ws-bank's rules): the exact binomial weight, the total-mass coverage
+sets A_n(beta) and the rate rule of the strata (RatePlan).
 
-Sources (studies/2026-10-20-ws-bank): bank_schema.binom_pmf_exact; analysis.DEFAULT_TOTAL_MASS_TOLERANCE,
-EXACT_MARGIN, binomial_weights, _fraction, _limit, binomial_pmf_rows, _coverage_exact, coverage_masks, coverage_set,
-_near_cut, omitted_mass; runner.p_token, DEFAULT_FSS_BETAS, TARGET_MESH_INTERVALS, RatePlan. Each definition below is
-the source text of the bank's, unchanged; tests/test_mixture.py checks them against the bank's modules.
+The definitions are kept as they were first written for the ws-bank, a Watts-Strogatz study that drew its graphs
+from a mixture of fixed-m strata, and are not to be edited: the sections below name the modules they come from
+(bank_schema, analysis, runner of that study). They are exact rational arithmetic, so a mixture design's quotas and
+windows are the same wherever it is planned (tests/study/test_mixture.py pins them).
 RatePlan.rates(bank, n, stratum) reads a stratum's m values through bank.stratum_ms(n, stratum) and its explicit
 lists by stratum name; mixture.py calls it with an object that answers stratum_ms.
 """

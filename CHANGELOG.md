@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+* **`sparsegf2 study`: studies from a JSON config** (`sparsegf2.study`), ported from a survey framework that ran
+  Watts–Strogatz ensembles. One config gives sizes, betas (a list or a grid uniform in theta), rates, depth and what to
+  record; `new`, `check`, `schema`, `options`, `config`, `plan [--estimate]`, `run`, `status`, `verify [--adopt]` and
+  `digest` print `--json` and exit 0, 2 (config or data problem), 1 (mismatch) or 130. A run stores every chunk of
+  trajectories as it finishes, resumes after an interruption and grows (more graphs, a larger depth, more
+  observables) without changing a stored trajectory. Direct and mixture graph sampling; stop rules; records of k,
+  d_cont (capped or full), N_log, site information and first touches, and the new `record` kinds `at_depths`
+  (d_cont and N_log at given layers, zero where k = 0: `d0-zero-after-purification/1`, unlike the older script that
+  stored NaN), `erasure` and `prefix_information`; the graph analysis `graph_measures`; `same_circuits_as`.
+  `sparsegf2 study digest` gives canonical sha256 digests of trajectories, conditions and folders, independent of how
+  the rows were stored (specification: the docstring of `sparsegf2/study/digest.py`); `verify --adopt` lets this
+  engine continue a folder another engine wrote after reproducing its trajectories; folders of the earlier
+  `ws-survey/1` format are read as they are. `plot`, `analyze` and `all` (the plotting and analysis layer) are not
+  part of it yet and say so. Guide: `docs/STUDIES.md`; the option tables are generated into `docs/STUDY_OPTIONS.md`
+  (`python -m sparsegf2.study.options`).
+  - **Tests:** `tests/study/` (config, planner, store, engine, simulation against recorded values, the commands end to
+    end, resume after interruption, golden digests); `tests/test_docs.py` runs the examples of `docs/STUDIES.md` and
+    checks that `docs/STUDY_OPTIONS.md` is current.
+* **Docstrings and messages of `sparsegf2.study`** point at `docs/STUDIES.md`; the engine id is documented as
+  provenance that depends on the source text of `simulate.build_circuit`.
+
 * **Faster random measurements in the purification picture**
   (`_kernel.tableau.measure_1q_phase_free_tracked(..., n_sys)`): to multiply the pivot row into
   the other anticommuting rows, a measurement first finds the pivot's support by reading one word

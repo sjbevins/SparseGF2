@@ -1,6 +1,6 @@
 """The run of a survey: what the plan lists, simulated condition by condition into the data folder.
 
-run(cfg, ...) is NEXT's `cmd_run` without its argument parsing: it plans, refuses what blocks a run (a changed seed, an
+run(cfg, ...) is the body of `sparsegf2 study run`: it plans, refuses what blocks a run (a changed seed, an
 engine other than the data's, a changed stop rule), takes the data folder's lock and marker, draws the graphs, and
 simulates every condition with work (new rows, more rows, an extension, a rerecord) in a separate process, so that the
 display runs in the parent. Every chunk of trajectories is stored as soon as it is done: an interrupted run resumes

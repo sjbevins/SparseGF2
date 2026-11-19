@@ -6,8 +6,12 @@ Each is a probe of the engine with its own checkpoints, so none changes a trajec
 
 ``at_depths``
     d_cont and/or N_log at the listed layers: ``{"name": "at_depths", "depths": [64], "observables": ["d_cont"]}``
-    (``"cap": c`` records min(d_cont, c)). Arrays: ``dcont`` and ``nlog`` (uint16, rows x layers), 0 where k = 0. k at
-    the layers is read from the first passages, which every row stores.
+    (``"cap": c`` records min(d_cont, c)). Arrays: ``dcont`` and ``nlog`` (uint16, rows x layers), 0 where k = 0.
+    This is the zero-extension convention of the engine (``engine.ZERO_EXTENSION``, ``d0-zero-after-purification/1``:
+    d_cont = 0 wherever k = 0, so a purified row has a defined value at every layer). It differs from the older
+    per-layer script ``sim_rd.py`` of the Watts-Strogatz studies, which stored NaN there: a value read from an old
+    file with NaN must be zero-extended before it is compared with these. k at the layers is read from the first
+    passages, which every row stores.
 ``erasure``
     ``{"name": "erasure", "depths": [64], "max_size": 4, "orderings": 1000000, "logical_sites": false, "snapshots":
     false}``. Arrays, per layer: ``counts`` (int64, w = max_size values: the number of uncorrectable m-qubit regions

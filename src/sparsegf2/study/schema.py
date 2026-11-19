@@ -267,7 +267,7 @@ def build() -> dict:
         "title": "WS survey study config",
         "description": "One study: which monitored circuits to simulate (Watts-Strogatz graphs, purification picture), "
         "what to record at every layer, and which figures and analyses to make. Check a config with "
-        "`sparsegf2 study check CONFIG --json`; CONFIG.md explains every key with examples.",
+        "`sparsegf2 study check CONFIG --json`; docs/STUDIES.md explains every key with examples.",
         "type": "object",
         "additionalProperties": False,
         "required": ["study", "betas", "sizes", "rates"],
@@ -300,7 +300,7 @@ def build() -> dict:
                     "law": {
                         "enum": ["ws-range2-vertex-major/2"],
                         "default": D["graphs"]["law"],
-                        "description": "the Watts-Strogatz rewiring law of the bank",
+                        "description": "the Watts-Strogatz rewiring law of the ws-bank",
                     },
                     "k": {
                         "enum": [4],
@@ -348,7 +348,7 @@ def build() -> dict:
             "sampling": {
                 "type": "object",
                 "description": 'how graphs are drawn: "direct" (graphs_per_beta graphs '
-                'per (n, beta)) or "mixture" (CONFIG.md)',
+                'per (n, beta)) or "mixture" (see docs/STUDIES.md)',
                 "properties": {
                     "mode": {"enum": ["direct", "mixture"], "default": "direct"},
                     "graphs_per_beta": per_size_int,
@@ -374,19 +374,19 @@ def build() -> dict:
                             "title": "window",
                             "type": "object",
                             "required": ["window"],
-                            "description": "a window around a center per (n, beta) from a table file (CONFIG.md)",
+                            "description": "a window around a center per (n, beta) from a table file (see docs/STUDIES.md)",
                         },
                         {
                             "title": "bands",
                             "type": "object",
                             "required": ["bands"],
-                            "description": "rates between band edges per (n, beta) from a table file (CONFIG.md)",
+                            "description": "rates between band edges per (n, beta) from a table file (see docs/STUDIES.md)",
                         },
                         {
                             "title": "coverage",
                             "type": "object",
                             "required": ["coverage"],
-                            "description": "mixture designs only (CONFIG.md)",
+                            "description": "mixture designs only (see docs/STUDIES.md)",
                         },
                     ]
                 ),
@@ -478,7 +478,7 @@ def build() -> dict:
             "seeds": {
                 "type": "object",
                 "additionalProperties": False,
-                "description": "master seeds (defaults: the bank's); an existing data folder refuses others",
+                "description": "master seeds (defaults: the ws-bank's); an existing data folder refuses others",
                 "properties": {
                     k: {"type": "integer", "minimum": 0, "default": v}
                     for k, v in D["seeds"].items()
