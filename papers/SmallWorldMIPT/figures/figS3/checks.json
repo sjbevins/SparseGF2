@@ -1,0 +1,67 @@
+{
+ "csv_equal_to_source": {
+  "a": true,
+  "b": true,
+  "c": true
+ },
+ "angles_with_a_value": {
+  "a": {
+   "alpha_T32": 43,
+   "alpha_T64": 50,
+   "alpha_T128": 50,
+   "alpha_T256": 50,
+   "alpha_T1024": 50
+  },
+  "b": {
+   "gamma_4log2n": 42,
+   "gamma_8log2n": 50,
+   "gamma_16log2n": 50,
+   "gamma_n": 50,
+   "gamma_4n": 50
+  },
+  "c": {
+   "alpha_4log2n": 42,
+   "alpha_8log2n": 50,
+   "alpha_16log2n": 50,
+   "alpha_n": 50,
+   "alpha_4n": 50
+  }
+ },
+ "source_copies_verbatim": true,
+ "theta50_engines": {
+  "conditions": 19255,
+  "engines": [
+   {
+    "engine": "905e80a202852361",
+    "sparsegf2": "3.0.0.dev12",
+    "commit": "f8021aa",
+    "segments": 57765
+   }
+  ]
+ },
+ "pixels_vs_sm_figure": {
+  "sm_figure": "the SM's Fig. S3, its PNG as built for the Supplemental Material (the figure: paper_figures/figS3.pdf)",
+  "same_shape": true,
+  "shape": [
+   595,
+   2037
+  ],
+  "differ": 0,
+  "pixels": 1212015
+ },
+ "rerun_byte_identical": true,
+ "sha256": {
+  "figS3.pdf": "3119a7fa6b09b02080528a7e17145e11445c7e1e3afb093e0738182f1e7a84b5",
+  "figS3.svg": "bc402605bebf1f4a2f10078524f31a3d9db369d5e2dd0016355fd6f86eb44ba0",
+  "figS3.png": "c1729189321ee079968799d35fb524e6cd0964fe38f36f7dc42ec1dd3da9eddd",
+  "a/figS3a.pdf": "f6fd2211c850beb933fe2dc5d8117792c8a891a94868b6bdc35557d8bf6feb67",
+  "a/figS3a.svg": "07aaecb5df21c16f05230a4e7ec0698376a8b8201340375e1d933e346c356deb",
+  "a/figS3a.png": "63ae9346c707db23d76bd89d4ea30db11e20da656e3395ed16d1f650c8b79d32",
+  "b/figS3b.pdf": "0b025d22dc5af64338bcfb7a4fab9191185a4e41c14ca30206c1af4a54b691ba",
+  "b/figS3b.svg": "f086acac448023e94ba50c084b6e313c06136f7df472932d5d6f557152b441cb",
+  "b/figS3b.png": "c34a994cdcaf5de5d654b0b24f43cfd6af1cd776416020dd619bc833e456a715",
+  "c/figS3c.pdf": "679cfda8db281124b33b20c5be247d757fd43a236d320ae7e7d0b71881b3f115",
+  "c/figS3c.svg": "ef12a1db86934e8215f5583ec9584be87d40f67fbb4d784155ac273b3155c9d2",
+  "c/figS3c.png": "482d4cbb239d75a34f59dc7b8fa824b732c4c0ee81cd817847c0bae0ee3ed87d"
+ }
+}

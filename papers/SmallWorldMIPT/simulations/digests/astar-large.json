@@ -1,0 +1,26 @@
+{
+ "dataset": "astar-large",
+ "configs": [
+  "supporting/astar-large.json"
+ ],
+ "about": "For every condition of the dataset's configs (keyed by its condition folder), the digest (sparsegf2.study.digest, version 1) of the trajectory of graph 0, circuit 0. We hold this dataset only in an older file format, so these digests come from a one-graph run of the configs: they check that a run reproduces. The paper's numbers from this dataset were checked against the older files; that check is not part of this test.",
+ "one_graph_run": "all",
+ "graph0": {
+  "n0384_b0_p0.0728": "8d019901b433b209e63cb2dd4cf146fb65d494d33be0c131a42b1659424003a5",
+  "n0384_b1_p0.1779": "c85e962dd2bac70821da55f342a9147189f78308ed8563898d7609c2a1fd00ed",
+  "n0512_b0_p0.0728": "572791c0a11954abf60896ff820f00e8b8b4c72efdf579d71cfb5f00e7dd0a58",
+  "n0512_b1_p0.1779": "879d67c73af72b3da7cc4e152966c9e4fe37a0888638cd08dd3b5d1a151d8c23",
+  "n0768_b0_p0.0728": "d7d4cb2d0c4d12e06bec70c49325e555ab88e0d58e4a7870f14b50d424840892",
+  "n0768_b1_p0.1779": "1f4664d27658d4c9a6052de809d2157f593c52613b93089d2fb489aabd87cc4a",
+  "n1024_b0_p0.0728": "20e44b30994f150f59855463444c004d04b33b893ee889f78a5fa7179cc788d2",
+  "n1024_b1_p0.1779": "dddd1cd629abcc9d79580b032e8e930ce6ee9012dc81dc1d9b920d1f5e824298",
+  "n1536_b0_p0.0728": "15e360aa8d51a19e01091955a3d911ad98a301fbaf9325deccf26ce635bb0fc7",
+  "n1536_b1_p0.1779": "b103cc4c9db679d1a29228e5ff12e2c54b22784295d3bc94bab4a32f4166f7a1",
+  "n2048_b0_p0.0728": "2d9037a662aa7db3a383aea94bcb152ff7793886d2d26b35237d2157a69941d8",
+  "n2048_b1_p0.1779": "a470eecc816ce794f6299bac0a09b340aa65baaf5dcadd32cd9be4b0a5047aab",
+  "n3072_b0_p0.0728": "3a626c09eed73b3536dc458799ed58df447ef39d6bc27401db11898f15357819",
+  "n3072_b1_p0.1779": "928105ebfef3ef550c8a937ea7f56bf3aeb6df153226b6698179910dc7c2fc6e",
+  "n4096_b0_p0.0728": "15a9a3a089ea8b18344b23ce521650e206ad66efb709ab9153cf4f442ca450d9",
+  "n4096_b1_p0.1779": "922bf7450ffaddacaae1aff6c32bb730e61bbf13b941fe1e0f6062845efde2a8"
+ }
+}

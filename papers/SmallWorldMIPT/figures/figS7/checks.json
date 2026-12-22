@@ -1,0 +1,294 @@
+{
+ "sm_script_run": {
+  "script": "the script that drew the SM's Fig. S7 (tenc_beta_v3.py)",
+  "would_save": [
+   "tenc_beta_v3.pdf",
+   "tenc_beta_v3.png"
+  ],
+  "canvas_in": [
+   "8.194266927083335",
+   "2.15"
+  ],
+  "its_png_equal_to_sm_figure_bytes": true,
+  "sm_figure_is_its_output": {
+   "png": true,
+   "pdf": true
+  },
+  "its_json_equal_to_file": true,
+  "tenc_beta_py": {
+   "would_save": [
+    "tenc_beta.pdf",
+    "tenc_beta.png"
+   ],
+   "its_json_equal_to_file": true
+  }
+ },
+ "source_copies_verbatim": true,
+ "source_files": [
+  "E2_onset.csv",
+  "fam_E2_front_across_beta.py",
+  "fss_figs.py",
+  "s1_onsets.json",
+  "s1_onsets.py",
+  "s7_coding.json",
+  "tc_extract.py",
+  "tenc_beta.json",
+  "tenc_beta.py",
+  "tenc_beta_v3.json",
+  "tenc_beta_v3.py",
+  "E2_tc_theta_n64-512_p0.01-0.10.csv"
+ ],
+ "E2_subset": {
+  "file": "the rows of the SM's T_enc table at n = 64-512 and p = 0.01-0.10 (analysis/figS7 recomputes T_enc from leaky-part2)",
+  "of": "the Supplemental Material's table of T_enc against theta (E2_tc_theta.csv)",
+  "of_sha256": "90bbb1a6c9b84e3545bea3abf14eee2a75b98ae1e2426beab18959056a0913bd",
+  "of_rows": 17095,
+  "rows": 8550,
+  "comment_and_header_lines": 3,
+  "every_line_verbatim": true,
+  "every_n_p_j_once": true
+ },
+ "csv_equal_to_source": {
+  "a_medians_quartiles": true,
+  "a_lines": true,
+  "a_colors": true,
+  "a_span": true,
+  "a_graph_onsets": true,
+  "b_share": true,
+  "b_line": true,
+  "b_dot": true,
+  "v3_json_a": true
+ },
+ "csv_rows": {
+  "a/figS7a.csv": 441,
+  "a/figS7a_graphs.csv": 8,
+  "b/figS7b.csv": 50
+ },
+ "sm_text": {
+  "pairs": {
+   "sm": "(171 pairs: the nine sizes and 19 rates)",
+   "package": "(171 pairs: the nine sizes and 19 rates)",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "10% onset, all pairs": {
+   "sm": "drops by 10\\% after $2n\\beta=1.7$--5.4 rewired bonds",
+   "package": "drops by 10\\% after $2n\\beta=1.7$--5.4 rewired bonds",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "20% onset, all pairs": {
+   "sm": "by 20\\% after 4.9--13.6",
+   "package": "by 20\\% after 4.9--13.6",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "graph sizes": {
+   "sm": "at $n=64$--256 and 512",
+   "package": "at $n=64$--256 and 512",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "lambda_2 doubles": {
+   "sm": "$\\lambda_2$ doubles after 3.9--6.5 rewired bonds",
+   "package": "$\\lambda_2$ doubles after 3.9--6.5 rewired bonds",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "L halves": {
+   "sm": "the mean path length halves after 6.0--14.8",
+   "package": "the mean path length halves after 6.0--14.8",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "share at beta_10": {
+   "sm": "of 0.77 by $\\beta=0.099$ ($\\theta_{10}$) (quartiles 0.70 and 0.81; 0.56--0.89 over the 171 pairs)",
+   "package": "of 0.77 by $\\beta=0.099$ ($\\theta_{10}$) (quartiles 0.70 and 0.81; 0.56--0.89 over the 171 pairs)",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "level at beta = 1": {
+   "sm": "from a median over the rates of 0.66 at $n=64$ to 0.33 at $n=512$",
+   "package": "from a median over the rates of 0.66 at $n=64$ to 0.33 at $n=512$",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "caption, ranges": {
+   "sm": "over $n=64$--512 and $p=0.01$--0.10",
+   "package": "over $n=64$--512 and $p=0.01$--0.10",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "caption, (a)": {
+   "sm": "over the 19 rates",
+   "package": "over the 19 rates",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "caption, (b)": {
+   "sm": "over the 171 pairs of size and rate; dot: $\\beta=0.099$",
+   "package": "over the 171 pairs of size and rate; dot: $\\beta=0.099$",
+   "equal": true,
+   "in_supplement_tex": true
+  }
+ },
+ "numbers": {
+  "onset_drop10_all_pairs": [
+   1.662,
+   5.3633
+  ],
+  "onset_drop20_all_pairs": [
+   4.8688,
+   13.6199
+  ],
+  "onsets_equal_tenc_beta_json_summary": true,
+  "onsets_vs_E2_onset_csv_max_rel_diff": 0.000108,
+  "graph_onset_sizes": [
+   64,
+   96,
+   128,
+   160,
+   192,
+   224,
+   256,
+   512
+  ],
+  "lambda2_doubles": [
+   3.91,
+   6.492
+  ],
+  "L_halves": [
+   6.046,
+   14.75
+  ],
+  "span_2nbeta": [
+   3.91,
+   14.75
+  ],
+  "beta_10": 0.0992932,
+  "share_at_beta10": {
+   "median": 0.7679,
+   "q25": 0.704,
+   "q75": 0.8112,
+   "min": 0.5561,
+   "max": 0.8866
+  },
+  "share_at_beta10_s7_coding_json": {
+   "cells": 171,
+   "min": 0.5561,
+   "q25": 0.704,
+   "median": 0.7679,
+   "q75": 0.8112,
+   "max": 0.8865
+  },
+  "level_at_beta1_median_over_rates": {
+   "64": 0.658905,
+   "96": 0.57655,
+   "128": 0.525845,
+   "160": 0.499498,
+   "192": 0.468767,
+   "224": 0.437152,
+   "256": 0.410125,
+   "384": 0.366236,
+   "512": 0.329146
+  },
+  "level_falls_with_n": true,
+  "level_equal_tenc_beta_v3_json": true
+ },
+ "engines": [
+  {
+   "run": "leaky-part2 (simulations/supporting/leaky-part2.json)",
+   "engine": "72158e58866babfb",
+   "sparsegf2": "3.0.0.dev12",
+   "kernel": "6c12761cb0c7819e",
+   "sources": "b8b2791d10f19206",
+   "commit": "c2d5fd4",
+   "python": "3.14.2",
+   "sizes": [
+    64,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256,
+    384,
+    512
+   ],
+   "conditions": 8284,
+   "segments": 17770
+  },
+  {
+   "run": "leaky-part2 (simulations/supporting/leaky-part2.json)",
+   "engine": "7cd98ad1688488ee",
+   "sparsegf2": "3.0.0.dev12",
+   "kernel": "fcb183976cc2224f",
+   "sources": "b8b2791d10f19206",
+   "commit": "ceee730",
+   "python": "3.14.2",
+   "sizes": [
+    64,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256
+   ],
+   "conditions": 266,
+   "segments": 532
+  }
+ ],
+ "runs": {
+  "table": "the per-condition T_enc table of dataset leaky-part2 (simulations/supporting/leaky-part2.json), as analysis/figS7 computes it",
+  "conditions": 8550,
+  "circuits_1000": true,
+  "horizon_16n": true,
+  "table_T_enc_is_tau2_median": true,
+  "censored": 0,
+  "purified_first": 0,
+  "graphs_0_to_999_each_once": true,
+  "one_circuit_per_graph": true,
+  "gates_per_layer_n_over_2": true,
+  "identity": [
+   {
+    "circuit": {
+     "periodic": true,
+     "picture": "purification",
+     "random_orientation": false,
+     "schedule": "random_edges",
+     "stop_at_purification": true
+    },
+    "k": 4,
+    "law": "ws-range2-vertex-major/2",
+    "seeds": {
+     "circuit": 2026102029,
+     "graph": 2026102017,
+     "measurement": 2026102039
+    }
+   }
+  ]
+ },
+ "pixels_vs_sm_figure": {
+  "sm_figure": "the SM's Fig. S7, its PNG as built for the Supplemental Material (the figure: paper_figures/figS7.pdf)",
+  "same_shape": true,
+  "shape": [
+   628,
+   2033
+  ],
+  "differ": 0,
+  "pixels": 1276724
+ },
+ "rerun_byte_identical": true,
+ "sha256": {
+  "figS7.pdf": "663b04288714d4ac3794acc7e0042d26ee64a4ae21b7cd2786d94988043fbcea",
+  "figS7.svg": "47d890dea3e9f307b1ed38cee897241c931d90ad331a5e6f3fed11a70491f8b8",
+  "figS7.png": "9a6373c80cad05a9bcd90085aa80ca2047dda4b2d82519bd7c1b8be3af1c2a25",
+  "a/figS7a.pdf": "12511cd5d3f3698db530c619e247e65a7037c014f7bd714ce2f48a259e06c121",
+  "a/figS7a.svg": "4fd5d56522c7029367bdb3cd0d02c528d87742dc930c967f156148eb3df7b695",
+  "a/figS7a.png": "aafd399eafe32c0ec296b7226f853b9c4bad89c598ea9bb89e4da866e462a02e",
+  "b/figS7b.pdf": "09938798a8d9c4495a50d36b0fb6c962f9f2d4e60fbf5fe714a316edb91b7d40",
+  "b/figS7b.svg": "a4d65696fccb74c51702d7cd300f23131a79a026fce99d693caa3fba3b679546",
+  "b/figS7b.png": "1c4d0b175ee5e174340057ab60d7f9151e51b7da82ce2e439100f245f4d9753f"
+ }
+}

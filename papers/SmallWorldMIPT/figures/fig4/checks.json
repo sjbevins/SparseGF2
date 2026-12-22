@@ -1,0 +1,136 @@
+{
+ "data": {
+  "a/fig4a_ends.csv": true,
+  "a/fig4a_inset.csv": true,
+  "a/fig4a_pc.csv": true,
+  "b/fig4b_ends.csv": true,
+  "b/fig4b_exponents.csv": true,
+  "c/fig4c_fit.csv": true,
+  "c/fig4c_inset.csv": true,
+  "c/fig4c_points.csv": true,
+  "d/fig4d_fit.csv": true,
+  "d/fig4d_inset.csv": true,
+  "d/fig4d_points.csv": true
+ },
+ "data_all_equal": true,
+ "reproducible": {
+  "files": 15,
+  "second_run_identical": true,
+  "identical_to_package_files": true
+ },
+ "png_pixels": {
+  "fig4.png vs builder (600 dpi)": {
+   "size_px": [
+    2025,
+    2087
+   ],
+   "pixels": 4226175,
+   "differ": 0
+  },
+  "a/fig4a.png vs builder, panel alone (600 dpi)": {
+   "size_px": [
+    982,
+    1197
+   ],
+   "pixels": 1175454,
+   "differ": 0
+  },
+  "b/fig4b.png vs builder, panel alone (600 dpi)": {
+   "size_px": [
+    1081,
+    1197
+   ],
+   "pixels": 1293957,
+   "differ": 0
+  },
+  "c/fig4c.png vs builder, panel alone (600 dpi)": {
+   "size_px": [
+    946,
+    946
+   ],
+   "pixels": 894916,
+   "differ": 0
+  },
+  "d/fig4d.png vs builder, panel alone (600 dpi)": {
+   "size_px": [
+    1081,
+    946
+   ],
+   "pixels": 1022626,
+   "differ": 0
+  }
+ },
+ "pdf_pixels": {
+  "150 dpi": [
+   {
+    "package": "fig4.pdf",
+    "against": "paper_figures/fig4.pdf",
+    "pixels": 264654,
+    "differ": 0
+   },
+   {
+    "package": "a/fig4a.pdf",
+    "against": "Fig. 4(a) drawn alone by the script that made the paper's figure",
+    "pixels": 73800,
+    "differ": 0
+   },
+   {
+    "package": "b/fig4b.pdf",
+    "against": "Fig. 4(b) drawn alone by the script that made the paper's figure",
+    "pixels": 81300,
+    "differ": 0
+   },
+   {
+    "package": "c/fig4c.pdf",
+    "against": "Fig. 4(c) drawn alone by the script that made the paper's figure",
+    "pixels": 56169,
+    "differ": 0
+   },
+   {
+    "package": "d/fig4d.pdf",
+    "against": "Fig. 4(d) drawn alone by the script that made the paper's figure",
+    "pixels": 64227,
+    "differ": 0
+   }
+  ],
+  "600 dpi": [
+   {
+    "package": "fig4.pdf",
+    "against": "paper_figures/fig4.pdf",
+    "pixels": 4228200,
+    "differ": 0
+   },
+   {
+    "package": "a/fig4a.pdf",
+    "against": "Fig. 4(a) drawn alone by the script that made the paper's figure",
+    "pixels": 1176436,
+    "differ": 0
+   },
+   {
+    "package": "b/fig4b.pdf",
+    "against": "Fig. 4(b) drawn alone by the script that made the paper's figure",
+    "pixels": 1295038,
+    "differ": 0
+   },
+   {
+    "package": "c/fig4c.pdf",
+    "against": "Fig. 4(c) drawn alone by the script that made the paper's figure",
+    "pixels": 895862,
+    "differ": 0
+   },
+   {
+    "package": "d/fig4d.pdf",
+    "against": "Fig. 4(d) drawn alone by the script that made the paper's figure",
+    "pixels": 1023707,
+    "differ": 0
+   }
+  ]
+ },
+ "all_passed": true,
+ "failures": [],
+ "versions": {
+  "python": "3.14.2",
+  "numpy": "2.5.4",
+  "matplotlib": "3.11.2"
+ }
+}

@@ -1,0 +1,32 @@
+{
+  "study": "iid-erasure",
+  "location": {"data": "../data/iid-erasure"},
+  "seeds": {"graph": 2026102017, "circuit": 2026102029, "measurement": 2026102039},
+  "circuit": {
+    "picture": "purification",
+    "schedule": "random_edges",
+    "gates_per_layer": "n/2",
+    "periodic": true,
+    "random_orientation": false,
+    "stop_at_purification": true
+  },
+  "betas": {"list": ["0", "1"]},
+  "sampling": {"mode": "direct", "graphs_per_beta": 1000},
+  "sizes": [256],
+  "rates": {
+    "table": {
+      "default": {"list": ["0.0146", "0.0291", "0.0437", "0.0583", "0.0728", "0.0874", "0.102"]},
+      "256": {
+        "0": {"list": ["0.0146", "0.0291", "0.0437", "0.0583", "0.0728", "0.0874", "0.102"]},
+        "1": {"list": ["0.0356", "0.0712", "0.1068", "0.1424", "0.1779", "0.2135", "0.2491"]}
+      }
+    }
+  },
+  "depth": 64,
+  "record": [
+    "k",
+    {"name": "at_depths", "depths": [64], "observables": ["d_cont", "N_log"]},
+    {"name": "erasure", "depths": [64], "max_size": 4, "orderings": 1000000, "logical_sites": false, "snapshots": true}
+  ],
+  "run": {"threads": "auto"}
+}

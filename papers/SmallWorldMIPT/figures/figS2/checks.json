@@ -1,0 +1,125 @@
+{
+ "csv_equal_to_source": {
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "e": true,
+  "f": true,
+  "g": true,
+  "h": true
+ },
+ "rates": {
+  "a": 75,
+  "b": 75,
+  "c": 181,
+  "d": 181,
+  "e": 117,
+  "f": 117,
+  "g": 181,
+  "h": 181
+ },
+ "depths": {
+  "a": [
+   1,
+   4096
+  ],
+  "b": [
+   1,
+   4096
+  ],
+  "c": [
+   1,
+   1000
+  ],
+  "d": [
+   1,
+   1000
+  ],
+  "e": [
+   1,
+   4096
+  ],
+  "f": [
+   1,
+   4096
+  ],
+  "g": [
+   1,
+   1000
+  ],
+  "h": [
+   1,
+   1000
+  ]
+ },
+ "source_copies_verbatim": true,
+ "engines": {
+  "part1": [
+   {
+    "engine": "4312462f790cf872",
+    "sparsegf2": "3.0.0.dev12",
+    "commit": "c2d5fd4",
+    "segments": 70
+   },
+   {
+    "engine": "905e80a202852361",
+    "sparsegf2": "3.0.0.dev12",
+    "commit": "f8021aa",
+    "segments": 371
+   }
+  ],
+  "theta50": [
+   {
+    "engine": "905e80a202852361",
+    "sparsegf2": "3.0.0.dev12",
+    "commit": "f8021aa",
+    "segments": 135
+   }
+  ],
+  "leaky-n2048": [
+   {
+    "engine": "72158e58866babfb",
+    "sparsegf2": "3.0.0.dev12",
+    "commit": "c2d5fd4",
+    "segments": 1086
+   }
+  ]
+ },
+ "pixels_vs_sm_figure": {
+  "sm_figure": "the SM's Fig. S2, its PNG as built for the Supplemental Material (the figure: paper_figures/figS2.pdf)",
+  "same_shape": true,
+  "differ": 0,
+  "pixels": 8820000
+ },
+ "rerun_byte_identical": true,
+ "sha256": {
+  "figS2.pdf": "eb9ae1e84536ec83af16ce6a48c069391bf206ea0b60d9d4e7a12bfc0b0fd8b8",
+  "figS2.svg": "f6759d35571b1dd65b5ff11b083b15e2679328bd2bab79b633fd1935ce3afc9d",
+  "figS2.png": "ec89bd60d726b4ef64e4796fee5e4bea0babb7cef325a53824c08da199956053",
+  "a/figS2a.pdf": "1e64ba94ef57eeb372a854be65b97ca994cea9bfe822d6dc1b56baaaeccd31be",
+  "a/figS2a.svg": "0f8b44f0e2bd7673c64e7dc7397e6850fc03fb3181bd567da21273f5f81288f9",
+  "a/figS2a.png": "2b4e106815d42a8ca53eab547189f25105fe618c94694c27ef5973b2a3e9119a",
+  "b/figS2b.pdf": "04b3f3fb8ab042d3900b80ddca52bdde2165ca199a9fe7a6252d2638337591b0",
+  "b/figS2b.svg": "cdc60b55dc6f540cba422e5fc5bd00ab2b66d834291d2a7c66efa66a3144d82d",
+  "b/figS2b.png": "ee6a77998e802277338dee2fd8573a43b34857c912b3d3ddfd34ab12ee0a58dd",
+  "c/figS2c.pdf": "e551b117b133dbceb55f0348b0c028bdda77d8589eac6cefdb7539d099bc0687",
+  "c/figS2c.svg": "2fee5801aa36e286796f6f4600b0adb71d69e3c57dca7a0fb2692a0e37a8f853",
+  "c/figS2c.png": "d5a6ade525280b2b282fbaaed67eca9b156d4a2d4eacc3eead44a99609fef506",
+  "d/figS2d.pdf": "858867d386f4c0322a42375d62e596bd019fb6096fb3498dab7ffe1b92908a26",
+  "d/figS2d.svg": "c50c50ded222e91ecfadde6fb166ad29687cbe0338cebcc5525aa9e07d00b896",
+  "d/figS2d.png": "7c30b7a69a271dbc275bdaa92af616ca4033e0409d79ab3209afdbe6512b4f32",
+  "e/figS2e.pdf": "08f72e7779e9cd0349e02c94fb37df0137055e98534e073d17093a5e28b947a1",
+  "e/figS2e.svg": "6c8e878bebddfaaff1d459093a157e1a2847629c6e1ac5dec5cd83c6e7ebd635",
+  "e/figS2e.png": "eb3ede42694a21c0fb25ed1e11a4e05ac5850fdfd88681db88d2f7490a86b4b5",
+  "f/figS2f.pdf": "72a837f66b10f6585601962f05d7751d56c1fa01be577c9d9347db1df2c9a492",
+  "f/figS2f.svg": "62248f5c241b11ede6f6ddf1a3c99237560672e461f598b0abbf96ba575d904b",
+  "f/figS2f.png": "d4e672e223decf4679e28266e3e37ab9b91ebb4cbec8130a74342457ca0fff88",
+  "g/figS2g.pdf": "d74222c17623f7a51fdd42f5fdafb7ac1532f358a7dc9e4d966e45bc7cf6efbb",
+  "g/figS2g.svg": "a7439f0cc9a972932fa38245c3aae4aafe1d62f1c2e0c150b367c87ff154df20",
+  "g/figS2g.png": "9b821875ad071bf70e275b1557f5b4cb4a92395099ad8509c051dc7a636040ca",
+  "h/figS2h.pdf": "2acbfb6efb4eab2d58ae2d5ad6a407db1a2ca46020106f3ae88859736644ec3c",
+  "h/figS2h.svg": "52f376b0033fbcc2ab2746aa25a56a44ceeac090e6fb60c6a6ff1a8ca5c4b3a2",
+  "h/figS2h.png": "ad036c446e0d2f21ec65ee60e5339215a87d4fffe2da6860cdf7327a3e4b8cf8"
+ }
+}

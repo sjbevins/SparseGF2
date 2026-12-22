@@ -1,0 +1,88 @@
+{
+ "data": {
+  "link": true,
+  "a_fronts": true,
+  "b_fronts": true,
+  "c_map": true,
+  "c_fronts": true,
+  "d_tc": true,
+  "d_fits": true
+ },
+ "pixels": {
+  "fig3": {
+   "same": true,
+   "pixels": 3827250,
+   "differ": 0
+  },
+  "fig3a": {
+   "same": true,
+   "pixels": 777296,
+   "differ": 0
+  },
+  "fig3b": {
+   "same": true,
+   "pixels": 944783,
+   "differ": 0
+  },
+  "fig3c": {
+   "same": true,
+   "pixels": 1105702,
+   "differ": 0
+  },
+  "fig3d": {
+   "same": true,
+   "pixels": 865074,
+   "differ": 0
+  }
+ },
+ "style": true,
+ "cells_pt": {
+  "a": [
+   0.0,
+   129.84,
+   115.44,
+   226.8
+  ],
+  "b": [
+   126.24,
+   110.28,
+   243.0,
+   226.8
+  ],
+  "c": [
+   0.0,
+   0.0,
+   134.16,
+   118.68
+  ],
+  "d": [
+   134.64,
+   0.0,
+   243.0,
+   114.96
+  ]
+ },
+ "rerun_identical": {
+  "files": 15,
+  "same": true
+ },
+ "installed_fig3_png_300dpi": {
+  "same": true,
+  "pixels": 956340,
+  "differ": 0
+ },
+ "rows": {
+  "a/fig3a_fronts.csv": 9970,
+  "fig3_link.csv": 1,
+  "b/fig3b_fronts.csv": 10010,
+  "c/fig3c_map.csv": 181000,
+  "c/fig3c_fronts.csv": 86,
+  "d/fig3d_tc.csv": 34,
+  "d/fig3d_fits.csv": 2
+ },
+ "versions": {
+  "python": "3.14.2",
+  "numpy": "2.5.4",
+  "matplotlib": "3.11.2"
+ }
+}

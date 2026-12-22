@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Small-World Quantum Codes (arXiv:2611.31224) — Replication Hub &amp; Visual Guide</title>
+  <link rel="stylesheet" href="portal/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">Small-world networks yield tunable quantum codes at short circuit depth</h1>
+          <div class="brand-sub">Samuel Bevins &amp; Gregory Bentsen &middot; William &amp; Mary &middot; <a class="arxiv-link" href="https://arxiv.org/abs/2611.31224" target="_blank">arXiv:2611.31224</a> &middot; Replication &amp; Visual Guide</div>
+        </div>
+        <div class="header-controls">
+          <span id="header-status" class="status-pill">Loading status...</span>
+          <a class="btn" href="README.md" target="_blank">README</a>
+          <a class="btn" href="GEOMETRY_GUIDE.md" target="_blank">Geometry Guide</a>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Primary sections">
+        <button class="tab-btn active" type="button" data-tab="start">Start &amp; Replicate</button>
+        <button class="tab-btn" type="button" data-tab="learn">Understand the Paper</button>
+        <button class="tab-btn" type="button" data-tab="figures">All 14 Figures &amp; Data</button>
+        <button class="tab-btn" type="button" data-tab="replicated">Replicated Results</button>
+        <button class="tab-btn" type="button" data-tab="extend">Extend Geometry</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: START & REPLICATE -->
+    <section id="tab-start" class="tab-panel active">
+      <div class="hero">
+        <div>
+          <h2>Reproduce every figure, dataset, and number bit for bit</h2>
+          <p>
+            This offline-ready guide walks you through reproducing <strong>Figs. 1–4</strong> of the Letter and
+            <strong>Figs. S1–S10</strong> of the Supplemental Material from
+            <a class="arxiv-link" href="https://arxiv.org/abs/2611.31224" target="_blank">arXiv:2611.31224</a>,
+            understanding the physics through six interactive data labs, and extending SparseGF2 to your own qubit
+            interaction graphs.
+          </p>
+          <div class="hero-badges">
+            <span class="badge blue">14 Figures (4 Letter + 10 SM)</span>
+            <span class="badge teal">13 Datasets (16 Configs)</span>
+            <span class="badge red">3 Master PRNG Seeds</span>
+            <span class="badge">SparseGF2 3.0.0.dev12</span>
+          </div>
+          <div class="hero-cta">
+            <button class="btn primary" type="button" data-goto-tab="learn">New to the paper? Start the Visual Guide &rarr;</button>
+            <button class="btn" type="button" data-goto-tab="figures">Browse All 14 Figures</button>
+          </div>
+        </div>
+        <div class="scorecard">
+          <h3>Local Replication Status</h3>
+          <div id="scorecard-kpis" class="kpi-grid"></div>
+          <p class="small muted" style="margin:10px 0 0">
+            Status refreshes from <code>replicated/manifest.js</code> whenever you run <code>reproduce.py</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-head">
+          <h3 style="margin:0">Three Master Seeds (Bit-for-Bit Determinism)</h3>
+          <div class="segmented" aria-label="Shell syntax">
+            <button type="button" data-shell="ps" class="active">Windows PowerShell</button>
+            <button type="button" data-shell="bash">macOS / Linux Bash</button>
+          </div>
+        </div>
+        <p class="small muted">
+          Every graph, random two-qubit Clifford gate, and measurement decision is fixed deterministically by these
+          three master seeds plus (<em>n</em>, &beta;, <em>p</em>, graph, circuit). Measurement masks are nested in
+          <em>p</em>: any qubit measured at a lower rate is also measured at every higher rate.
+        </p>
+        <div class="seed-row">
+          <div class="seed-box">
+            <div class="small muted">Graphs <em>W</em>(<em>n</em>, &beta;)</div>
+            <div class="seed-num">2026102017</div>
+            <div class="small muted">Law: <code>ws-range2-vertex-major/2</code></div>
+          </div>
+          <div class="seed-box">
+            <div class="small muted">Two-Qubit Clifford Gates</div>
+            <div class="seed-num">2026102029</div>
+            <div class="small muted">11,520 Cliffords mod phase</div>
+          </div>
+          <div class="seed-box">
+            <div class="small muted"><em>Z</em> Measurements</div>
+            <div class="seed-num">2026102039</div>
+            <div class="small muted">Monotone threshold coupling</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card step-card">
+        <div class="step-head">
+          <h3 style="margin:0">Step 0 — Install SparseGF2 &amp; Pinned Paper Dependencies</h3>
+          <span class="meta-tag">~1–2 minutes</span>
+        </div>
+        <p class="small muted">
+          Activate your virtual environment first. Replace <code>python -m pip</code> with <code>uv pip</code> if you
+          use <code>uv</code>. Exact pinned versions match the paper's figures (<code>numpy 2.5.4</code>,
+          <code>matplotlib 3.11.2</code>, <code>pymupdf 1.27.2.3</code>, <code>scipy 1.18.1</code>).
+        </p>
+        <div class="cmd-wrap">
+          <pre data-cmd="install"><code></code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div class="card step-card">
+        <div class="step-head">
+          <h3 style="margin:0">Level 1 — Redraw &amp; Pixel-Check All 14 Figures</h3>
+          <span class="meta-tag">~35 seconds &middot; ~30 MB</span>
+        </div>
+        <p class="small muted">
+          Redraws every figure from its committed panel CSVs into <code>figures/&lt;name&gt;/&lt;name&gt;.{pdf,png,svg}</code>
+          and compares each rasterized PDF pixel by pixel against <code>paper_figures/</code> at 150 dpi. Writes
+          receipts to <code>replicated/figures_check.json</code> and updates the <strong>Replicated Results</strong> tab.
+        </p>
+        <div class="cmd-wrap">
+          <pre data-cmd="level1"><code></code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div class="card step-card level-2">
+        <div class="step-head">
+          <h3 style="margin:0">Level 2 — Verify Simulation Data Bit for Bit (Canonical Digests)</h3>
+          <span class="meta-tag">~4 min parallel (fast 4) &middot; ~50 min parallel (all 13)</span>
+        </div>
+        <p class="small muted">
+          Re-simulates graph 0 of every condition (<em>n</em>, &beta;, <em>p</em>) from the exact JSON configs and
+          compares canonical trajectory digests against <code>simulations/digests/*.json(.gz)</code>. Graph 0 is
+          bit-identical regardless of how many graphs a run requests. Start with the fast 4-dataset check (~12 min
+          sequential, ~4 min with <code>--parallel 4</code>), or verify all 13 (~2.6–2.9 h sequential, ~50 min with
+          <code>--parallel 6</code>):
+        </p>
+        <div class="cmd-wrap">
+          <pre data-cmd="level2Fast"><code></code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="cmd-wrap">
+          <pre data-cmd="level2All"><code></code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div class="card step-card level-3">
+        <div class="step-head">
+          <h3 style="margin:0">Level 3 — Regenerate Plotted CSVs from Simulation Data</h3>
+          <span class="meta-tag">seconds to hours (see figure cards)</span>
+        </div>
+        <p class="small muted">
+          Full ensembles (up to 100,000 graphs per condition) are run via <code>sparsegf2 study run</code> in
+          <code>simulations/</code> (~50 GB total disk space). Once stored in <code>DIR/&lt;dataset&gt;</code>,
+          <code>reproduce.py analysis</code> rebuilds every CSV and checks character-for-character agreement with
+          <code>figures/&lt;name&gt;/</code>. (Pass <code>--skip-fss</code> to reuse an existing
+          <code>analysis/fss/out/</code>.)
+        </p>
+        <div class="cmd-wrap">
+          <pre data-cmd="level3"><code></code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div class="card step-card level-4">
+        <div class="step-head">
+          <h3 style="margin:0">Level 4 — Try Another Geometry (Brickwork, All-to-All, Custom Graph)</h3>
+          <span class="meta-tag">~10 seconds</span>
+        </div>
+        <p class="small muted">
+          Runs <code>examples/custom_geometries.py</code> across five geometries at <em>n</em> = 32, saves a
+          comparison plot and CSV in <code>replicated/custom_geometries/</code>, and displays them in the
+          <strong>Replicated Results</strong> tab.
+        </p>
+        <div class="cmd-wrap">
+          <pre data-cmd="custom"><code></code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>All 13 Simulation Datasets</h3>
+        <p class="small muted">
+          Full config keys, disk layout, and the four legacy-format digest notes live in
+          <a href="simulations/README.md" target="_blank"><code>simulations/README.md</code></a>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Config(s)</th>
+                <th>Sizes <em>n</em></th>
+                <th>Betas</th>
+                <th>Graphs</th>
+                <th>Depth / Record</th>
+                <th>Used by</th>
+                <th>1-graph time</th>
+                <th>Digest status</th>
+              </tr>
+            </thead>
+            <tbody id="datasets-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>How Outputs Are Organized</h3>
+        <div class="grid-3">
+          <div class="glossary-item">
+            <strong>figures/&lt;name&gt;/</strong>
+            Committed panel CSVs, standalone plot scripts, <code>checks.json</code>, and regenerated
+            <code>.pdf/.png/.svg</code> files.
+          </div>
+          <div class="glossary-item">
+            <strong>analysis/&lt;name&gt;/</strong>
+            Turns stored per-circuit records into every panel CSV and verifies them via <code>analysis/check.py</code>.
+          </div>
+          <div class="glossary-item">
+            <strong>replicated/ (gitignored)</strong>
+            Auto-created index holding <code>INDEX.md</code>, <code>manifest.json</code>, <code>manifest.js</code>,
+            check receipts, and <code>custom_geometries/</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: UNDERSTAND THE PAPER (EDUCATIONAL VISUAL GUIDE) -->
+    <section id="tab-learn" class="tab-panel mode-plain">
+      <div class="guide-toolbar">
+        <div class="toc-pills">
+          <a href="#lab1">1. Graphs</a>
+          <a href="#lab2">2. Circuit &amp; Phases</a>
+          <a href="#lab3">3. Codes &amp; Walls</a>
+          <a href="#lab4">4. Erasures</a>
+          <a href="#lab5">5. Encoding Depth</a>
+          <a href="#lab6">6. Critical Scaling</a>
+          <a href="#glossary">Glossary</a>
+        </div>
+        <div class="segmented" aria-label="Reading depth">
+          <button type="button" data-readmode="plain" class="active">Plain English</button>
+          <button type="button" data-readmode="both">Both</button>
+          <button type="button" data-readmode="tech">Technical</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-family:var(--serif)">The Big Idea in Three Sentences</h2>
+        <div class="only-plain">
+          <p>
+            A quantum computer needs to spread fragile quantum information across many qubits so that losing a few qubits
+            does not destroy the message — that is a <strong>quantum error-correcting code</strong>. Random local
+            circuits take many layers to hide information across a 1D line of qubits. This paper shows that
+            <strong>rewiring just a small fraction of the links into long-range shortcuts</strong> (turning a ring into
+            a "small-world" network — naturally relevant to reconfigurable neutral-atom/Rydberg arrays that move qubits
+            between gates) builds stronger codes in dramatically fewer layers, and lets them survive 2.6&times; more
+            measurement noise.
+          </p>
+          <p class="small muted" style="margin-bottom:0">
+            <em>Why add measurements at all?</em> Purely unitary random circuits freeze the code rate and create
+            unwieldy high-weight checks. Projective measurements both tune the code rate and keep injecting simple
+            low-weight checks (while minimizing those check weights and building decoders remain active next steps).
+          </p>
+        </div>
+        <div class="only-tech">
+          <p>
+            Monitored random Clifford circuits on degree-4 Watts-Strogatz graphs <em>W</em>(<em>n</em>, &beta;) are
+            controlled by three knobs: rewiring probability &beta; = sin<sup>2</sup>&theta;, projective <em>Z</em>
+            measurement rate <em>p</em>, and circuit depth <em>T</em>. Compared to the local 1D ring (&beta; = 0),
+            fully rewired graphs (&beta; = 1) produce finite-rate codes with extensive (proportional to <em>n</em>)
+            mean contiguous distance &langle;<em>d</em><sub>cont</sub> | <em>k</em> &gt; 0&rangle; &sim; <em>n</em>
+            over <em>n</em> = 96–256 at <em>T</em> = 8 log<sub>2</sub><em>n</em>, reach &ell; = 0 in depth
+            <em>T</em><sub>enc</sub> = <em>a</em> + 5.01 ln <em>n</em> (vs. <em>n</em><sup>0.402</sup>), slash
+            i.i.d. erasure failures under <em>d</em> &ge; 2 postselection, and shift the purification transition from
+            <em>p</em><sub><em>c</em></sub> = 0.1447 &plusmn; 0.0006 to 0.376 &plusmn; 0.005
+            (&nu;: 1.27 &rarr; 2.3, <em>z</em>: 0.99 &rarr; 0.22).
+          </p>
+        </div>
+      </div>
+
+      <!-- LAB 1 -->
+      <article id="lab1" class="lab-card">
+        <div class="lab-header">
+          <div>
+            <div class="lab-num">Interactive Lab 1 &middot; Fig. 1(a) &amp; Fig. S1</div>
+            <h3 class="lab-title">How Rewiring a Ring Creates a Small-World Network</h3>
+          </div>
+          <div class="lab-links">
+            <button class="btn" type="button" data-goto-tab="figures">See Fig. 1 &amp; S1</button>
+          </div>
+        </div>
+        <div class="btn-group" style="margin:0 0 12px">
+          <button class="btn" type="button" data-lab1-beta="0">&beta; = 0 (Ring)</button>
+          <button class="btn" type="button" data-lab1-beta="0.1">&beta; = 0.1</button>
+          <button class="btn" type="button" data-lab1-beta="0.4">&beta; = 0.4</button>
+          <button class="btn" type="button" data-lab1-beta="1">&beta; = 1 (Fully rewired)</button>
+        </div>
+        <div class="lab-body">
+          <div class="lab-canvas">
+            <svg id="lab1-svg" aria-label="Interactive Watts-Strogatz graph W(16, beta)"></svg>
+          </div>
+          <div>
+            <div class="slider-row">
+              <label for="lab1-theta">Rewiring angle &theta;</label>
+              <input id="lab1-theta" type="range" min="0" max="1" step="0.005" value="0.2048">
+              <span id="lab1-theta-val" class="slider-val">&theta; = 0.10&pi; &middot; &beta; = 0.10</span>
+            </div>
+            <div id="lab1-stats" class="stat-strip grid4"></div>
+            <div class="callout">
+              <strong>Try clicking &beta; = 0 then &beta; = 0.1:</strong> Only 3 of 32 bonds move, yet mean shortest-path
+              length <em>L</em> drops sharply while local clustering <em>C</em> stays high. (Preset buttons show exact
+              Fig. 1(a) paper graphs; intermediate slider values show a deterministic preview draw.)
+            </div>
+            <div class="only-plain">
+              <p>
+                Imagine 16 qubits sitting around a dinner table. At first, every qubit links to its <strong>two closest
+                neighbors on each side</strong> (4 total links per qubit, 32 blue links total). For a signal to cross the
+                table, it must hop step by step around the circle.
+              </p>
+              <p>
+                Now flip a coin for each link with probability &beta;. If it comes up heads, move one end to a random
+                qubit across the table (red link), avoiding self-loops and duplicate links. Even a handful of shortcuts
+                collapses the distance across the entire network!
+              </p>
+            </div>
+            <div class="only-tech">
+              <div class="math-box">
+                <em>W</em>(<em>n</em>, &beta;): start from circulant ring <em>C</em>(<em>n</em>, 2) with 2<em>n</em>
+                edges (<em>i</em>, <em>i</em> + <em>r</em> mod <em>n</em>), <em>r</em> &isin; {1, 2}. Visiting edges in
+                vertex-major order, rewire each with probability &beta; (Olfati-Saber rule: keep <em>i</em>, pick new
+                endpoint <em>w</em> uniformly from vertices distinct from <em>i</em> and not already adjacent to
+                <em>i</em>).
+              </div>
+              <p class="small muted">
+                <strong>Why angle &theta; = arcsin(&radic;&beta;)?</strong> Going from &beta; = 0.001 to 0.01 adds 10&times;
+                more shortcuts, whereas 0.50 to 0.51 barely changes anything. Because the number of rewired bonds follows
+                Bin(2<em>n</em>, &beta;), the Fisher-Rao statistical metric is uniform in &theta; (&beta; =
+                sin<sup>2</sup>&theta;), so the 50 anchors &theta;<sub><em>j</em></sub> = <em>j</em>&pi;/98 give equal
+                statistical resolution on the attempt bits Bin(2<em>n</em>, &beta;) — and at least as much on the
+                resulting coarse-grained graphs — especially near &beta; &sim; 1/<em>n</em>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 2 -->
+      <article id="lab2" class="lab-card">
+        <div class="lab-header">
+          <div>
+            <div class="lab-num">Interactive Lab 2 &middot; Fig. 1(b–c) &amp; Fig. S2</div>
+            <h3 class="lab-title">Monitored Circuits &amp; the Three-Regime Phase Diagram</h3>
+          </div>
+          <div class="lab-links">
+            <button class="btn" type="button" data-goto-tab="figures">See Fig. 1 &amp; S2</button>
+          </div>
+        </div>
+        <div class="param-bar">
+          <strong>Circuit schematic (top):</strong> 6-qubit toy illustration &nbsp;|&nbsp;
+          <strong>Phase diagram (bottom):</strong> real data, <em>n</em> = 256, &beta; = 1, 1,000 graphs per rate
+        </div>
+        <div class="lab-body">
+          <div>
+            <div class="lab-canvas" style="margin-bottom:12px">
+              <div class="lab-canvas-head">
+                <span class="lab-canvas-title">Fig. 1(b) — One monitored circuit (Bell pairs + gates + Z measurements)</span>
+              </div>
+              <svg id="lab2-circuit-svg" aria-label="Interactive monitored quantum circuit schematic"></svg>
+              <div class="slider-row" style="margin:6px 0 0">
+                <label for="lab2-p" style="min-width:118px">Measurement rate <em>p</em></label>
+                <input id="lab2-p" type="range" min="0.05" max="0.65" step="0.05" value="0.20">
+                <span id="lab2-p-val" class="slider-val" style="min-width:62px">p = 0.20</span>
+              </div>
+            </div>
+            <div class="lab-canvas">
+              <div class="lab-canvas-head">
+                <span class="lab-canvas-title">Fig. 1(c) — Depth vs. measurement rate phase diagram (downsampled view)</span>
+              </div>
+              <svg id="lab2-svg" aria-label="Interactive phase diagram from fig1c_map.csv"></svg>
+              <div id="lab2-readout" class="tooltip-readout">Hover over any cell in the phase diagram to inspect real n = 256, &beta; = 1 data.</div>
+            </div>
+          </div>
+          <div>
+            <div class="callout blue">
+              <strong>Key metrics to know first:</strong><br>
+              &bull; <strong><em>k</em></strong>: number of surviving logical qubits (starts at <em>k</em> = <em>n</em>).<br>
+              &bull; <strong><em>d</em><sub>cont</sub></strong>: shortest vulnerable neighboring arc on the ring (upper-bounds true distance <em>d</em>; <em>d</em><sub>cont</sub> &ge; <em>d</em>).<br>
+              &bull; <strong>&langle;&middot; | <em>k</em> &gt; 0&rangle;</strong>: average restricted to circuits that still hold at least 1 logical qubit.<br>
+              &bull; <strong><em>p</em><sub><em>c</em></sub></strong>: tipping-point measurement rate (explored in Lab 6).
+            </div>
+            <div class="only-plain">
+              <p>
+                Each system qubit starts quantumly entangled in a <strong>Bell pair</strong> with a twin partner kept
+                untouched inside a reference vault <em>R</em> (unlike classical copies, you cannot peek at a qubit
+                without disturbing its twin). The circuit repeats two competing steps layer by layer:
+              </p>
+              <ul>
+                <li><strong>Clifford gates (mix &amp; protect):</strong> <em>n</em>/2 random two-qubit gates on graph
+                bonds scramble information across many qubits. (Clifford gates — built from H, S, CNOT — still build
+                real error-correcting codes, yet can be simulated fast on a classical computer via a compact matrix
+                called a <em>stabilizer tableau</em>.)</li>
+                <li><strong>Projective <em>Z</em> measurements (peek &amp; shrink):</strong> Each qubit is measured
+                with probability <em>p</em>. Measuring too often drains all logical qubits (<em>k</em> = 0). Drag the
+                <em>p</em> slider under the circuit to see red <em>Z</em> meters turn on monotonically!</li>
+              </ul>
+              <p>Hover over the real <strong><em>n</em> = 256, &beta; = 1</strong> phase diagram to explore the three regimes:</p>
+              <ul>
+                <li><strong>Exposed (dark blue, bottom-left):</strong> Too shallow (<em>T</em> &lt; <em>T</em><sub>enc</sub>); single qubits still leak information.</li>
+                <li><strong>Encoded (teal to gold, top-left):</strong> On average, large contiguous slices hold zero information (note individual random codes can still have <em>d</em> = 1, motivating Lab 4!).</li>
+                <li><strong>Purified (hatched gray, right):</strong> Above <em>p</em><sub><em>c</em></sub> (or after exponentially many layers on a finite chip, hitting an unlucky measurement streak), fewer than 10% of circuits retain a code. The white-cased line <strong>med &tau;<sub>1</sub></strong> marks the typical depth where at most 1 logical qubit remains (<em>k</em> &le; 1).</li>
+              </ul>
+            </div>
+            <div class="only-tech">
+              <div class="math-box">
+                |&psi;(0)&rangle; = &otimes;<sub><em>i</em></sub> (|00&rangle; + |11&rangle;)/&radic;2 between system
+                <em>Q</em> and reference <em>R</em>.<br>
+                Each layer applies <em>n</em>/2 uniform 2-qubit Cliffords (11,520 mod phase) on uniformly drawn bonds
+                (with replacement), then independent <em>Z</em> measurements at rate <em>p</em>.
+              </div>
+              <p class="small muted">
+                Stabilizer states have flat entanglement spectra, so R&eacute;nyi-2 and von Neumann entropies coincide:
+                <em>k</em>(<em>t</em>) = <em>S</em><sub><em>R</em></sub>(<em>t</em>) and
+                <em>I</em>(<em>A</em>:<em>R</em>) = <em>S</em><sub><em>A</em></sub> + <em>S</em><sub><em>R</em></sub>
+                &minus; <em>S</em><sub><em>AR</em></sub>. Note that &tau;<sub>1</sub> = min{<em>t</em> :
+                <em>k</em>(<em>t</em>) &le; 1} is near-purification of the maximally mixed initial state — distinct from
+                the single-reference purification order parameter of Gullans &amp; Huse (2020).
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 3 -->
+      <article id="lab3" class="lab-card">
+        <div class="lab-header">
+          <div>
+            <div class="lab-num">Interactive Lab 3 &middot; Fig. 2(a–c) &amp; Figs. S3–S5</div>
+            <h3 class="lab-title">Code Properties, Contiguous Arcs &amp; Domain-Wall Depinning</h3>
+          </div>
+          <div class="lab-links">
+            <button class="btn" type="button" data-goto-tab="figures">See Fig. 2 &amp; S3–S5</button>
+          </div>
+        </div>
+        <div class="param-bar">
+          <strong>Key setup:</strong> Short logarithmic depth <em>T</em> = 8 log<sub>2</sub><em>n</em> (64 layers at
+          <em>n</em> = 256). Each network is tested near half its own tipping point: <strong><em>p</em> &approx;
+          <em>p</em><sub><em>c</em></sub>/2</strong> (0.0728 on ring vs. 0.1779 at &beta; = 1 — half of the preliminary <em>p</em><sub><em>c</em></sub><sup>pin</sup>, corresponding to 0.503&thinsp;<em>p</em><sub><em>c</em></sub> and 0.473&thinsp;<em>p</em><sub><em>c</em></sub> of the final Fig. 4 values) so both sit inside
+          their encoded phase.
+        </div>
+        <div class="lab-body">
+          <div>
+            <div class="lab-canvas" style="margin-bottom:10px">
+              <div class="lab-canvas-head">
+                <span class="lab-canvas-title">Fig. 2(b) — Information leaked by arc <em>A</em> of length |<em>A</em>|</span>
+              </div>
+              <svg id="lab3-svg" aria-label="I(A:R)/(2k) versus arc fraction"></svg>
+            </div>
+            <div class="lab-canvas">
+              <svg id="lab3-wall-svg" aria-label="Domain-wall depinning cartoon"></svg>
+            </div>
+          </div>
+          <div>
+            <div class="slider-row">
+              <label for="lab3-arc">Erased arc size |<em>A</em>|/<em>n</em></label>
+              <input id="lab3-arc" type="range" min="0.01" max="0.50" step="0.01" value="0.15">
+              <span id="lab3-arc-val" class="slider-val">|A|/n = 0.15</span>
+            </div>
+            <div id="lab3-stats" class="stat-strip"></div>
+            <div class="callout">
+              <strong>Why divide by 2<em>k</em>?</strong> For <em>k</em> surviving logical qubits entangled with
+              <em>R</em>, quantum mutual information <em>I</em>(<em>A</em>:<em>R</em>) runs from <strong>0</strong>
+              (erasing <em>A</em> loses nothing!) up to <strong>2<em>k</em></strong> (quantum entanglement doubles the
+              classical limit; a half-system reaches 0.5).
+            </div>
+            <div class="only-plain">
+              <p>
+                Suppose a consecutive slice <em>A</em> of qubits is lost at known locations (an erasure). On the
+                <strong>1D ring (blue)</strong>, losing even a tiny slice leaks information immediately. On the
+                <strong>fully rewired network (red)</strong>, the curve stays flat at <strong>zero</strong> out to
+                roughly <strong>20% of the entire system</strong>!
+              </p>
+              <p>
+                <strong>Intuition (stretchy boundary / domain wall):</strong> Averaging over random gates maps the
+                circuit mathematically to a 2D surface model with a stretchy boundary ("domain wall") around the blue
+                region tied to the reference <em>R</em>. Drag the slider past 0.20:
+              </p>
+              <ul>
+                <li><strong>Depinned (protected):</strong> Below <em>A</em>* &sim; 0.2<em>n</em>, letting the wall float
+                freely inside the circuit wins more entropy than pinning it around <em>A</em> — so the blue
+                <em>R</em>-domain never touches <em>A</em>.</li>
+                <li><strong>Pinned (exposed):</strong> Past <em>A</em>*, the blue domain reaches <em>A</em> and leaks
+                logical bits. (Important caveat: ring contiguity loses geometric meaning at &beta; = 1, and <em>d</em><sub>cont</sub> &ge; <em>d</em> is only an upper bound — at <em>n</em> = 256, <em>T</em> = 64, &beta; = 1, 348/1,000 codes have <em>d</em> = 1 despite &langle;<em>d</em><sub>cont</sub>&rangle; = 25.6!)</li>
+              </ul>
+            </div>
+            <div class="only-tech">
+              <div class="math-box">
+                Bulk vs. pinned tension (Sec. S5.D): &#119967;/2 gives the difference between spectral contributions to the pinned and bulk tension densities.<br>
+                Gaussian interface model (Sec. S5.D): &#119967;(&beta;, <em>a</em>, <em>n</em>) =
+                ln det <em>L</em><sub><em>A</em><sup><em>c</em></sup><em>A</em><sup><em>c</em></sup></sub> /
+                (<em>n</em> &minus; <em>m</em>) &minus; ln det&prime; <em>L</em> / <em>n</em>, &nbsp;
+                <em>m</em> = round(<em>a n</em>), <em>a</em> = 0.1.
+              </div>
+              <p class="small muted">
+                On the 1D ring, pinning constrains only the two arc endpoints, so &#119967; &rarr; 0 as
+                <em>n</em> &rarr; &infin; and <em>A</em>* &sim; ln <em>T</em> (sub-extensive). On fully rewired graphs,
+                long-range edges connect vertices inside <em>A</em> into the bulk; pinning freezes an extensive fraction
+                of modes, lowering the bulk entropy density so &#119967;(&beta;=1, 0.1, <em>n</em>) approaches a nonzero
+                constant (tested to <em>n</em> = 32,768 in Fig. 2(c) and <em>A</em>* to <em>n</em> = 4,096 in Fig. S5).
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="lab-subgrid">
+          <div class="lab-canvas">
+            <div class="lab-canvas-head">
+              <span class="lab-canvas-title">Fig. 2(a) — Rate–distance trade-off (<em>T</em> = 8 log<sub>2</sub><em>n</em>)</span>
+              <div class="segmented">
+                <button id="lab3-rd-main" type="button" class="active">Main (<em>n</em> = 256)</button>
+                <button id="lab3-rd-inset" type="button">Inset (<em>n</em> = 96–256)</button>
+              </div>
+            </div>
+            <svg id="lab3-rd-svg" aria-label="Rate-distance trade-off from fig2a_curves.csv"></svg>
+          </div>
+          <div class="lab-canvas">
+            <div class="lab-canvas-head">
+              <span class="lab-canvas-title">Fig. 2(c) — Spectral tension shift &#119967;(&beta;, 0.1, <em>n</em>)</span>
+            </div>
+            <svg id="lab3-d-svg" aria-label="Tension shift D(beta, 0.1, n) from fig2c_D.csv"></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 4 -->
+      <article id="lab4" class="lab-card">
+        <div class="lab-header">
+          <div>
+            <div class="lab-num">Interactive Lab 4 &middot; Fig. 2(d)</div>
+            <h3 class="lab-title">Random Erasures &amp; <em>d</em> &ge; 2 Postselection</h3>
+          </div>
+          <div class="lab-links">
+            <button class="btn" type="button" data-goto-tab="figures">See Fig. 2(d)</button>
+          </div>
+        </div>
+        <div class="param-bar">
+          <strong>Real data:</strong> <em>n</em> = 256, <em>T</em> = 64 layers, <em>p</em> &approx;
+          <em>p</em><sub><em>c</em></sub>/2 (0.0728 ring, 0.1779 at &beta; = 1), 1,000 graphs per geometry.
+        </div>
+        <div class="lab-body">
+          <div>
+            <div class="lab-canvas" style="margin-bottom:10px">
+              <svg id="lab4-svg" aria-label="Mean i.i.d. erasure failure probability vs e"></svg>
+            </div>
+            <div class="lab-canvas">
+              <svg id="lab4-bars-svg" aria-label="Postselection retention bars from fig2d_shares.csv"></svg>
+            </div>
+          </div>
+          <div>
+            <div class="slider-row">
+              <label for="lab4-e">Erasure rate <em>e</em></label>
+              <input id="lab4-e" type="range" min="-4" max="-0.7" step="0.1" value="-2.0">
+              <span id="lab4-e-val" class="slider-val">e &approx; 1.00&times;10<sup>&minus;2</sup></span>
+            </div>
+            <div id="lab4-stats" class="stat-strip"></div>
+            <div class="only-plain">
+              <p>
+                Contiguous distance only checks neighboring slices. What if <strong>random qubits anywhere</strong> are
+                erased independently with probability <em>e</em> ("i.i.d." = independent and identically distributed —
+                the natural model for neutral-atom quantum computers that flag dominant errors as erasures)?
+              </p>
+              <p>
+                Both solid lines fall only like <strong>&sim; <em>e</em></strong> at small <em>e</em>, because if even
+                <em>one</em> vulnerable qubit (<em>d</em> = 1) remains, losing it breaks the code. Now apply
+                <strong>postselection</strong> (discard any circuit with a vulnerable single qubit, keeping only
+                <strong><em>d</em> &ge; 2</strong> — checkable in polynomial time, independent of measurement outcomes):
+              </p>
+              <ul>
+                <li>Failure plunges to <strong>&sim; <em>e</em><sup>2</sup></strong> (dashed lines).</li>
+                <li>On the 1D ring, you must throw away 98.5% of circuits — only <strong>1.5%</strong> pass!</li>
+                <li>On &beta; = 1, <strong>65.2%</strong> pass — slashing failure at <em>e</em> = 0.01 by
+                <strong>141&times;</strong>!</li>
+              </ul>
+            </div>
+            <div class="only-tech">
+              <div class="math-box">
+                &langle;<em>P</em><sub><em>f</em></sub>(<em>e</em>)&rangle; = &Sigma;<sub><em>m</em>=0</sub><sup><em>n</em></sup>
+                <em>C</em>(<em>n</em>, <em>m</em>)&thinsp;<em>e</em><sup><em>m</em></sup>(1&minus;<em>e</em>)<sup><em>n</em>&minus;<em>m</em></sup>
+                &langle;<em>f</em><sub><em>m</em></sub>&rangle;, &nbsp; with single-code <em>P</em><sub><em>f</em></sub>(<em>e</em>) &sim;
+                <em>N</em><sub><em>d</em></sub><em>e</em><sup><em>d</em></sup> as <em>e</em> &rarr; 0.
+              </div>
+              <p class="small muted">
+                Hybrid estimator (Sec. S6.A): exhaustive subset enumeration up to <em>m</em> = 4 combined with
+                10<sup>6</sup> random qubit orderings per code. Retention is 15/1,000 = 1.5% (ring) vs. 652/1,000 =
+                65.2% (&beta; = 1); at <em>e</em> = 0.01, &langle;<em>P</em><sub><em>f</em></sub>&rangle; drops from
+                0.0140 to 9.9&times;10<sup>&minus;5</sup> at &beta; = 1.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 5 -->
+      <article id="lab5" class="lab-card">
+        <div class="lab-header">
+          <div>
+            <div class="lab-num">Interactive Lab 5 &middot; Fig. 3(a–d) &amp; Figs. S6–S7</div>
+            <h3 class="lab-title">Short-Depth Coding Front: Logarithmic vs. Power-Law Depth</h3>
+          </div>
+          <div class="segmented" aria-label="Encoding front axis">
+            <button id="lab5-raw" type="button" class="active">Raw depth <em>T</em></button>
+            <button id="lab5-collapse" type="button">Collapsed <em>u</em></button>
+          </div>
+        </div>
+        <div class="param-bar">
+          <strong>Setup:</strong> <em>p</em> &approx; <em>p</em><sub><em>c</em></sub>/2 (0.0728 ring vs. 0.1779 at &beta; = 1),
+          sizes <em>n</em> = 64 up to 32,768 qubits (note: this is a smooth <em>crossover</em> in depth, not a sharp
+          phase transition).
+        </div>
+        <div class="lab-body">
+          <div>
+            <div class="lab-canvas" style="margin-bottom:10px">
+              <div class="lab-canvas-head">
+                <span class="lab-canvas-title">Fig. 3(a–b) — Encoding front &Phi;<sub><em>n</em></sub>(<em>T</em>) (click toggle above)</span>
+              </div>
+              <svg id="lab5-front-svg" aria-label="Encoding fronts Phi_n(T)"></svg>
+            </div>
+            <div class="lab-canvas">
+              <div class="lab-canvas-head">
+                <span class="lab-canvas-title">Fig. 3(d) — Median encoding depth <em>T</em><sub>enc</sub> vs. <em>n</em></span>
+              </div>
+              <svg id="lab5-scale-svg" aria-label="Encoding depth T_enc versus n"></svg>
+            </div>
+          </div>
+          <div>
+            <div class="only-plain">
+              <p>
+                Call <strong>&ell;</strong> the count of single qubits that leak logical information on their own. When
+                <strong>&ell; = 0</strong>, the smallest leaking group must contain at least 2 qubits — so
+                <strong><em>d</em> &ge; 2</strong>! A circuit's <strong>encoding time &tau;<sub>enc</sub></strong> is
+                the first layer reaching &ell; = 0.
+              </p>
+              <p>
+                Toggle <strong>Collapsed <em>u</em></strong> to slide all five sizes (<em>n</em> = 256 to 4,096) right
+                on top of one another around &Phi;<sub><em>n</em></sub> = 1/2 (<em>T</em><sub>enc</sub>). On the
+                bottom log–log plot, a power law looks <em>straight</em> while a logarithm <em>curves flatter</em>:
+              </p>
+              <ul>
+                <li><strong>1D ring (blue):</strong> Power-law depth &sim; <em>n</em><sup>0.402</sup> — <strong>702 layers</strong> at <em>n</em> = 32,768.</li>
+                <li><strong>Fully rewired (red):</strong> Logarithmic depth <em>a</em> + 5.01 ln <em>n</em> (where <em>a</em> is a constant offset) — just <strong>62 layers</strong> at <em>n</em> = 32,768!</li>
+              </ul>
+              <p>
+                <strong>Two extra insights below:</strong> First, <strong>Fig. 3(c)</strong> compares
+                <em>T</em><sub>enc</sub> (typical circuit) with <strong><em>T</em><sub>1/<em>n</em></sub></strong>
+                (when average exposed qubits &langle;&ell; | <em>k</em> &gt; 0&rangle; drops below 1 — later because
+                rare slow circuits dominate the mean!). Second, <strong>Fig. S7(b)</strong> shows you do <em>not</em>
+                need &beta; = 1: roughly <strong>77%</strong> of the speedup is already present by &beta; &approx; 0.10.
+              </p>
+            </div>
+            <div class="only-tech">
+              <div class="math-box">
+                &tau;<sub>enc</sub> = min{<em>t</em> : <em>k</em>(<em>t</em>) &gt; 0, &ell;(<em>t</em>) = 0}, &nbsp;
+                &Phi;<sub><em>n</em></sub>(<em>T</em>) = <em>P</em>(&tau;<sub>enc</sub> &le; <em>T</em>), &nbsp;
+                <em>T</em><sub>enc</sub> = med &tau;<sub>enc</sub>, &nbsp;
+                <em>u</em> = (<em>T</em> &minus; <em>T</em><sub>enc</sub>)/<em>w</em>.
+              </div>
+              <p class="small muted">
+                Purified circuits stay in the denominator of &Phi;<sub><em>n</em></sub> (unlike Kaplan-Meier medians).
+                Weighted fits over <em>n</em> = 512–32,768 (100,000 graphs at &beta; = 1, <em>n</em> = 512, 1024, 2048, 4096; 10,000 at 768, 1536): &beta; = 1 log fit gives slope 5.01 with &chi;<sup>2</sup>/dof = 0.81 (good match to error bars!) vs. 7.28 for a power law; ring gives power law <em>n</em><sup>0.402</sup>.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="lab-subgrid">
+          <div class="lab-canvas">
+            <div class="lab-canvas-head">
+              <span class="lab-canvas-title">Fig. 3(c) — Typical <em>T</em><sub>enc</sub> vs. mean-exposure <em>T</em><sub>1/<em>n</em></sub> (<em>n</em> = 2,048, &beta; = 1)</span>
+            </div>
+            <svg id="lab5-3c-svg" aria-label="Fig 3c T_enc versus T_1/n"></svg>
+          </div>
+          <div class="lab-canvas">
+            <div class="lab-canvas-head">
+              <span class="lab-canvas-title">Fig. S7(b) — Fractional drop &Delta;<em>T</em><sub>enc</sub>(&beta;)/&Delta;<em>T</em><sub>enc</sub>(1) across 50 angles</span>
+            </div>
+            <svg id="lab5-s7-svg" aria-label="Fig S7b encoding speedup between ends"></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 6 -->
+      <article id="lab6" class="lab-card">
+        <div class="lab-header">
+          <div>
+            <div class="lab-num">Interactive Lab 6 &middot; Fig. 4(a–d) &amp; Figs. S8–S10</div>
+            <h3 class="lab-title">Purification Phase Transition Across 50 Rewiring Angles</h3>
+          </div>
+          <div class="lab-links">
+            <button class="btn" type="button" data-goto-tab="figures">See Fig. 4 &amp; S8–S10</button>
+          </div>
+        </div>
+        <div class="btn-group" style="margin:0 0 10px">
+          <button class="btn" type="button" data-lab6-j="0">j=0 (&beta;=0)</button>
+          <button class="btn" type="button" data-lab6-j="10">j=10 (&beta;=0.10)</button>
+          <button class="btn" type="button" data-lab6-j="13">j=13 (&beta;=0.16)</button>
+          <button class="btn" type="button" data-lab6-j="18">j=18 (&beta;=0.30)</button>
+          <button class="btn" type="button" data-lab6-j="23">j=23 (&beta;=0.45)</button>
+          <button class="btn" type="button" data-lab6-j="30">j=30 (&beta;=0.67)</button>
+          <button class="btn" type="button" data-lab6-j="49">j=49 (&beta;=1)</button>
+        </div>
+        <div class="lab-body">
+          <div>
+            <div class="lab-canvas" style="margin-bottom:10px">
+              <svg id="lab6-pc-svg" aria-label="Critical measurement rate p_c vs theta"></svg>
+            </div>
+            <div class="lab-canvas">
+              <svg id="lab6-exp-svg" aria-label="Critical exponents nu and z vs theta"></svg>
+            </div>
+          </div>
+          <div>
+            <div class="slider-row">
+              <label for="lab6-j">Rewiring step <em>j</em> (0 = ring, 49 = &beta;=1)</label>
+              <input id="lab6-j" type="range" min="0" max="49" step="1" value="0">
+              <span id="lab6-j-val" class="slider-val">j = 0 &middot; &beta; = 0.000</span>
+            </div>
+            <div id="lab6-stats" class="stat-strip"></div>
+            <div class="only-plain">
+              <p>
+                On a finite chip, a tipping point <em>p</em><sub><em>c</em></sub> looks blurred out into a smooth slope.
+                <strong>Finite-size scaling (FSS)</strong> compares all nine sizes (<em>n</em> = 64 to 1,024; 5 shown in the collapse explorer below) and rescales the axes until curves collapse onto one master curve — letting us read
+                off the true large-<em>n</em> tipping point and exponents!
+              </p>
+              <ul>
+                <li><strong><em>p</em><sub><em>c</em></sub> climbs smoothly by 2.6&times;:</strong> from
+                <code>0.1447 &plusmn; 0.0006</code> on the ring to <code>0.376 &plusmn; 0.005</code> at &beta; = 1.</li>
+                <li><strong>Exponents shift rapidly once shortcuts appear:</strong> <strong>&nu;</strong> (plum; width
+                scales as <em>n</em><sup>&minus;1/&nu;</sup>; not a spatial correlation-length exponent for &beta; &gt; 0 since graph diameter grows only as ln <em>n</em>) rises from <code>1.27</code> to <code>2.3</code>, meaning
+                the finite-size window narrows <em>more slowly</em> with <em>n</em> at &beta; = 1. Meanwhile
+                <strong><em>z</em></strong> (green; how critical time scales as <em>n</em><sup><em>z</em></sup>) drops
+                from <code>0.99</code> to <code>0.22</code>.</li>
+              </ul>
+            </div>
+            <div class="only-tech">
+              <div class="math-box">
+                <em>y</em> = ln(med &tau;<sub>1</sub>) = <em>z</em> ln <em>n</em> + <em>F</em>(<em>x</em>) +
+                <em>n</em><sup>&minus;&omega;</sup><em>G</em>(<em>x</em>), &nbsp;
+                <em>x</em> = (&delta; + <em>b</em>&delta;<sup>2</sup>)<em>n</em><sup>1/&nu;</sup>, &nbsp;
+                &delta; = <em>p</em> &minus; <em>p</em><sub><em>c</em></sub>.
+              </div>
+              <p class="small muted">
+                <em>F</em>(<em>x</em>) is the leading scaling function and <em>G</em>(<em>x</em>) is the leading
+                irrelevant finite-size correction (decaying as <em>n</em><sup>&minus;&omega;</sup>, with
+                <em>b</em> capturing nonlinear &delta;-dependence), represented by smooth orthogonal
+                <strong>Chebyshev polynomials</strong> of degrees 8 and 2. Quoted errors combine calibrated bootstrap
+                and systematic budgets (parenthetical notation 0.1447(6) means 0.1447 &plusmn; 0.0006): ring
+                <em>p</em><sub><em>c</em></sub> = 0.1447(6), &nu; = 1.27(4), <em>z</em> = 0.99(8); &beta; = 1
+                <em>p</em><sub><em>c</em></sub> = 0.376(5), &nu; = 2.3(2), <em>z</em> = 0.22(6).
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="lab-subgrid">
+          <div class="lab-canvas">
+            <div class="lab-canvas-head">
+              <span class="lab-canvas-title">Fig. 4(a) inset — Connectivity gain &lambda;<sub>2</sub>(&theta;)/&lambda;<sub>2</sub>(0)</span>
+            </div>
+            <svg id="lab6-lam-svg" aria-label="Algebraic connectivity gain versus angle"></svg>
+          </div>
+          <div class="lab-canvas">
+            <div class="lab-canvas-head">
+              <span class="lab-canvas-title">Fig. 4(c–d) — Scaling collapse explorer</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <div class="segmented">
+                  <button id="lab6-col-b0" type="button">Ring</button>
+                  <button id="lab6-col-b1" type="button" class="active">&beta;=1</button>
+                </div>
+                <div class="segmented">
+                  <button id="lab6-col-p" type="button">Raw <em>p</em></button>
+                  <button id="lab6-col-x" type="button" class="active">Collapsed <em>x</em></button>
+                </div>
+              </div>
+            </div>
+            <svg id="lab6-col-svg" aria-label="Scaling collapse explorer for Fig 4c and 4d"></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- GLOSSARY (GROUPED BY TOPIC) -->
+      <div id="glossary" class="card">
+        <h3>Plain-English Glossary (Grouped by Topic)</h3>
+
+        <div class="glossary-group-title">Graph &amp; Connectivity</div>
+        <div class="glossary-grid">
+          <div class="glossary-item"><strong><em>n</em> &amp; <em>W</em>(<em>n</em>, &beta;)</strong>Number of qubits (vertices) and the degree-4 Watts-Strogatz graph where each of 2<em>n</em> ring edges is rewired with probability &beta;.</div>
+          <div class="glossary-item"><strong>&theta; &amp; Fisher-Rao angle</strong>With &beta; = sin<sup>2</sup>&theta;, equal steps in &theta; are equally distinguishable statistically for Bin(2<em>n</em>, &beta;) rewirings, zooming smoothly into small &beta;.</div>
+          <div class="glossary-item"><strong>&lambda;<sub>2</sub>, <em>L</em>, &amp; <em>C</em></strong>&lambda;<sub>2</sub> measures how hard it is to split the graph into two halves (bigger = faster scrambling). <em>L</em> is mean shortest-path hops; <em>C</em> is how often a node's neighbors link to each other.</div>
+        </div>
+
+        <div class="glossary-group-title">Circuit &amp; Quantum Memory</div>
+        <div class="glossary-grid">
+          <div class="glossary-item"><strong>Clifford gate &amp; stabilizer tableau</strong>Special gates (H, S, CNOT) that build genuine entangled error-correcting codes while remaining classically simulable via a compact matrix (stabilizer tableau).</div>
+          <div class="glossary-item"><strong>Bell pair &amp; reference <em>R</em></strong>Each qubit starts maximally entangled with an untouched twin in <em>R</em>, letting us track exactly how many logical qubits survive.</div>
+          <div class="glossary-item"><strong>Projective <em>Z</em> measurement (<em>p</em>)</strong>Measuring a qubit in the computational basis with probability <em>p</em> per layer; competes against entangling gates.</div>
+        </div>
+
+        <div class="glossary-group-title">Code Quality &amp; Erasures</div>
+        <div class="glossary-grid">
+          <div class="glossary-item"><strong><em>k</em> = <em>S</em><sub><em>R</em></sub> &amp; code rate <em>r</em> = <em>k</em>/<em>n</em></strong>Surviving logical qubits (entropy of <em>R</em>) divided by physical qubits <em>n</em>. R&eacute;nyi-2 and von Neumann entropies agree for stabilizer states.</div>
+          <div class="glossary-item"><strong><em>I</em>(<em>A</em>:<em>R</em>), <em>d</em>, &amp; <em>d</em><sub>cont</sub></strong>Logical information leaked by erasing region <em>A</em> (0 = correctable). <em>d</em> is smallest exposed subset; <em>d</em><sub>cont</sub> restricts to neighboring ring arcs (<em>d</em><sub>cont</sub> &ge; <em>d</em>).</div>
+          <div class="glossary-item"><strong>&ell; &amp; <em>A</em>*</strong>&ell; counts single exposed qubits (<em>I</em>({<em>i</em>}:<em>R</em>) &gt; 0); &ell; = 0 means <em>d</em> &ge; 2. <em>A</em>* is the longest starting arc with <em>I</em>(<em>A</em>:<em>R</em>) = 0.</div>
+          <div class="glossary-item"><strong>i.i.d. erasure &amp; postselection</strong>Each qubit is erased independently with probability <em>e</em>. Postselection discards circuits with <em>d</em> = 1, keeping only <em>d</em> &ge; 2.</div>
+          <div class="glossary-item"><strong>Domain wall (&sigma;, &sigma;&#771;, &#119967;)</strong>Effective boundary separating <em>R</em> from <em>A</em> in the stat-mech mapping; extensive entropy loss on pinning makes &#119967;/2 &gt; 0 (spectral contribution difference) at &beta; = 1.</div>
+          <div class="glossary-item"><strong>Extensive &amp; thermodynamic limit</strong>"Extensive" means proportional to <em>n</em> (not merely "large"). Thermodynamic limit means <em>n</em> &rarr; &infin;.</div>
+        </div>
+
+        <div class="glossary-group-title">Timescales, Phase Transitions &amp; Errors</div>
+        <div class="glossary-grid">
+          <div class="glossary-item"><strong>&tau;<sub>enc</sub>, <em>T</em><sub>enc</sub>, <em>T</em><sub>1/<em>n</em></sub></strong>First layer reaching &ell; = 0; its median (&Phi;<sub><em>n</em></sub> = 1/2); and when conditional mean &langle;&ell; | <em>k</em> &gt; 0&rangle; &lt; 1.</div>
+          <div class="glossary-item"><strong>&tau;<sub>0</sub> &amp; &tau;<sub>1</sub></strong>First layers with <em>k</em> = 0 (fully purified) or <em>k</em> &le; 1 (used in Fig. 4 FSS; distinct from the single-reference purification order parameter).</div>
+          <div class="glossary-item"><strong>FSS, &nu;, <em>z</em>, &omega;, &chi;<sup>2</sup>/dof, 0.1447(6)</strong>Finite-size scaling collapses sizes onto one curve; window shrinks as <em>n</em><sup>&minus;1/&nu;</sup>, critical time scales as <em>n</em><sup><em>z</em></sup>, correction decays as <em>n</em><sup>&minus;&omega;</sup>. &chi;<sup>2</sup>/dof &approx; 1 means good fit; 0.1447(6) means 0.1447 &plusmn; 0.0006.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ALL 14 FIGURES & DATA -->
+    <section id="tab-figures" class="tab-panel">
+      <div class="filter-bar">
+        <div class="segmented" aria-label="Filter figure group">
+          <button type="button" data-group="all" class="active">All 14</button>
+          <button type="button" data-group="letter">Letter (1–4)</button>
+          <button type="button" data-group="supplement">Supplement (S1–S10)</button>
+        </div>
+        <input id="fig-search" class="search-input" type="search" placeholder="Search topics, panels, datasets (e.g. erasure, FSS, lambda, 32768)...">
+      </div>
+      <div id="fig-grid" class="fig-grid"></div>
+    </section>
+
+    <!-- TAB 4: REPLICATED RESULTS -->
+    <section id="tab-replicated" class="tab-panel">
+      <div id="replicated-content"></div>
+    </section>
+
+    <!-- TAB 5: EXTEND TO YOUR GEOMETRY -->
+    <section id="tab-extend" class="tab-panel">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-family:var(--serif)">Simulate Any Geometry or Circuit Construction</h2>
+        <p class="muted">
+          The core simulator <code>sparsegf2.mipt.MonitoredCircuit</code> accepts <strong>any undirected graph</strong>
+          as an (<em>m</em>, 2) array of integer edges (<em>u</em>, <em>v</em>) with 0 &le; <em>u</em>, <em>v</em>
+          &lt; <em>n</em> (oriented and deduplicated automatically by <code>graphs.from_edges</code>) — whether a 1D
+          brickwork, all-to-all circuit, 2D torus, random expander, or custom hardware graph loaded from disk or
+          NetworkX. See <a href="GEOMETRY_GUIDE.md" target="_blank"><code>GEOMETRY_GUIDE.md</code></a> and
+          <a href="examples/custom_geometries.py" target="_blank"><code>examples/custom_geometries.py</code></a>.
+        </p>
+        <div class="btn-group">
+          <button class="btn" type="button" data-recipe="brickwork">1D Brickwork</button>
+          <button class="btn" type="button" data-recipe="alltoall">All-to-All / Power-Law</button>
+          <button class="btn" type="button" data-recipe="builtin">2D Torus &amp; Expanders</button>
+          <button class="btn" type="button" data-recipe="custom">Import Custom Graph</button>
+        </div>
+        <div class="card" style="background:var(--surface-alt);margin:12px 0 0">
+          <h3 id="recipe-title" style="margin:0 0 4px">1D Nearest-Neighbor Brickwork</h3>
+          <p id="recipe-desc" class="small muted" style="margin:0 0 8px"></p>
+          <div class="cmd-wrap">
+            <pre><code id="recipe-code"></code></pre>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Gate Schedule Choices</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Schedule</th><th>What each layer applies</th><th>Best for</th></tr></thead>
+              <tbody>
+                <tr><td><code>"matching"</code></td><td>Cycles through vertex-disjoint edge matchings (<code>graphs.edge_coloring</code>)</td><td>1D brickwork &amp; parallel layers</td></tr>
+                <tr><td><code style="white-space:nowrap">"random_edges"</code></td><td>Draws <code>gates_per_layer</code> (default <em>n</em>/2) edges with replacement</td><td>Paper 1 WS, all-to-all, power-law</td></tr>
+                <tr><td><code>"all_edges"</code></td><td>One random 2-qubit Clifford on every edge in sorted order</td><td>Dense small graphs</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Which API Should You Use?</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Entry point</th><th>Use when...</th></tr></thead>
+              <tbody>
+                <tr><td><code>mipt.MonitoredCircuit</code></td><td>Running custom graphs, brickwork, all-to-all, power-law weights, or NetworkX imports in Python.</td></tr>
+                <tr><td><code>sparsegf2 ensemble spec.json</code></td><td>CLI/cluster sweeps with <code>"graph": {"family": "file", "path": "my_graph.npz"}</code> (CWD-relative) and <code>"kind"</code> probes.</td></tr>
+                <tr><td><code>sparsegf2 study</code></td><td>Reproducing or varying Paper 1's exact Watts-Strogatz <em>k</em> = 4 survey configs.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted" style="margin-bottom:0">
+            Geometry-correlated erasures (bursts weighted by <em>e</em><sup>&minus;<em>J b</em><sub><em>G</em></sub>(<em>A</em>)</sup>):
+            <a href="../../docs/observables/correlated-erasure.md" target="_blank"><code>docs/observables/correlated-erasure.md</code></a>
+            and <a href="../../examples/correlated_erasure.py" target="_blank"><code>examples/correlated_erasure.py</code></a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>Small-world networks yield tunable quantum codes at short circuit depth</strong> &middot;
+    Samuel Bevins &amp; Gregory Bentsen &middot; <a href="https://arxiv.org/abs/2611.31224" target="_blank">arXiv:2611.31224</a> &middot;
+    Works offline from <code>file://</code> or via <code>python reproduce.py serve</code>.
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="lightbox-title">Figure</strong>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <div id="lightbox-links" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+          <button id="lightbox-close" class="btn primary" type="button">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-img-wrap">
+          <img id="lightbox-img" src="" alt="">
+        </div>
+        <div id="lightbox-caption" class="modal-caption"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="portal/paper_catalog.js"></script>
+  <script src="replicated/manifest.js" onerror="/* optional: generated by reproduce.py */"></script>
+  <script src="portal/labs.js"></script>
+  <script src="portal/app.js"></script>
+</body>
+</html>

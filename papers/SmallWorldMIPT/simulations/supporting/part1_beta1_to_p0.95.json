@@ -1,0 +1,20 @@
+{
+  "study": "part1",
+  "location": {"data": "../data/part1"},
+  "seeds": {"graph": 2026102017, "circuit": 2026102029, "measurement": 2026102039},
+  "circuit": {
+    "picture": "purification",
+    "schedule": "random_edges",
+    "gates_per_layer": "n/2",
+    "periodic": true,
+    "random_orientation": false,
+    "stop_at_purification": true
+  },
+  "betas": {"list": ["1"]},
+  "sampling": {"mode": "direct", "graphs_per_beta": 1000},
+  "sizes": [256],
+  "rates": {"from": "0.01", "to": "0.95", "step": "0.01"},
+  "depth": {"scaling": "n", "coefficient": 32},
+  "record": ["k", "d_cont"],
+  "run": {"threads": "auto", "chunk": 512}
+}

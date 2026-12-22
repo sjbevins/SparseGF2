@@ -1,0 +1,398 @@
+{
+ "sm_script_run": {
+  "script": "the script that drew the SM's Fig. S10 (fss_drift.py)",
+  "would_save": [
+   "fss_drift.pdf",
+   "fss_drift.png"
+  ],
+  "would_write": [
+   "fss_drift_data.csv"
+  ],
+  "wrote_files": [],
+  "canvas_in": [
+   "8.21820854587131",
+   "1.95"
+  ],
+  "savefig_png_kwargs": {
+   "bbox_inches": "tight",
+   "pad_inches": 0.02,
+   "dpi": 300
+  },
+  "its_png_equal_to_sm_figure_bytes": true,
+  "sm_figure_is_its_output": {
+   "png": true,
+   "pdf": true
+  },
+  "sm_figure_md5": {
+   "png": "e43f8dcc8542762a2f5f8fa4847a91dc",
+   "pdf": "7b62607098209f4170f58254cf0f1e34"
+  },
+  "its_csv_equal_to_fss_drift_data_csv": true,
+  "printed": [
+   "n_max 256: 200 refits; converged share 1.0000",
+   "n_max 512: 200 refits; converged share 1.0000",
+   "n_max 1024: 2000 refits; converged share 1.0000",
+   "p_c: fits outside the drawn range (0.13, 0.4): 0 of 150",
+   "nu: fits outside the drawn range (1.0, 4.0): 0 of 150",
+   "z: fits outside the drawn range (-0.4, 1.2): 0 of 150",
+   "fss_drift: 6.787 in wide",
+   "  p_c j=0: n<=256 0.1444, n<=512 0.1448, n<=1024 0.1447",
+   "  p_c j=49: n<=256 0.3769, n<=512 0.3773, n<=1024 0.3759",
+   "  nu j=0: n<=256 1.2756, n<=512 1.2865, n<=1024 1.2726",
+   "  nu j=49: n<=256 2.4617, n<=512 2.3417, n<=1024 2.3162",
+   "  z j=0: n<=256 0.9997, n<=512 0.9938, n<=1024 0.9946",
+   "  z j=49: n<=256 0.2497, n<=512 0.1853, n<=1024 0.2197"
+  ]
+ },
+ "source_copies_verbatim": true,
+ "source_files": [
+  "boot.py",
+  "boot_pooled.log",
+  "fss_drift.py",
+  "fss_drift_data.csv",
+  "fss_figs.py",
+  "refit.py",
+  "refit_1024.log",
+  "refit_b2000.log",
+  "refit_b2000.py",
+  "style.py",
+  "variants.py",
+  "fits.csv",
+  "refits_nmax256.csv",
+  "refits_nmax512.csv",
+  "refits_nmax1024.csv",
+  "shift_512_to_1024.csv"
+ ],
+ "reduced_inputs": {
+  "fits.csv": {
+   "of": {
+    "256": "analysis/fss (the n_max = 256 fit with 200 refits: fss.py fit --nmax 256) fit[j] (p_c, nu, z, omega, chi2)",
+    "512": "analysis/fss (the n_max = 512 fit with 200 refits: fss.py fit --nmax 512) fit[j] (p_c, nu, z, omega, chi2)",
+    "1024": "analysis/fss (the n_max = 1024 fit with 2000 refits: fss.py fit --nmax 1024) fit[j] (p_c, nu, z, omega, chi2)"
+   }
+  },
+  "refits_nmax<N>.csv": {
+   "of": "the same files' reps[j, rep, :4] (p_c, nu, z, omega; chi2 left out)",
+   "rows": {
+    "256": 10000,
+    "512": 10000,
+    "1024": 100000
+   },
+   "refits_per_angle": {
+    "256": 200,
+    "512": 200,
+    "1024": 2000
+   },
+   "nan": {
+    "256": {
+     "p_c": 0,
+     "nu": 0,
+     "z": 0,
+     "omega": 0
+    },
+    "512": {
+     "p_c": 0,
+     "nu": 0,
+     "z": 0,
+     "omega": 0
+    },
+    "1024": {
+     "p_c": 0,
+     "nu": 0,
+     "z": 0,
+     "omega": 0
+    }
+   }
+  },
+  "shift_512_to_1024.csv": {
+   "of": "the pre-registered test of the shift from n_max = 512 to 1024 (refit_n1024.json; not part of analysis/fss), per_angle of kind MQ: prev (n <= 512), fit (n <= 1024, B = 200 cells), drift = fit - prev, sd_drift (half the 16-84% range of the paired-resample drift), boot_refits",
+   "of_sha256": "81da0cadf0b57cdd9cb835baeaa2051bea5db85e4d9cb3195977dd31dec5521c",
+   "B": 50,
+   "nmax": 1024
+  },
+  "of_sha256": {
+   "256": "87473689b39fb6d594bec24c3ddd4ec761e0e54333e86118cf455109809fe91f",
+   "512": "cb7ad0087204417fcf295ce7487ae8885d6b6262184c08e7f3aae840df289793",
+   "1024": "99c08a93788a7d809d1c7a99f6e041a94fda1f411c2220da86f85796d1190e12"
+  },
+  "values_equal_to_files": {
+   "fits.csv": true,
+   "refits_nmax256.csv": true,
+   "refits_nmax512.csv": true,
+   "refits_nmax1024.csv": true,
+   "shift_512_to_1024.csv": true
+  }
+ },
+ "csv_equal_to_source": {
+  "rows": true,
+  "theta": true,
+  "beta": true,
+  "lines": true,
+  "bands": true,
+  "line_colors": true,
+  "band_colors": true,
+  "alpha": true,
+  "line_widths": true,
+  "layers": true,
+  "labels": true,
+  "limits": true,
+  "x_ticks": true,
+  "y_labels": true,
+  "top_axis": true,
+  "legends": true,
+  "panel_labels": true,
+  "constants": true,
+  "csv_equal_source_csv": true,
+  "fits_equal_npz": true,
+  "bands_equal_npz": true,
+  "layout": true
+ },
+ "clipping": {
+  "source_printed": [
+   "p_c: fits outside the drawn range (0.13, 0.4): 0 of 150",
+   "nu: fits outside the drawn range (1.0, 4.0): 0 of 150",
+   "z: fits outside the drawn range (-0.4, 1.2): 0 of 150"
+  ],
+  "compute_printed": [
+   "p_c: fits outside the drawn range (0.13, 0.4): 0 of 150",
+   "nu: fits outside the drawn range (1.0, 4.0): 0 of 150",
+   "z: fits outside the drawn range (-0.4, 1.2): 0 of 150"
+  ],
+  "equal": true,
+  "compute_printed_all": [
+   "p_c: fits outside the drawn range (0.13, 0.4): 0 of 150",
+   "nu: fits outside the drawn range (1.0, 4.0): 0 of 150",
+   "z: fits outside the drawn range (-0.4, 1.2): 0 of 150",
+   "z n<=256: band beyond the drawn range at j = 35 (16%: -0.425; 84%: -0.0805)"
+  ]
+ },
+ "csv_rows": {
+  "a/figS10_a.csv": 50,
+  "b/figS10_b.csv": 50,
+  "c/figS10_c.csv": 50
+ },
+ "colors": {
+  "base": {
+   "p_c": "#000000",
+   "nu": "#762A83",
+   "z": "#1B7837"
+  },
+  "tint": {
+   "256": 0.3,
+   "512": 0.65,
+   "1024": 1.0
+  },
+  "fig4_plum_green_nu_z": [
+   "#762A83",
+   "#1B7837"
+  ],
+  "equal_fig4": true,
+  "rgb": {
+   "p_c": {
+    "256": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "512": [
+     0.35,
+     0.35,
+     0.35
+    ],
+    "1024": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "nu": {
+    "256": [
+     0.838824,
+     0.749412,
+     0.854118
+    ],
+    "512": [
+     0.650784,
+     0.457059,
+     0.683922
+    ],
+    "1024": [
+     0.462745,
+     0.164706,
+     0.513725
+    ]
+   },
+   "z": {
+    "256": [
+     0.731765,
+     0.841176,
+     0.764706
+    ],
+    "512": [
+     0.418824,
+     0.655882,
+     0.490196
+    ],
+    "1024": [
+     0.105882,
+     0.470588,
+     0.215686
+    ]
+   }
+  }
+ },
+ "sm_text": {
+  "S9, crossover values": {
+   "sm": "from $\\theta_1$ ($\\beta=0.0010$) to $\\theta_{12}$ ($\\beta=0.141$), $z$ falls from 0.852 to 0.273 and $\\nu$ rises from 1.418 to 2.211",
+   "package": "from $\\theta_1$ ($\\beta=0.0010$) to $\\theta_{12}$ ($\\beta=0.141$), $z$ falls from 0.852 to 0.273 and $\\nu$ rises from 1.418 to 2.211",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "S9, shift medians": {
+   "sm": "from $n\\le512$ to $n\\le1024$, $p_c$ and $\\nu$ move by a median of 4.1 and 3.2 of their shift's spread over 50 paired graph resamples at $\\theta_1$--$\\theta_3$, and by 1.39 and 1.05 at $\\theta_4$--$\\theta_{12}$, against 0.11 and $-0.02$ at $\\beta\\ge0.16$, where the median shifts of $p_c$, $\\nu$, and $z$ are all at most 0.15 of their spread",
+   "package": "from $n\\le512$ to $n\\le1024$, $p_c$ and $\\nu$ move by a median of 4.1 and 3.2 of their shift's spread over 50 paired graph resamples at $\\theta_1$--$\\theta_3$, and by 1.39 and 1.05 at $\\theta_4$--$\\theta_{12}$, against 0.11 and $-0.02$ at $\\beta\\ge0.16$, where the median shifts of $p_c$, $\\nu$, and $z$ are all at most 0.15 of their spread",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "caption, angles and sizes": {
+   "sm": "at each of the 50 angles, with the largest size $n\\le256$ (light), 512, and 1024 (full color)",
+   "package": "at each of the 50 angles, with the largest size $n\\le256$ (light), 512, and 1024 (full color)",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "caption, refits": {
+   "sm": "(200 at $n\\le256$ and 512, 2000 at $n\\le1024$)",
+   "package": "(200 at $n\\le256$ and 512, 2000 at $n\\le1024$)",
+   "equal": true,
+   "in_supplement_tex": true
+  }
+ },
+ "numbers": {
+  "crossover": {
+   "beta_1": 0.0010273036248318289,
+   "beta_12": 0.14082532495113617,
+   "z_1": 0.8519976871223272,
+   "z_12": 0.2733450410761756,
+   "nu_1": 1.4178249057816399,
+   "nu_12": 2.2113188624494864,
+   "beta_ge_0.16_from_j": 13,
+   "beta_13": 0.1638495548693416
+  },
+  "shift_median_over_spread": {
+   "near": {
+    "p_c": 4.111153734229892,
+    "nu": 3.205633152726167,
+    "z": -2.683282152220606
+   },
+   "crossing": {
+    "p_c": 1.3864133241416028,
+    "nu": 1.048173203379624,
+    "z": -1.5466820253807376
+   },
+   "far": {
+    "p_c": 0.11183151150038552,
+    "nu": -0.01612421513380307,
+    "z": -0.15418834724400826
+   }
+  },
+  "shift_median_over_spread_equal_refit_n1024_summary": true,
+  "shift_median_over_spread_with_the_figures_lines": {
+   "near": {
+    "p_c": 3.9516733123815375,
+    "nu": 3.2082415324609035,
+    "z": -2.605745933691254
+   },
+   "crossing": {
+    "p_c": 1.3436643613852413,
+    "nu": 0.9660427058969494,
+    "z": -1.425367063083072
+   },
+   "far": {
+    "p_c": 0.05398322889059004,
+    "nu": -0.01525136653612235,
+    "z": -0.1486321837295703
+   }
+  },
+  "paired_resamples_per_angle": [
+   50,
+   50
+  ],
+  "protocol_prev_vs_figure_n512_max_abs_diff": {
+   "p_c": 4.162473588031901e-09,
+   "nu": 2.658500797281249e-07,
+   "z": 7.374085836397981e-08
+  },
+  "protocol_fit_vs_figure_n1024_max_abs_diff": {
+   "p_c": 0.00024959817268349616,
+   "nu": 0.011507927106297888,
+   "z": 0.010043436731990818
+  },
+  "ends": {
+   "p_c": {
+    "0": {
+     "256": 0.14437778559546546,
+     "512": 0.14475013130897682,
+     "1024": 0.1447358698493558
+    },
+    "49": {
+     "256": 0.37687246951334763,
+     "512": 0.37725127365877226,
+     "1024": 0.3758702047779662
+    }
+   },
+   "nu": {
+    "0": {
+     "256": 1.2755635779021495,
+     "512": 1.2864626717236316,
+     "1024": 1.2725927887978383
+    },
+    "49": {
+     "256": 2.4617351446010725,
+     "512": 2.341732496961332,
+     "1024": 2.3162125478772215
+    }
+   },
+   "z": {
+    "0": {
+     "256": 0.9996784654773753,
+     "512": 0.9937548795466293,
+     "1024": 0.9946408655366421
+    },
+    "49": {
+     "256": 0.24973110662716924,
+     "512": 0.18528650718747997,
+     "1024": 0.21965239955588792
+    }
+   }
+  },
+  "sm_figure_in_at_300_dpi": [
+   6.78,
+   1.9367
+  ]
+ },
+ "pixels_vs_sm_figure": {
+  "sm_figure": "the SM's Fig. S10, its PNG as built for the Supplemental Material (the figure: paper_figures/figS10.pdf)",
+  "same_shape": true,
+  "shape": [
+   581,
+   2034
+  ],
+  "differ": 0,
+  "pixels": 1181754
+ },
+ "rerun_byte_identical": true,
+ "sha256": {
+  "figS10.pdf": "a4653eac02b705f3c9e6cc4681f28af419005482db64e0ae098c47cf48fac38a",
+  "figS10.svg": "94ae4a8c043895a9a4ac697c8314e6e21c0de4b03880ad02cf2584067d56eb41",
+  "figS10.png": "8b7f6ff41fca26b22902680c6838a99f21cf1eb4cf157e36305c55dd6f69cbf5",
+  "a/figS10_a.pdf": "b746d6321d6ae6386d3dc6a016cd7d2a7d57871204b7bc86b76075f7b2306c01",
+  "a/figS10_a.svg": "3ed2c1c72636d0aac278ba1ee776b699f9d9e8c5f7cd8982cc531d498be4b5f9",
+  "a/figS10_a.png": "a94161251b56ed1f01a677b97ba0ffacf61fd1e90d291e608a059f43e291ac5b",
+  "b/figS10_b.pdf": "12b00ed0812918166ba8365c380999487a6921fc06bbb35cbccd35debc17d375",
+  "b/figS10_b.svg": "51b08056824e7f52f4a29c53d68bed891e4f4b9149f9a20e33cf9a9d43f61394",
+  "b/figS10_b.png": "a67d48b7894d8b1190e01a8404c972abfadeec60e7450e5de8dd4d60f06c7bc0",
+  "c/figS10_c.pdf": "430ade38be4735e8fb75234ada08dfb61a9edc9413ddc33fab2ce7ebae7504ff",
+  "c/figS10_c.svg": "c17220b3d21463619e6f835bbe0d2cb860fbc01f3eeaead77d5b5fde5a53b0e8",
+  "c/figS10_c.png": "6ba3d715d01f1553a74ba8b262be3340614927f56cb695d5c47f96c58527aca2"
+ }
+}

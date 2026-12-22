@@ -1,0 +1,3 @@
+label,slope,e_start,e_end,P_start,P_end,ref_beta,ref_codes,factor,label_dx_pt,label_dy_pt,label_ha,label_va
+$\propto e$,1,0.000125,0.0003952847075210474,0.003393029162645144,0.010729700321332561,0,all,2.8,0.0,1.0,right,bottom
+$\propto e^2$,2,0.000125,0.0003952847075210474,7.326321754778881e-07,7.326321754778881e-06,0,d2,2.8,0.0,1.0,right,bottom

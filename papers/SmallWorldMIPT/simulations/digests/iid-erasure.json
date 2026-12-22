@@ -1,0 +1,24 @@
+{
+ "dataset": "iid-erasure",
+ "configs": [
+  "supporting/iid-erasure.json"
+ ],
+ "about": "For every condition of the dataset's configs (keyed by its condition folder), the digest (sparsegf2.study.digest, version 1) of the trajectory of graph 0, circuit 0. We hold this dataset only in an older file format, so these digests come from a one-graph run of the configs: they check that a run reproduces. The paper's numbers from this dataset were checked against the older files; that check is not part of this test.",
+ "one_graph_run": "all",
+ "graph0": {
+  "n0256_b0_p0.0146": "61322283e184fa9385c40de8d33d1a57c9895e7ef076d148054ecd8bb91df53d",
+  "n0256_b0_p0.0291": "951d0023a64342201708168e76cd33fc2e1827ead4a932a4ca598add7ff2f301",
+  "n0256_b0_p0.0437": "a58d8686e890f51cf25a1559cb9342ddad8c822d41d5e27196905da6a64328d6",
+  "n0256_b0_p0.0583": "41cb9b7eb89f6e16a418e872fcd0bfbab34ee563dcd4e916a8d752a0ea8325b5",
+  "n0256_b0_p0.0728": "9b0a52ea23cf1b2b34c16a1d6d5ed38045a6b991f7d716ff79997d1513178811",
+  "n0256_b0_p0.0874": "42474c21980adb13ac7437ddb810ef708636e9b316b90409e3b3b9152007a28b",
+  "n0256_b0_p0.102": "c6e11b4fd77c5373e575a184b0d4d1df7aac91d84a686fdb0ab775d756cef796",
+  "n0256_b1_p0.0356": "1196e790f5855d1641dd090bc3a203ef1a54ac542c840d50c4182b82a054d810",
+  "n0256_b1_p0.0712": "8ec020e0c8d78f9ca2d9f6959195bc7a23341728a2870a905cc5902f16e169a5",
+  "n0256_b1_p0.1068": "43e03680ef7a3531e53830618f1a73cfe9adcc449e9741c888ccd8bd890dce5b",
+  "n0256_b1_p0.1424": "f40240c9c51ad9699d9eda665d2ef52ce6e311076335377dffb920ac95f62053",
+  "n0256_b1_p0.1779": "b1bd1bc05d14af424d817df5720b8f4f28dfea3049d6cb8b454ba23dbf5ba7eb",
+  "n0256_b1_p0.2135": "dc13e0f529f6c1d78c98e527ed869cc020b6d09a25e68410a49685fba67507c3",
+  "n0256_b1_p0.2491": "fd7c61adda96d3906c8a36bd1ac268b0b4da00fcdefcfa8f21bd1e2088a9a42c"
+ }
+}

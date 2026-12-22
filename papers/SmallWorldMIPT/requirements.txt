@@ -1,0 +1,9 @@
+# The versions the figures were made with; with them, the redrawn figures match the paper's pixel for pixel.
+numpy==2.5.4
+matplotlib==3.11.2
+# PyMuPDF: Fig. 2 places its cartoon artwork (figures/fig2/b/soupcans.pdf) with it, and `reproduce.py check` uses it to
+# compare the redrawn figures with the paper's.
+pymupdf==1.27.2.3
+# SciPy: only the analysis: Fig. 2(c) (the domain-wall quantity D, sparse LU), Fig. S1
+# (shortest paths, lambda_2 by ARPACK, triangular solves), and the finite-size-scaling fit (least_squares)
+scipy==1.18.1

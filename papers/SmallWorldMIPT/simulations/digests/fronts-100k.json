@@ -1,0 +1,13 @@
+{
+ "dataset": "fronts-100k",
+ "configs": [
+  "coding-front/fronts-100k.json"
+ ],
+ "about": "For every condition of the dataset's configs (keyed by its condition folder), the digest (sparsegf2.study.digest, version 1) of the trajectory of graph 0, circuit 0. Made from the data behind the paper, our stored folder of this dataset.",
+ "graph0": {
+  "n0512_b1_p0.1779": "09827f34a5382cd27cd08bce83714e308bd4b9dbe56c009cb26ef6020f5a4533",
+  "n1024_b1_p0.1779": "fd0043d04264cdd7236f03ac713feffb36c056ab8a37b56a59d6b00f6af4ae0b",
+  "n2048_b1_p0.1779": "c9a619253bd5ba692bce836659d0a8e953af771eda2d83e4c7d64bf7c457fee9",
+  "n4096_b1_p0.1779": "cebf3b9ac49fcdb9566e33650c3fecbdf4e95a59a04dac0ffd95ad789aa9e1d5"
+ }
+}

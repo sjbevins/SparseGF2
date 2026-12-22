@@ -1,0 +1,284 @@
+{
+ "sm_script_run": {
+  "script": "the script that drew the SM's Fig. S5 (astar_fig.py, mode log)",
+  "would_save": [
+   "astar_draft_logx.pdf",
+   "astar_draft_logx.png",
+   "astar_draft_logx.svg"
+  ],
+  "canvas_in": [
+   "8.064492851562502",
+   "2.1"
+  ],
+  "its_csv_equal_to_file": true
+ },
+ "per_circuit": {
+  "file": "a table of A* for every circuit at T = 8 log2 n (analysis/figS5 computes A* per circuit from prefix-iar and astar-large)",
+  "rows": 30000,
+  "bytes": 818764,
+  "equal_to_sm_script": true,
+  "with_code": {
+   "beta0": 15000,
+   "beta1": 15000
+  }
+ },
+ "csv_equal_to_source": {
+  "a_points": true,
+  "a_se": true,
+  "a_resid": true,
+  "a_fit_lines": true,
+  "a_fit_key": true,
+  "b_bins": true,
+  "b_bars": true,
+  "b_counts_and_error_bars": true,
+  "sm_script_csv": true
+ },
+ "fits": {
+  "beta1": {
+   "form": "<A*> = c n^a + d",
+   "c": 0.3291,
+   "a": 0.918,
+   "d": 0.76,
+   "chi2_dof": 0.796,
+   "dof": 12
+  },
+  "beta0": {
+   "form": "<A*> = a + b ln n",
+   "a": 0.7543,
+   "b": 0.7967,
+   "chi2_dof": 1.157,
+   "dof": 13
+  },
+  "key": [
+   "$\\langle A^*\\rangle=0.33\\,n^{0.918}+0.76$",
+   "$\\langle A^*\\rangle=0.75+0.80\\ln n$"
+  ],
+  "resid_abs_max": {
+   "beta0": 2.17,
+   "beta1": 1.5
+  }
+ },
+ "curves": {
+  "beta0": {
+   "sizes": [
+    64,
+    4096
+   ],
+   "mean_astar_over_n": [
+    0.0621,
+    0.0017
+   ]
+  },
+  "beta1": {
+   "sizes": [
+    64,
+    4096
+   ],
+   "mean_astar_over_n": [
+    0.2416,
+    0.1669
+   ]
+  }
+ },
+ "distribution": {
+  "n": 4096,
+  "T": 96,
+  "bins": 43,
+  "edges": [
+   0.0001221,
+   1.0001221
+  ],
+  "beta0": {
+   "circuits": 1000,
+   "astar_zero": 21,
+   "in_bins": 979,
+   "mean": 0.0017,
+   "median": 0.0017,
+   "sd": 0.001
+  },
+  "beta1": {
+   "circuits": 1000,
+   "astar_zero": 2,
+   "in_bins": 998,
+   "mean": 0.1669,
+   "median": 0.1885,
+   "sd": 0.0643
+  }
+ },
+ "source_copies_verbatim": true,
+ "engines": [
+  {
+   "run": "astar-large (simulations/supporting/astar-large.json)",
+   "engine": "4312462f790cf872",
+   "sparsegf2": "3.0.0.dev12",
+   "kernel": "6c12761cb0c7819e",
+   "sources": "25b96279a0529540",
+   "commit": "639ad8b",
+   "python": "3.14.2",
+   "sizes": [
+    384,
+    512,
+    768,
+    1024,
+    1536,
+    2048,
+    3072,
+    4096
+   ],
+   "conditions": 16
+  },
+  {
+   "run": "prefix-iar (simulations/supporting/prefix-iar.json)",
+   "engine": "6bf8fdb4af24270a",
+   "sparsegf2": "3.0.0.dev12",
+   "kernel": "d77dc431205a8a4b",
+   "sources": "25b96279a0529540",
+   "commit": "unknown",
+   "python": "3.12.16",
+   "sizes": [
+    64,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256
+   ],
+   "conditions": 14
+  }
+ ],
+ "prefix_iar": {
+  "master_seeds": [
+   {
+    "circuit": 2026102029,
+    "graph": 2026102017,
+    "measurement": 2026102039
+   }
+  ],
+  "config_sha256_matches": true
+ },
+ "form_choice": {
+  "forms": {
+   "F1": "c n^a",
+   "F2": "n (a_inf + c n^-omega)",
+   "F3": "n c (ln n)^-kappa",
+   "F4": "c n^a + d",
+   "F5": "a + b ln n"
+  },
+  "chosen": {
+   "beta1": "F4",
+   "beta0": "F5"
+  },
+  "frozen_blind_test": {
+   "fitted_sizes": [
+    64,
+    2048
+   ],
+   "predicted_sizes": [
+    3072,
+    4096
+   ],
+   "written": "2026-11-19 23:48:19 Eastern Standard Time",
+   "deviation_in_se_at_T8log2n": {
+    "beta0": {
+     "F1": [
+      -1.24,
+      -4.99
+     ],
+     "F2": [
+      2.93,
+      2.03
+     ],
+     "F3": [
+      -14.5,
+      -24.13
+     ],
+     "F4": [
+      0.16,
+      -3.0
+     ],
+     "F5": [
+      0.39,
+      -2.68
+     ]
+    },
+    "beta1": {
+     "F1": [
+      0.69,
+      1.21
+     ],
+     "F2": [
+      -0.66,
+      -0.7
+     ],
+     "F3": [
+      -1.02,
+      -1.12
+     ],
+     "F4": [
+      -0.01,
+      0.3
+     ],
+     "F5": [
+      56.31,
+      61.4
+     ]
+    }
+   }
+  },
+  "prediction_score_n_le_1024_at_T8log2n": {
+   "beta0": {
+    "F1": 11.67,
+    "F2": 275.38,
+    "F3": 585.28,
+    "F4": 2.35,
+    "F5": 1.8
+   },
+   "beta1": {
+    "F1": 2.88,
+    "F2": 0.82,
+    "F3": 1.25,
+    "F4": 0.7,
+    "F5": 3115.76
+   }
+  },
+  "chi2_dof_all_sizes_at_T8log2n": {
+   "beta0": {
+    "F1": 2.66,
+    "F2": 1.21,
+    "F3": 49.91,
+    "F4": 1.41,
+    "F5": 1.16
+   },
+   "beta1": {
+    "F1": 0.94,
+    "F2": 0.76,
+    "F3": 0.83,
+    "F4": 0.8,
+    "F5": 1122.01
+   }
+  }
+ },
+ "pixels_vs_sm_figure": {
+  "sm_figure": "the SM's Fig. S5, its PNG as built for the Supplemental Material (the figure: paper_figures/figS5.pdf)",
+  "same_shape": true,
+  "shape": [
+   581,
+   2037
+  ],
+  "differ": 0,
+  "pixels": 1183497
+ },
+ "rerun_byte_identical": true,
+ "sha256": {
+  "figS5.pdf": "d8c89d46149736f09b743ffd5fe70e9d2e9a45cb60e669889b0226c65c26ab1d",
+  "figS5.svg": "71117aeee4b6d8e39c11aefe77acb0a0808de239a13dd8699777b22868961a2d",
+  "figS5.png": "d7237da335a8b2bf29fb52f8c51516f4496fbbc93fc197da09257a632018da02",
+  "a/figS5a.pdf": "fd06952d32218ec3f964c8f0feced41fb364f4e9f7ec79232a8e3b406ebe3d5d",
+  "a/figS5a.svg": "f272f77f9a21749a4c8c0dc58941f257f84281713e75c2fa2b244bcf4800d04d",
+  "a/figS5a.png": "86f0ef4b6c47d07451d8e170ae4246ff6c85841de46153ac30e85965213cb8bb",
+  "b/figS5b.pdf": "3c996d6c69ed8140bd76cbede5e1650d43b42f44420baeade422ba56c2d41505",
+  "b/figS5b.svg": "072b430953c20d3f5a153007de420a124532d379eaade9066415a6f5732d4a99",
+  "b/figS5b.png": "692eb34e74fcd40f066f6afd3d9d96f127fbdf1c4bdd328514c32802347c887a"
+ }
+}

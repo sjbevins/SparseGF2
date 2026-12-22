@@ -1,0 +1,29 @@
+{
+  "study": "fronts-100k",
+  "location": {"data": "../data/fronts-100k"},
+  "seeds": {"graph": 2026102017, "circuit": 2026102029, "measurement": 2026102039},
+  "circuit": {
+    "picture": "purification",
+    "schedule": "random_edges",
+    "gates_per_layer": "n/2",
+    "periodic": true,
+    "random_orientation": false,
+    "stop_at_purification": true,
+    "stop_at_distance": {"at_least": 2, "not_before": 0}
+  },
+  "betas": {"list": ["1"]},
+  "sampling": {"mode": "direct", "graphs_per_beta": {"512": 100000, "1024": 100000, "2048": 100000, "4096": 100000}},
+  "sizes": [512, 1024, 2048, 4096],
+  "rates": {
+    "table": {
+      "default": {"list": ["0.1779"]},
+      "512": {"1": {"list": ["0.1779"]}},
+      "1024": {"1": {"list": ["0.1779"]}},
+      "2048": {"1": {"list": ["0.1779"]}},
+      "4096": {"1": {"list": ["0.1779"]}}
+    }
+  },
+  "depth": {"table": {"1": {"512": 256, "1024": 256, "2048": 256, "4096": 256}}},
+  "record": ["k", {"name": "d_cont", "cap": 2}],
+  "run": {"threads": "auto", "chunk": 512}
+}

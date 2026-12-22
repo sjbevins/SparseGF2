@@ -1,0 +1,348 @@
+{
+ "sm_script_run": {
+  "script": "the script that drew the SM's Fig. S6 (tenc_fig.py)",
+  "would_save": [
+   "tenc_draft.pdf",
+   "tenc_draft.png",
+   "tenc_draft.svg"
+  ],
+  "canvas_in": [
+   "8.228330867475965",
+   "2.3"
+  ],
+  "its_png_equal_to_sm_figure_bytes": true,
+  "its_csv_equal_to_file": true
+ },
+ "source_copies_verbatim": true,
+ "source_files": [
+  "analyze.py",
+  "check_4096.py",
+  "fig3d/README.md",
+  "fig3d/summary.json",
+  "fig3d/tc_table.csv",
+  "fig3d/tenc_intervals_16_84.csv",
+  "fit_range.json",
+  "fit_range.py",
+  "fp10k.json",
+  "fplarge.json",
+  "fronts100k_b1.json",
+  "make_config.py",
+  "tenc_fig.py",
+  "tenc_table.py"
+ ],
+ "csv_equal_to_source": {
+  "a_points": true,
+  "a_fit_lines": true,
+  "a_resid": true,
+  "b_points": true,
+  "b_fit_derivative": true,
+  "c_points": true,
+  "c_fit_derivative": true,
+  "sm_script_csv": true,
+  "table_S6": true
+ },
+ "fits": {
+  "forms": {
+   "power": "ln T_enc = ln A + eta ln n (slope eta, intercept ln A)",
+   "log": "T_enc = a + mu ln n (slope mu, intercept a)"
+  },
+  "weights": "summary.json: the resamples' variances (drawn); wls_16_84: sigma = half the 16-84% range",
+  "beta0": {
+   "p": "0.0728",
+   "sizes": [
+    512,
+    32768
+   ],
+   "fitted": 9,
+   "power": {
+    "slope": 0.4018,
+    "ci95": [
+     0.3986,
+     0.4049
+    ],
+    "intercept": 2.3409,
+    "chi2_dof": 1.575,
+    "dof": 7,
+    "wls_16_84": {
+     "slope": 0.402,
+     "intercept": 2.3395,
+     "chi2_dof": 1.604
+    }
+   },
+   "log": {
+    "slope": 77.4413,
+    "ci95": [
+     76.7616,
+     78.0457
+    ],
+    "intercept": -362.5153,
+    "chi2_dof": 250.909,
+    "dof": 7,
+    "wls_16_84": {
+     "slope": 77.6837,
+     "intercept": -364.1363,
+     "chi2_dof": 263.627
+    }
+   },
+   "resid_abs_max": {
+    "power": 1.96,
+    "log": 26.13
+   }
+  },
+  "beta1": {
+   "p": "0.1779",
+   "sizes": [
+    512,
+    32768
+   ],
+   "fitted": 9,
+   "power": {
+    "slope": 0.1122,
+    "ci95": [
+     0.1111,
+     0.1134
+    ],
+    "intercept": 2.9756,
+    "chi2_dof": 7.285,
+    "dof": 7,
+    "wls_16_84": {
+     "slope": 0.1122,
+     "intercept": 2.9761,
+     "chi2_dof": 8.042
+    }
+   },
+   "log": {
+    "slope": 5.0096,
+    "ci95": [
+     4.9583,
+     5.0619
+    ],
+    "intercept": 8.0594,
+    "chi2_dof": 0.811,
+    "dof": 7,
+    "wls_16_84": {
+     "slope": 5.0078,
+     "intercept": 8.0729,
+     "chi2_dof": 0.807
+    }
+   },
+   "resid_abs_max": {
+    "power": 3.72,
+    "log": 1.26
+   }
+  },
+  "csv_equal_to_summary_json": true,
+  "wls_16_84_equal_to_fit_range_json_n_min_512": true,
+  "sm_text": {
+   "ring, power law: eta [95%], chi2/dof": {
+    "sm": "0.4018 [0.3986, 0.4049], 1.57",
+    "summary_json": "0.4018 [0.3986, 0.4049], 1.57",
+    "equal": true
+   },
+   "ring, logarithm: chi2/dof": {
+    "sm": "251",
+    "summary_json": "251",
+    "equal": true
+   },
+   "beta = 1, logarithm: mu [95%], chi2/dof": {
+    "sm": "5.01 [4.96, 5.06], 0.81",
+    "summary_json": "5.01 [4.96, 5.06], 0.81",
+    "equal": true
+   },
+   "beta = 1, power law: chi2/dof": {
+    "sm": "7.28",
+    "summary_json": "7.28",
+    "equal": true
+   }
+  }
+ },
+ "local_slopes_range": {
+  "beta0": {
+   "pairs": 16,
+   "dT_dlnn": [
+    24.67,
+    292.15
+   ],
+   "dT_dn": [
+    0.0124,
+    0.313
+   ]
+  },
+  "beta1": {
+   "pairs": 16,
+   "dT_dlnn": [
+    4.16,
+    8.18
+   ],
+   "dT_dn": [
+    0.000346,
+    0.0767
+   ]
+  }
+ },
+ "T_enc": {
+  "beta0": {
+   "n": [
+    64,
+    32768
+   ],
+   "T_enc": [
+    54.29,
+    702.0
+   ]
+  },
+  "beta1": {
+   "n": [
+    64,
+    32768
+   ],
+   "T_enc": [
+    27.97,
+    62.0
+   ]
+  }
+ },
+ "engines": [
+  {
+   "run": "fp-10k (simulations/coding-front/fp-10k.json)",
+   "engine": "72158e58866babfb",
+   "sparsegf2": "3.0.0.dev12",
+   "kernel": "6c12761cb0c7819e",
+   "sources": "b8b2791d10f19206",
+   "commit": "c2d5fd4",
+   "python": "3.14.2",
+   "sizes": [
+    64,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256,
+    384,
+    512,
+    768,
+    1024,
+    1536,
+    2048,
+    4096,
+    8192
+   ],
+   "conditions": 26,
+   "segments": 2975
+  },
+  {
+   "run": "fp-large-n (simulations/coding-front/fp-large-n.json)",
+   "engine": "72158e58866babfb",
+   "sparsegf2": "3.0.0.dev12",
+   "kernel": "6c12761cb0c7819e",
+   "sources": "b8b2791d10f19206",
+   "commit": "c2d5fd4",
+   "python": "3.14.2",
+   "sizes": [
+    16384,
+    32768
+   ],
+   "conditions": 4,
+   "segments": 4
+  },
+  {
+   "run": "fronts-100k (simulations/coding-front/fronts-100k.json)",
+   "engine": "72158e58866babfb",
+   "sparsegf2": "3.0.0.dev12",
+   "kernel": "6c12761cb0c7819e",
+   "sources": "b8b2791d10f19206",
+   "commit": "c2d5fd4",
+   "python": "3.14.2",
+   "sizes": [
+    512,
+    1024,
+    2048,
+    4096
+   ],
+   "conditions": 4,
+   "segments": 784
+  }
+ ],
+ "runs": {
+  "conditions": 34,
+  "graphs_0_to_G_minus_1_each_once": true,
+  "master_seeds": [
+   {
+    "circuit": 2026102029,
+    "graph": 2026102017,
+    "measurement": 2026102039
+   }
+  ],
+  "graphs": {
+   "beta0": {
+    "64": 100000,
+    "96": 100000,
+    "128": 100000,
+    "160": 100000,
+    "192": 100000,
+    "224": 100000,
+    "256": 100000,
+    "384": 10000,
+    "512": 10000,
+    "768": 10000,
+    "1024": 10000,
+    "1536": 10000,
+    "2048": 10000,
+    "4096": 10000,
+    "8192": 1000,
+    "16384": 100,
+    "32768": 100
+   },
+   "beta1": {
+    "64": 100000,
+    "96": 100000,
+    "128": 100000,
+    "160": 100000,
+    "192": 100000,
+    "224": 100000,
+    "256": 100000,
+    "384": 10000,
+    "512": 100000,
+    "768": 10000,
+    "1024": 100000,
+    "1536": 10000,
+    "2048": 100000,
+    "4096": 100000,
+    "8192": 1000,
+    "16384": 100,
+    "32768": 100
+   }
+  },
+  "censored_at_horizon": 0,
+  "purified_first": {
+   "beta0": 0,
+   "beta1": 7
+  }
+ },
+ "pixels_vs_sm_figure": {
+  "sm_figure": "the SM's Fig. S6, its PNG as built for the Supplemental Material (the figure: paper_figures/figS6.pdf)",
+  "same_shape": true,
+  "shape": [
+   622,
+   2036
+  ],
+  "differ": 0,
+  "pixels": 1266392
+ },
+ "rerun_byte_identical": true,
+ "sha256": {
+  "figS6.pdf": "86ab1d2b09da564b129130ca702c8b70eb1f0669b75dc3e9fae13606fbdf3234",
+  "figS6.svg": "0bbc8b7eed2f846a823c5abcc0637b4f0cfc866b5294d9fc68747034c767fc2f",
+  "figS6.png": "b8d454986b7d8220d74ffbee0265d737c5eb78229e5eb94b9eab2f96ebc19fe4",
+  "a/figS6a.pdf": "0cabb8bdd11e85a4b689e493b624cef759d68523c823220d0b8009b6f98a9c0a",
+  "a/figS6a.svg": "926f0a9f90d7726b0abb6128f4bdfb247ce2863ea97fb13afabfc8a722a5b088",
+  "a/figS6a.png": "34eb55c07b420a3bcb26cde18499623083159e4b7f0dfd674d1d50e6e30af32b",
+  "b/figS6b.pdf": "b162ec7d1294de8891a08d3482d206393d1aa10e99369c9b6679cacb2d26f190",
+  "b/figS6b.svg": "3717276ec40056107f69f42a6a05c2ea040854515bc25a26b11af2ba5622cabb",
+  "b/figS6b.png": "cb6e3040c71fa2678386e40b1c19c5dd438d697f9aaf02add33c611244eef91a",
+  "c/figS6c.pdf": "cdfe9c590dfb4585a5492b6c794a4f2888732aee2e8af50b0cab25aa6f447cc3",
+  "c/figS6c.svg": "a556513775ce684687256edaeb8260744aa7c2a51a622bc047726fb1342df0fe",
+  "c/figS6c.png": "e0892c0228601c079f87df076e9d0f812da19f71874f4f288dc922e02f36e77b"
+ }
+}

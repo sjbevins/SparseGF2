@@ -1,0 +1,70 @@
+{
+ "installed_figure": {
+  "file": "paper_figures/fig2.pdf",
+  "sha256": "44734225c16f16ad6b39485dda12911e26c86dfaa2e110aa1a743ef516c5b0e1"
+ },
+ "data_equal_to_builder": {
+  "a_curves": true,
+  "a_half_pc": true,
+  "b_curves_and_onsets": true,
+  "b_cans": true,
+  "b_cartoon_labels": true,
+  "c_D_table_byte_for_byte": true,
+  "d_points": true,
+  "d_shares": true
+ },
+ "second_run_byte_identical": {
+  "files": 15,
+  "same": true,
+  "differ": []
+ },
+ "pixels": {
+  "fig2_150dpi": {
+   "same": true,
+   "differ": 0,
+   "pixels": 238797,
+   "max_levels": 0
+  },
+  "fig2_600dpi": {
+   "same": true,
+   "differ": 0,
+   "pixels": 3815100,
+   "max_levels": 0
+  },
+  "fig2a_600dpi_vs_installed_cell": {
+   "same": true,
+   "differ": 0,
+   "pixels": 967758,
+   "max_levels": 0
+  },
+  "fig2b_600dpi_vs_installed_cell": {
+   "same": false,
+   "differ": 20,
+   "pixels": 942882,
+   "max_levels": 4
+  },
+  "fig2c_600dpi_vs_installed_cell": {
+   "same": false,
+   "differ": 68,
+   "pixels": 959574,
+   "max_levels": 6
+  },
+  "fig2d_600dpi_vs_installed_cell": {
+   "same": false,
+   "differ": 948,
+   "pixels": 944886,
+   "max_levels": 4
+  }
+ },
+ "cells": {
+  "ink_pixels": 572541,
+  "ink_in_exactly_one_cell": 572541,
+  "all_inside_once": true
+ },
+ "versions": {
+  "python": "3.14.2",
+  "numpy": "2.5.4",
+  "matplotlib": "3.11.2",
+  "pymupdf": "1.27.2.3"
+ }
+}

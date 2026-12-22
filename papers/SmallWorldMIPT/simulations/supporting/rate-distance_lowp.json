@@ -1,0 +1,52 @@
+{
+  "study": "rate-distance",
+  "location": {"data": "../data/rate-distance"},
+  "seeds": {"graph": 2026102017, "circuit": 2026102029, "measurement": 2026102039},
+  "circuit": {
+    "picture": "purification",
+    "schedule": "random_edges",
+    "gates_per_layer": "n/2",
+    "periodic": true,
+    "random_orientation": false,
+    "stop_at_purification": true
+  },
+  "betas": {"theta_grid": {"count": 50}},
+  "sampling": {"mode": "direct", "graphs_per_beta": 1000},
+  "sizes": [64, 96, 128, 160, 192, 224, 256],
+  "rates": {
+    "list": [
+      "0.001",
+      "0.002",
+      "0.003",
+      "0.005",
+      "0.01",
+      "0.015",
+      "0.02",
+      "0.025",
+      "0.03",
+      "0.035",
+      "0.04",
+      "0.045",
+      "0.075",
+      "0.125"
+    ]
+  },
+  "depth": {"scaling": "n", "coefficient": 4},
+  "record": [
+    "k",
+    {
+      "name": "at_depths",
+      "depths": {
+        "64": [24, 48, 64, 96, 256],
+        "96": [26, 53, 96, 105, 384],
+        "128": [28, 56, 112, 128, 512],
+        "160": [29, 59, 117, 160, 640],
+        "192": [30, 61, 121, 192, 768],
+        "224": [31, 62, 125, 224, 896],
+        "256": [32, 64, 128, 256, 1024]
+      },
+      "observables": ["d_cont"]
+    }
+  ],
+  "run": {"threads": "auto"}
+}

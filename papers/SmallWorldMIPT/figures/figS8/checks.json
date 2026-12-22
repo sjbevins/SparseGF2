@@ -1,0 +1,1299 @@
+{
+ "sm_script_run": {
+  "script": "the script that drew the SM's Fig. S8 (fss_figs.py, mode row)",
+  "would_save": [
+   "fss_row.pdf",
+   "fss_row.png"
+  ],
+  "wrote_files": [],
+  "canvas_in": [
+   "8.305093272569442",
+   "2.85"
+  ],
+  "its_png_equal_to_sm_figure_bytes": true,
+  "sm_figure_is_its_output": {
+   "png": true,
+   "pdf": true
+  }
+ },
+ "source_copies_verbatim": true,
+ "source_files": [
+  "beta_palette.json",
+  "beta_palette.py",
+  "build_cells_b2000.py",
+  "cells_b2000.py",
+  "fss_figs.py",
+  "fss_params.json",
+  "fss_params.py",
+  "refit_b2000.py",
+  "style.py",
+  "variants.py",
+  "cells_tau1_7angles.csv",
+  "boot_pc_7angles.csv"
+ ],
+ "reduced_inputs": {
+  "cells_tau1_7angles.csv": {
+   "of": "analysis/fss (the B = 2000 cells: fss.py cells --B 2000, out/cells_b2000/theta_<jj>.csv) (n, p, y, s, is_topup; the boot rows left out)",
+   "rows": 2631,
+   "equal_to_cells_b2000_cells_j_1024_topup": true,
+   "per_angle": {
+    "0": {
+     "cells": 210,
+     "B": 2000,
+     "obs": "tau1",
+     "seeds": {
+      "64": [
+       20261116,
+       2000,
+       64
+      ],
+      "96": [
+       20261116,
+       2000,
+       96
+      ],
+      "128": [
+       20261116,
+       2000,
+       128
+      ],
+      "160": [
+       20261116,
+       2000,
+       160
+      ],
+      "192": [
+       20261116,
+       2000,
+       192
+      ],
+      "224": [
+       20261116,
+       2000,
+       224
+      ],
+      "256": [
+       20261116,
+       2000,
+       256
+      ],
+      "512": [
+       20261116,
+       2000,
+       512
+      ],
+      "1024": [
+       20261116,
+       2000,
+       1024
+      ]
+     },
+     "topups": 4,
+     "finite": true
+    },
+    "10": {
+     "cells": 311,
+     "B": 2000,
+     "obs": "tau1",
+     "seeds": {
+      "64": [
+       20261116,
+       2000,
+       64
+      ],
+      "96": [
+       20261116,
+       2000,
+       96
+      ],
+      "128": [
+       20261116,
+       2000,
+       128
+      ],
+      "160": [
+       20261116,
+       2000,
+       160
+      ],
+      "192": [
+       20261116,
+       2000,
+       192
+      ],
+      "224": [
+       20261116,
+       2000,
+       224
+      ],
+      "256": [
+       20261116,
+       2000,
+       256
+      ],
+      "512": [
+       20261116,
+       2000,
+       512
+      ],
+      "1024": [
+       20261116,
+       2000,
+       1024
+      ]
+     },
+     "topups": 0,
+     "finite": true
+    },
+    "13": {
+     "cells": 373,
+     "B": 2000,
+     "obs": "tau1",
+     "seeds": {
+      "64": [
+       20261116,
+       2000,
+       64
+      ],
+      "96": [
+       20261116,
+       2000,
+       96
+      ],
+      "128": [
+       20261116,
+       2000,
+       128
+      ],
+      "160": [
+       20261116,
+       2000,
+       160
+      ],
+      "192": [
+       20261116,
+       2000,
+       192
+      ],
+      "224": [
+       20261116,
+       2000,
+       224
+      ],
+      "256": [
+       20261116,
+       2000,
+       256
+      ],
+      "512": [
+       20261116,
+       2000,
+       512
+      ],
+      "1024": [
+       20261116,
+       2000,
+       1024
+      ]
+     },
+     "topups": 0,
+     "finite": true
+    },
+    "18": {
+     "cells": 399,
+     "B": 2000,
+     "obs": "tau1",
+     "seeds": {
+      "64": [
+       20261116,
+       2000,
+       64
+      ],
+      "96": [
+       20261116,
+       2000,
+       96
+      ],
+      "128": [
+       20261116,
+       2000,
+       128
+      ],
+      "160": [
+       20261116,
+       2000,
+       160
+      ],
+      "192": [
+       20261116,
+       2000,
+       192
+      ],
+      "224": [
+       20261116,
+       2000,
+       224
+      ],
+      "256": [
+       20261116,
+       2000,
+       256
+      ],
+      "512": [
+       20261116,
+       2000,
+       512
+      ],
+      "1024": [
+       20261116,
+       2000,
+       1024
+      ]
+     },
+     "topups": 0,
+     "finite": true
+    },
+    "23": {
+     "cells": 435,
+     "B": 2000,
+     "obs": "tau1",
+     "seeds": {
+      "64": [
+       20261116,
+       2000,
+       64
+      ],
+      "96": [
+       20261116,
+       2000,
+       96
+      ],
+      "128": [
+       20261116,
+       2000,
+       128
+      ],
+      "160": [
+       20261116,
+       2000,
+       160
+      ],
+      "192": [
+       20261116,
+       2000,
+       192
+      ],
+      "224": [
+       20261116,
+       2000,
+       224
+      ],
+      "256": [
+       20261116,
+       2000,
+       256
+      ],
+      "512": [
+       20261116,
+       2000,
+       512
+      ],
+      "1024": [
+       20261116,
+       2000,
+       1024
+      ]
+     },
+     "topups": 0,
+     "finite": true
+    },
+    "30": {
+     "cells": 449,
+     "B": 2000,
+     "obs": "tau1",
+     "seeds": {
+      "64": [
+       20261116,
+       2000,
+       64
+      ],
+      "96": [
+       20261116,
+       2000,
+       96
+      ],
+      "128": [
+       20261116,
+       2000,
+       128
+      ],
+      "160": [
+       20261116,
+       2000,
+       160
+      ],
+      "192": [
+       20261116,
+       2000,
+       192
+      ],
+      "224": [
+       20261116,
+       2000,
+       224
+      ],
+      "256": [
+       20261116,
+       2000,
+       256
+      ],
+      "512": [
+       20261116,
+       2000,
+       512
+      ],
+      "1024": [
+       20261116,
+       2000,
+       1024
+      ]
+     },
+     "topups": 0,
+     "finite": true
+    },
+    "49": {
+     "cells": 454,
+     "B": 2000,
+     "obs": "tau1",
+     "seeds": {
+      "64": [
+       20261116,
+       2000,
+       64
+      ],
+      "96": [
+       20261116,
+       2000,
+       96
+      ],
+      "128": [
+       20261116,
+       2000,
+       128
+      ],
+      "160": [
+       20261116,
+       2000,
+       160
+      ],
+      "192": [
+       20261116,
+       2000,
+       192
+      ],
+      "224": [
+       20261116,
+       2000,
+       224
+      ],
+      "256": [
+       20261116,
+       2000,
+       256
+      ],
+      "512": [
+       20261116,
+       2000,
+       512
+      ],
+      "1024": [
+       20261116,
+       2000,
+       1024
+      ]
+     },
+     "topups": 0,
+     "finite": true
+    }
+   }
+  },
+  "boot_pc_7angles.csv": {
+   "of": "analysis/fss (the n_max = 1024 fit with 2000 refits: fss.py fit --nmax 1024), reps[j, :, 0] (p_c)",
+   "of_sha256": "99c08a93788a7d809d1c7a99f6e041a94fda1f411c2220da86f85796d1190e12",
+   "rows": 2000,
+   "nan": {
+    "j00": 0,
+    "j10": 0,
+    "j13": 0,
+    "j18": 0,
+    "j23": 0,
+    "j30": 0,
+    "j49": 0
+   },
+   "equal_to_file": true
+  }
+ },
+ "csv_equal_to_source": {
+  "top_points": true,
+  "top_fit_lines": true,
+  "top_p_c": true,
+  "top_p_c_band": true,
+  "bottom_points": true,
+  "inset_lines": true,
+  "inset_p_c": true,
+  "inset_window": true,
+  "inset_ticks": true,
+  "titles": true,
+  "colors": true,
+  "x_equal_parts": true,
+  "y_fit_equal_parts": true,
+  "curves_equal_parts": true,
+  "collapse_equal_source": true,
+  "exp_F0": true,
+  "chi2_from_y_fit": true,
+  "params_equal_json": true,
+  "rows": true
+ },
+ "chi2_from_csv": {
+  "0": {
+   "csv": 193.09427706108454,
+   "fit": 193.0942770610799,
+   "rel_diff": 2.4e-14
+  },
+  "10": {
+   "csv": 299.9173655084382,
+   "fit": 299.91736550844104,
+   "rel_diff": 9.44e-15
+  },
+  "13": {
+   "csv": 361.3306980183612,
+   "fit": 361.3306980183544,
+   "rel_diff": 1.89e-14
+  },
+  "18": {
+   "csv": 303.42711971680257,
+   "fit": 303.42711971679796,
+   "rel_diff": 1.51e-14
+  },
+  "23": {
+   "csv": 425.1027717122705,
+   "fit": 425.1027717122649,
+   "rel_diff": 1.33e-14
+  },
+  "30": {
+   "csv": 349.47409546239146,
+   "fit": 349.4740954623803,
+   "rel_diff": 3.2e-14
+  },
+  "49": {
+   "csv": 382.6189998934177,
+   "fit": 382.61899989340856,
+   "rel_diff": 2.4e-14
+  }
+ },
+ "csv_rows": {
+  "j00": {
+   "figS8_j00.csv": 210,
+   "figS8_j00_curves.csv": 720,
+   "figS8_j00_fit.csv": 1
+  },
+  "j10": {
+   "figS8_j10.csv": 311,
+   "figS8_j10_curves.csv": 720,
+   "figS8_j10_fit.csv": 1
+  },
+  "j13": {
+   "figS8_j13.csv": 373,
+   "figS8_j13_curves.csv": 720,
+   "figS8_j13_fit.csv": 1
+  },
+  "j18": {
+   "figS8_j18.csv": 399,
+   "figS8_j18_curves.csv": 720,
+   "figS8_j18_fit.csv": 1
+  },
+  "j23": {
+   "figS8_j23.csv": 435,
+   "figS8_j23_curves.csv": 720,
+   "figS8_j23_fit.csv": 1
+  },
+  "j30": {
+   "figS8_j30.csv": 449,
+   "figS8_j30_curves.csv": 720,
+   "figS8_j30_fit.csv": 1
+  },
+  "j49": {
+   "figS8_j49.csv": 454,
+   "figS8_j49_curves.csv": 720,
+   "figS8_j49_fit.csv": 1
+  }
+ },
+ "params_vs_boot_file": {
+  "0": {
+   "max_rel_diff": 0.0,
+   "fit_row_equal": true
+  },
+  "10": {
+   "max_rel_diff": 0.0,
+   "fit_row_equal": true
+  },
+  "13": {
+   "max_rel_diff": 0.0,
+   "fit_row_equal": true
+  },
+  "18": {
+   "max_rel_diff": 0.0,
+   "fit_row_equal": true
+  },
+  "23": {
+   "max_rel_diff": 0.0,
+   "fit_row_equal": true
+  },
+  "30": {
+   "max_rel_diff": 0.0,
+   "fit_row_equal": true
+  },
+  "49": {
+   "max_rel_diff": 0.0,
+   "fit_row_equal": true
+  }
+ },
+ "sm_text": {
+  "S8.C, cells": {
+   "sm": "The final fit has 210 cells on the ring and 454 at $\\beta=1$.",
+   "package": "The final fit has 210 cells on the ring and 454 at $\\beta=1$.",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "S8.B, parameters": {
+   "sm": "17 at $K=8$ and $K_G=2$",
+   "package": "17 at $K=8$ and $K_G=2$",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "S9, ring": {
+   "sm": "p_c=0.1447(6),\\qquad \\nu=1.27(4),\\qquad z=0.99(8)\\qquad(\\beta=0)",
+   "package": "p_c=0.1447(6),\\qquad \\nu=1.27(4),\\qquad z=0.99(8)\\qquad(\\beta=0)",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "S9, ring omega and chi2": {
+   "sm": "with $\\omega=1.50$ (16--84\\%: 1.43--1.58); fixing $z=1$ costs $\\Delta\\chi^2=0.42$ ($\\chi^2=193.1$ on 193 degrees of freedom)",
+   "package": "with $\\omega=1.50$ (16--84\\%: 1.43--1.58); fixing $z=1$ costs $\\Delta\\chi^2=0.42$ ($\\chi^2=193.1$ on 193 degrees of freedom)",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "S9, beta = 1": {
+   "sm": "p_c=0.376(5),\\qquad \\nu=2.3(2),\\qquad z=0.22(6)\\qquad(\\beta=1)",
+   "package": "p_c=0.376(5),\\qquad \\nu=2.3(2),\\qquad z=0.22(6)\\qquad(\\beta=1)",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "S9, factor": {
+   "sm": "Rewiring raises $p_c$ by a factor 2.60",
+   "package": "Rewiring raises $p_c$ by a factor 2.60",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "S9, beta >= 0.16": {
+   "sm": "At every angle with $\\beta\\ge0.16$, $\\nu=2.24$--2.47, $z=0.184$--0.278, and $\\omega=0.273$--0.483; at $\\beta=1$, $\\omega=0.368$ (16--84\\%: 0.320--0.415).",
+   "package": "At every angle with $\\beta\\ge0.16$, $\\nu=2.24$--2.47, $z=0.184$--0.278, and $\\omega=0.273$--0.483; at $\\beta=1$, $\\omega=0.368$ (16--84\\%: 0.320--0.415).",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "S9, crossover": {
+   "sm": "from $\\theta_1$ ($\\beta=0.0010$) to $\\theta_{12}$ ($\\beta=0.141$), $z$ falls from 0.852 to 0.273 and $\\nu$ rises from 1.418 to 2.211",
+   "package": "from $\\theta_1$ ($\\beta=0.0010$) to $\\theta_{12}$ ($\\beta=0.141$), $z$ falls from 0.852 to 0.273 and $\\nu$ rises from 1.418 to 2.211",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "caption, sizes and angles": {
+   "sm": "fitted to $y=\\ln\\med\\,\\tau_1$ at $n=64$--1024 at the seven angles",
+   "package": "fitted to $y=\\ln\\med\\,\\tau_1$ at $n=64$--1024 at the seven angles",
+   "equal": true,
+   "in_supplement_tex": true
+  },
+  "caption, resamples": {
+   "sm": "one standard deviation of $y$ over 2000 graph resamples",
+   "package": "one standard deviation of $y$ over 2000 graph resamples",
+   "equal": true,
+   "in_supplement_tex": true
+  }
+ },
+ "table_S5_best_fit": {
+  "all_equal": true,
+  "rows": {
+   "0": {
+    "beta": true,
+    "p_c": {
+     "sm": "0.144736",
+     "fit": "0.144736",
+     "equal": true
+    },
+    "nu": {
+     "sm": "1.273",
+     "fit": "1.273",
+     "equal": true
+    },
+    "omega": {
+     "sm": "1.504",
+     "fit": "1.504",
+     "equal": true
+    },
+    "b": {
+     "sm": "-2.35",
+     "fit": "-2.35",
+     "equal": true
+    },
+    "z": {
+     "sm": "0.9946",
+     "fit": "0.9946",
+     "equal": true
+    }
+   },
+   "10": {
+    "beta": true,
+    "p_c": {
+     "sm": "0.2729",
+     "fit": "0.2729",
+     "equal": true
+    },
+    "nu": {
+     "sm": "2.339",
+     "fit": "2.339",
+     "equal": true
+    },
+    "omega": {
+     "sm": "0.463",
+     "fit": "0.463",
+     "equal": true
+    },
+    "b": {
+     "sm": "-0.81",
+     "fit": "-0.81",
+     "equal": true
+    },
+    "z": {
+     "sm": "0.286",
+     "fit": "0.286",
+     "equal": true
+    }
+   },
+   "13": {
+    "beta": true,
+    "p_c": {
+     "sm": "0.2999",
+     "fit": "0.2999",
+     "equal": true
+    },
+    "nu": {
+     "sm": "2.297",
+     "fit": "2.297",
+     "equal": true
+    },
+    "omega": {
+     "sm": "0.368",
+     "fit": "0.368",
+     "equal": true
+    },
+    "b": {
+     "sm": "-1.14",
+     "fit": "-1.14",
+     "equal": true
+    },
+    "z": {
+     "sm": "0.236",
+     "fit": "0.236",
+     "equal": true
+    }
+   },
+   "18": {
+    "beta": true,
+    "p_c": {
+     "sm": "0.3330",
+     "fit": "0.3330",
+     "equal": true
+    },
+    "nu": {
+     "sm": "2.317",
+     "fit": "2.317",
+     "equal": true
+    },
+    "omega": {
+     "sm": "0.452",
+     "fit": "0.452",
+     "equal": true
+    },
+    "b": {
+     "sm": "-1.00",
+     "fit": "-1.00",
+     "equal": true
+    },
+    "z": {
+     "sm": "0.270",
+     "fit": "0.270",
+     "equal": true
+    }
+   },
+   "23": {
+    "beta": true,
+    "p_c": {
+     "sm": "0.3534",
+     "fit": "0.3534",
+     "equal": true
+    },
+    "nu": {
+     "sm": "2.318",
+     "fit": "2.318",
+     "equal": true
+    },
+    "omega": {
+     "sm": "0.483",
+     "fit": "0.483",
+     "equal": true
+    },
+    "b": {
+     "sm": "-1.01",
+     "fit": "-1.01",
+     "equal": true
+    },
+    "z": {
+     "sm": "0.2782",
+     "fit": "0.2782",
+     "equal": true
+    }
+   },
+   "30": {
+    "beta": true,
+    "p_c": {
+     "sm": "0.3707",
+     "fit": "0.3707",
+     "equal": true
+    },
+    "nu": {
+     "sm": "2.329",
+     "fit": "2.329",
+     "equal": true
+    },
+    "omega": {
+     "sm": "0.360",
+     "fit": "0.360",
+     "equal": true
+    },
+    "b": {
+     "sm": "-1.19",
+     "fit": "-1.19",
+     "equal": true
+    },
+    "z": {
+     "sm": "0.207",
+     "fit": "0.207",
+     "equal": true
+    }
+   },
+   "49": {
+    "beta": true,
+    "p_c": {
+     "sm": "0.3759",
+     "fit": "0.3759",
+     "equal": true
+    },
+    "nu": {
+     "sm": "2.316",
+     "fit": "2.316",
+     "equal": true
+    },
+    "omega": {
+     "sm": "0.368",
+     "fit": "0.368",
+     "equal": true
+    },
+    "b": {
+     "sm": "-1.28",
+     "fit": "-1.28",
+     "equal": true
+    },
+    "z": {
+     "sm": "0.220",
+     "fit": "0.220",
+     "equal": true
+    }
+   }
+  }
+ },
+ "error_bars_vs_points": {
+  "top": {
+   "bars": 2631,
+   "longest_half_over_marker_radius": 0.602,
+   "beyond_the_marker": 0
+  },
+  "bottom": {
+   "bars": 2631,
+   "longest_half_over_marker_radius": 0.817,
+   "beyond_the_marker": 0
+  }
+ },
+ "numbers": {
+  "omega_16_84_ring": [
+   1.4302,
+   1.58
+  ],
+  "omega_16_84_beta1": [
+   0.3202,
+   0.4149
+  ],
+  "p_c_ratio_beta1_over_ring": 2.5969,
+  "beta_ge_0.16": {
+   "angles": [
+    13,
+    49
+   ],
+   "nu": [
+    2.2389,
+    2.4725
+   ],
+   "z": [
+    0.1841,
+    0.2782
+   ],
+   "omega": [
+    0.2732,
+    0.4827
+   ]
+  },
+  "fit_per_angle": {
+   "0": {
+    "p_c": 0.1447358698493558,
+    "nu": 1.2725927887978383,
+    "z": 0.9946408655366421,
+    "omega": 1.5038193186896889,
+    "b": -2.352863345240242,
+    "chi2": 193.0942770610799,
+    "dof": 193,
+    "cells": 210
+   },
+   "10": {
+    "p_c": 0.272864206209538,
+    "nu": 2.339144482133725,
+    "z": 0.28597747368978005,
+    "omega": 0.4626476162831337,
+    "b": -0.8102555664525053,
+    "chi2": 299.91736550844104,
+    "dof": 294,
+    "cells": 311
+   },
+   "13": {
+    "p_c": 0.2998897349263636,
+    "nu": 2.2966819169412176,
+    "z": 0.2359371450500906,
+    "omega": 0.3678114972069227,
+    "b": -1.1374516137744397,
+    "chi2": 361.3306980183544,
+    "dof": 356,
+    "cells": 373
+   },
+   "18": {
+    "p_c": 0.33300728591877876,
+    "nu": 2.317136299710804,
+    "z": 0.2696778114838373,
+    "omega": 0.452259462606744,
+    "b": -0.9981563047252812,
+    "chi2": 303.42711971679796,
+    "dof": 382,
+    "cells": 399
+   },
+   "23": {
+    "p_c": 0.3533511509984664,
+    "nu": 2.317966865970585,
+    "z": 0.27816062015956144,
+    "omega": 0.4827407046374937,
+    "b": -1.0121447165934099,
+    "chi2": 425.1027717122649,
+    "dof": 418,
+    "cells": 435
+   },
+   "30": {
+    "p_c": 0.3706750366441325,
+    "nu": 2.3285836721238082,
+    "z": 0.20693305237455004,
+    "omega": 0.35966172326853885,
+    "b": -1.1874638052045072,
+    "chi2": 349.4740954623803,
+    "dof": 432,
+    "cells": 449
+   },
+   "49": {
+    "p_c": 0.3758702047779662,
+    "nu": 2.3162125478772215,
+    "z": 0.21965239955588792,
+    "omega": 0.3678704815646003,
+    "b": -1.2843246650661906,
+    "chi2": 382.61899989340856,
+    "dof": 437,
+    "cells": 454
+   }
+  },
+  "p_c_16_84": {
+   "0": [
+    0.14466102555702232,
+    0.14481070847376198
+   ],
+   "10": [
+    0.27163370132723597,
+    0.2750307380275099
+   ],
+   "13": [
+    0.29876062531799724,
+    0.30136942221554275
+   ],
+   "18": [
+    0.3317782703629664,
+    0.33474828617147717
+   ],
+   "23": [
+    0.35212764189496354,
+    0.35477947348222144
+   ],
+   "30": [
+    0.36923150553121165,
+    0.3723684456089948
+   ],
+   "49": [
+    0.3744407697827874,
+    0.3776458372454571
+   ]
+  },
+  "sm_figure_in_at_300_dpi": [
+   6.78,
+   2.75
+  ]
+ },
+ "engines": [
+  {
+   "run": "n1024 (simulations/purification-transition/n1024.json)",
+   "engine": "4312462f790cf872",
+   "sparsegf2": "3.0.0.dev12",
+   "kernel": "6c12761cb0c7819e",
+   "sources": "25b96279a0529540",
+   "commit": "c2d5fd4",
+   "python": "3.14.2",
+   "sizes": [
+    1024
+   ],
+   "conditions": 183,
+   "segments": 366
+  },
+  {
+   "run": "theta50 (simulations/purification-transition/theta50.json)",
+   "engine": "905e80a202852361",
+   "sparsegf2": "3.0.0.dev12",
+   "kernel": "d90a4e6caa8a005b",
+   "sources": "385ae2bc0e1c1fc9",
+   "commit": "f8021aa",
+   "python": "3.14.2",
+   "sizes": [
+    64,
+    96,
+    128,
+    160,
+    192,
+    224,
+    256
+   ],
+   "conditions": 12517,
+   "segments": 37551
+  },
+  {
+   "run": "theta50-n512 (simulations/purification-transition/theta50-n512.json)",
+   "engine": "4312462f790cf872",
+   "sparsegf2": "3.0.0.dev12",
+   "kernel": "6c12761cb0c7819e",
+   "sources": "25b96279a0529540",
+   "commit": "c2d5fd4",
+   "python": "3.14.2",
+   "sizes": [
+    512
+   ],
+   "conditions": 255,
+   "segments": 510
+  }
+ ],
+ "runs": {
+  "conditions": {
+   "n1024": 183,
+   "theta50": 12517,
+   "theta50-n512": 255
+  },
+  "missing": [],
+  "graphs_0_to_999_each_once": true,
+  "one_circuit_per_graph": true,
+  "identity": [
+   {
+    "circuit": {
+     "periodic": true,
+     "picture": "purification",
+     "random_orientation": false,
+     "schedule": "random_edges",
+     "stop_at_purification": true
+    },
+    "gates_per_layer_n_over_2": true,
+    "k": 4,
+    "law": "ws-range2-vertex-major/2",
+    "seeds": {
+     "circuit": 2026102029,
+     "graph": 2026102017,
+     "measurement": 2026102039
+    }
+   }
+  ],
+  "pools_n_le_256": {
+   "0": {
+    "64": [
+     0,
+     6
+    ],
+    "96": [
+     0,
+     5
+    ],
+    "128": [
+     0,
+     4
+    ],
+    "160": [
+     0,
+     4
+    ],
+    "192": [
+     0,
+     3
+    ],
+    "224": [
+     0,
+     3
+    ],
+    "256": [
+     0,
+     3
+    ]
+   },
+   "10": {
+    "64": [
+     4,
+     16
+    ],
+    "96": [
+     5,
+     15
+    ],
+    "128": [
+     6,
+     14
+    ],
+    "160": [
+     6,
+     14
+    ],
+    "192": [
+     7,
+     13
+    ],
+    "224": [
+     7,
+     13
+    ],
+    "256": [
+     7,
+     13
+    ]
+   },
+   "13": {
+    "64": [
+     7,
+     19
+    ],
+    "96": [
+     8,
+     18
+    ],
+    "128": [
+     9,
+     17
+    ],
+    "160": [
+     9,
+     17
+    ],
+    "192": [
+     9,
+     16
+    ],
+    "224": [
+     10,
+     16
+    ],
+    "256": [
+     10,
+     16
+    ]
+   },
+   "18": {
+    "64": [
+     12,
+     24
+    ],
+    "96": [
+     13,
+     23
+    ],
+    "128": [
+     14,
+     22
+    ],
+    "160": [
+     14,
+     22
+    ],
+    "192": [
+     15,
+     21
+    ],
+    "224": [
+     15,
+     21
+    ],
+    "256": [
+     15,
+     21
+    ]
+   },
+   "23": {
+    "64": [
+     17,
+     29
+    ],
+    "96": [
+     18,
+     28
+    ],
+    "128": [
+     19,
+     27
+    ],
+    "160": [
+     19,
+     27
+    ],
+    "192": [
+     20,
+     26
+    ],
+    "224": [
+     20,
+     26
+    ],
+    "256": [
+     20,
+     26
+    ]
+   },
+   "30": {
+    "64": [
+     24,
+     36
+    ],
+    "96": [
+     25,
+     35
+    ],
+    "128": [
+     26,
+     34
+    ],
+    "160": [
+     26,
+     34
+    ],
+    "192": [
+     27,
+     34
+    ],
+    "224": [
+     27,
+     33
+    ],
+    "256": [
+     27,
+     33
+    ]
+   },
+   "49": {
+    "64": [
+     43,
+     49
+    ],
+    "96": [
+     45,
+     49
+    ],
+    "128": [
+     45,
+     49
+    ],
+    "160": [
+     45,
+     49
+    ],
+    "192": [
+     46,
+     49
+    ],
+    "224": [
+     45,
+     49
+    ],
+    "256": [
+     46,
+     49
+    ]
+   }
+  }
+ },
+ "pixels_vs_sm_figure": {
+  "sm_figure": "the SM's Fig. S8, its PNG as built for the Supplemental Material (the figure: paper_figures/figS8.pdf)",
+  "same_shape": true,
+  "shape": [
+   825,
+   2034
+  ],
+  "differ": 0,
+  "pixels": 1678050
+ },
+ "rerun_byte_identical": true,
+ "sha256": {
+  "figS8.pdf": "dfd80033b0d4794c57484198775ebf983bf48c2d028353f60e9bc16c3cdec600",
+  "figS8.svg": "50151d1050c98cdc04ab74d01d28f3e5a4b74649f01cf396d8fd7e6f77ea3c39",
+  "figS8.png": "c602e2a06b1cd3563eadc586dfc756cd04fdb48db89f6e2990e3406c6477204c",
+  "j00/figS8_j00.pdf": "a88a643cf69a42787f9c27929c03de87f9ac8e5f49bb8ef2cd96a1070fbf6fa7",
+  "j00/figS8_j00.svg": "9dbd353d1cdc53642907b88869a10e4798b63098fccc347ad178fd568636db35",
+  "j00/figS8_j00.png": "1154aaf5b436f8beb3ed5fe9369baf0fab1db49a7f0a41da69b945a6f6e7556b",
+  "j10/figS8_j10.pdf": "4b5d4ce1ae5687469789063f7c11af5c2b6e398157961dea15acbf921cab9ac2",
+  "j10/figS8_j10.svg": "3c4327da748fb8b337c6e72b7ee702fdacb54f1b95e27a95ab1b8b6e8f1b0a9a",
+  "j10/figS8_j10.png": "ff54dc9ae8e0e3059cdf8189fb0ddc9ec9cfede6f4090d155100dbbed8dd7031",
+  "j13/figS8_j13.pdf": "b34026d5ea0818d6a99793deabd00a2dd4ee95a4e0790eb38736d319deb48f61",
+  "j13/figS8_j13.svg": "f26388f9895ea032cb435167dbbba2811015c3fb7938b0c4de43d8e29fa69910",
+  "j13/figS8_j13.png": "4b489e38dacff6afad0b7ad15e1ac987a0aaedd8ff51255e6a06edc0c863338e",
+  "j18/figS8_j18.pdf": "db893c8e5fb4ba33322a33dc2d2517cdf803bca212095b5bc02ca02c25ff678a",
+  "j18/figS8_j18.svg": "0fc83de72c7ddf07e7b570ab1799c2085ed9a7901eaeeb1fe63e0dd25ac3bdae",
+  "j18/figS8_j18.png": "8baaf57c9752bd7bdd9d8c2040b3d5010fe96366dd8c5b3842dfb1455dd21b46",
+  "j23/figS8_j23.pdf": "7770b047dc5c19bf7d22ae5a034d554f18d11ca30e60d1cfeec0a1f324fcb200",
+  "j23/figS8_j23.svg": "2b52c56af8fc55f43357ec25c90dfb38ea2c3f3f7c9286d68af77e47e7f3e97e",
+  "j23/figS8_j23.png": "d3b7059ff26aeb4aebe9221e8c364f7d1f8c2a5a57fa8b08d512be90b71f8e36",
+  "j30/figS8_j30.pdf": "8711e08e28e34bc23f71113943da2b9f912d20a54d66e104d2b5aca479b36881",
+  "j30/figS8_j30.svg": "dc7e855b50b70e3491975ea977bcc79b8a7c0d9b4abff6a197bf04f6b54e9059",
+  "j30/figS8_j30.png": "8ff8af26b75c6994fc25a5baa773792cc39a693b71928142137cf0beb28c24c6",
+  "j49/figS8_j49.pdf": "b0690f4a4932d8b19c627393901fccdd3cb29c363c5ffed82a4faa0278ce2df2",
+  "j49/figS8_j49.svg": "623827cb2fb704016316ec3f278680bb298671ae7d348e41af42a1d40fc6da53",
+  "j49/figS8_j49.png": "afc139340aea90ee72e55fdecd35f6d78ccedc110e5503814071d055c5718fb3"
+ }
+}

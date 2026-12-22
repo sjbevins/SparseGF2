@@ -1,0 +1,14 @@
+# written by `python reproduce.py figures` (the paper's own figures are in paper_figures/)
+figures/**/*.pdf
+figures/**/*.png
+figures/**/*.svg
+__pycache__/
+# an input, not a render: the can artwork Fig. 2(b) places
+!figures/fig2/b/soupcans.pdf
+# written by `sparsegf2 study run` (the configs in simulations/ write their trajectories here)
+simulations/data/
+# written by the analysis scripts (analysis/<figure>/make_*.py)
+analysis/*/out/
+# written by `python reproduce.py` (receipts, manifest, custom demo outputs)
+replicated/
+.ruff_cache/

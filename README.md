@@ -28,6 +28,12 @@ There are three ways in, from interactive to industrial:
 and points to the step-by-step guides; [Why SparseGF2](#why-sparsegf2) shows
 what it is for, with measurements.
 
+> **Reproducing Paper 1 (`arXiv:2611.31224`):** Every figure, dataset config, canonical digest, interactive visual
+> guide, and custom-geometry recipe for *"Small-world networks yield tunable quantum codes at short circuit depth"*
+> (Bevins & Bentsen) lives in [`papers/SmallWorldMIPT/`](papers/SmallWorldMIPT/). Open
+> [`papers/SmallWorldMIPT/index.html`](papers/SmallWorldMIPT/index.html) or run
+> `python papers/SmallWorldMIPT/reproduce.py serve`.
+
 > **Status:** `3.0.0.dev12`, in development toward 3.0. This is the only
 > maintained version. The old v2 package is deprecated and no longer in this
 > tree: it is preserved at the tag [`v2.0.0`](https://github.com/sjbevins/SparseGF2/tree/v2.0.0)

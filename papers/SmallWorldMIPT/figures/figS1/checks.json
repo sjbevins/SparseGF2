@@ -1,0 +1,46 @@
+{
+ "data_equal_to_source": true,
+ "data2_equal_to_source": true,
+ "redrawn_graphs": {
+  "checked": 1350,
+  "differ": 0
+ },
+ "data_steps": "recorded 2026-11-19 (unchanged data; rerun with no flag to recompute)",
+ "graphlaw_verbatim": true,
+ "panel_csvs_equal_to_sm_figure_data": true,
+ "pixels_vs_sm_figure": {
+  "same_shape": true,
+  "differ": 0,
+  "pixels": 1688794
+ },
+ "rerun_byte_identical": true,
+ "sha256": {
+  "figS1.pdf": "49e00cd81c5f518a41dbd850c676336f617cf6491801b8cd9f3bb90418cd4479",
+  "figS1.svg": "cd77b464d12526e9367718dc6065a572858a88dbe78d4148e96340487b4ba16f",
+  "figS1.png": "43e48512bd2c1fed5811eb40ec204b82230d1404ec3e586335b3947330faae19",
+  "a\\figS1a.pdf": "7cf6a922a4d6479de066f5d980ee1f54e4eaf729e9d633ac6c5e3f579f689c9d",
+  "a\\figS1a.svg": "24e98c566507a000b7b2a2f4742ae4ecf5eb6dd108ed40aa2dcccd22651b01fc",
+  "a\\figS1a.png": "5274eb4d5b939d84effce94b33a049c9cdff551dc2376475b9900f480ad94dac",
+  "b\\figS1b.pdf": "615bace7cb4e73faf132640623dc4cb07124029327af6518070d799c0623c16b",
+  "b\\figS1b.svg": "06bf5b02ceb67d7303c1d873c9c9769726bfa44905fdbafc8abe818e46d10ea4",
+  "b\\figS1b.png": "bf41216de3dd86031f2cabe6eb0d3bca6227a8657c3cab528768acfb5e7d0158",
+  "c\\figS1c.pdf": "c39acfa35df16574548b1b6b431a01da6adb6a47ab6f5164651f9859eb62eeab",
+  "c\\figS1c.svg": "51324d5dca294ea3c30d6b06a99a7b741b464532557e65dc88de7120a1ffd33c",
+  "c\\figS1c.png": "c23bf807253cccaed0f69b133ae2f7c01fecf7c76171ff38c1d7230b2bf24167",
+  "d\\figS1d.pdf": "01f921bfd1a1197aa1d9489f7f958e856991340641889dc1ad6cf3c7a6ff16ac",
+  "d\\figS1d.svg": "90b0df81d3d6c31d4dd16c2256f5456de4b1058a69a5a513ca710f7935017f41",
+  "d\\figS1d.png": "7c50998d6724bfd570ec6c4dccfd525901a4be1131865fa38fe9ae00b294168d",
+  "e\\figS1e.pdf": "5b093f583b05c2346baa3a1bfb2d89fee6e762b1c0683238f0fc970ac1d60b87",
+  "e\\figS1e.svg": "d2c9bb20462996ac826a653295419d6d8f351a3fb39601ba9891813ae2eb9693",
+  "e\\figS1e.png": "ad1757e507841b9eca959d0f95672631896d444b5a06836aed5849dc768e4c90",
+  "f\\figS1f.pdf": "a1fbac6c336d596ea86122de7bd308b0464a0a4ee1b8b83add4c159e5a0358a9",
+  "f\\figS1f.svg": "62e612448ac2117257951fbd065707b8665c474fba9cfc3d8d282d7fd3db68b2",
+  "f\\figS1f.png": "96fac8d3e98ae6900f498a4cd733a03e485a834b6b086273af0852370aba8951",
+  "g\\figS1g.pdf": "cf488367ac77560ce184e826b030438004c5d37a4910984d1c04ea27220f661c",
+  "g\\figS1g.svg": "bcf6f25029bc776b7b5a5e1ca25dee191948a45a7cf95db1e16fddb9641c3809",
+  "g\\figS1g.png": "97ce84fb14d903c4bbfc221d51d30b4da0a670162c33ac27713d9c33718eafc2",
+  "h\\figS1h.pdf": "94455697fa3bb6be1b4b34eeaeb75cb9c717d9c3d35d398d7c271c21542c40ad",
+  "h\\figS1h.svg": "d34ffa031f24e97b6f681e2a7d9bc832d24040049a67afefa167781700fb4201",
+  "h\\figS1h.png": "95dcdb22181cde99188ec3bece93645d359399ddb59bf784201dc9ec7f2180e2"
+ }
+}
