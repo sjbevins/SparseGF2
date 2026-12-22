@@ -335,9 +335,32 @@ pre code {
   color: var(--heading);
   background: var(--sidebar-bg);
   border-left: 2px solid var(--border-strong);
-  padding: 8px 14px;
-  margin: 12px 0;
+  padding: 10px 16px;
+  margin: 14px 0;
   max-width: 72ch;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.eq-block .katex-display {
+  margin: 0;
+  text-align: left;
+}
+
+.katex {
+  font-size: 1.04em;
+}
+
+.stat-strip .katex {
+  font-size: 0.96em;
+}
+
+.fig-controls .katex, .param-row .katex, .plot-frame-head .katex {
+  font-size: 0.98em;
+}
+
+.slider-val .katex, .tooltip-readout .katex {
+  font-size: 0.97em;
 }
 
 /* Interactive editorial figures */
@@ -680,15 +703,6 @@ pre code {
 .copy-btn:hover {
   color: var(--heading);
   border-color: #9ca3af;
-}
-
-.shell-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 6px 0 12px;
 }
 
 /* Tables */
@@ -1066,8 +1080,23 @@ details[open] summary {
   .article-header h1 {
     font-size: 1.55rem;
   }
-  .plot-pair {
+  .plot-pair,
+  .plot-pair-3 {
     grid-template-columns: 1fr;
+  }
+  .stat-chip {
+    white-space: normal;
+  }
+  .stat-chip + .stat-chip::before {
+    margin-right: 6px;
+  }
+  .slider-val {
+    white-space: normal;
+  }
+  .search-input {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
   }
   .fig-index-row {
     grid-template-columns: 1fr;
@@ -1084,5 +1113,6 @@ details[open] summary {
   }
   .inline-toggle {
     flex-wrap: wrap;
+    max-width: 100%;
   }
 }

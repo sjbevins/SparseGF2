@@ -5,7 +5,18 @@
   const CAT = window.SWMIPT_CATALOG;
   const MAN = window.SWMIPT_REPLICATION_MANIFEST || null;
 
-  let currentShell = "ps";
+  window.SWMIPT_RENDER_MATH = function (root) {
+    if (!root || typeof window.renderMathInElement !== "function") return;
+    window.renderMathInElement(root, {
+      delimiters: [
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false },
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+      throwOnError: false,
+    });
+  };
+
   let currentGroup = "all";
   let currentFilteredIds = [];
   let currentLightboxIdx = -1;
@@ -20,28 +31,18 @@
   };
 
   const COMMANDS = {
-    ps: {
-      install: `# From the root of your SparseGF2 checkout (.venv activated):\npython -m pip install -e ".[test]"          # installs SparseGF2 + stim, pytest, networkx\ncd papers\\SmallWorldMIPT\npython -m pip install -r requirements.txt   # pinned numpy, matplotlib, scipy, pymupdf`,
-      level1: `python reproduce.py check`,
-      level2Fast: `python reproduce.py check-data iid-erasure prefix-iar rate-distance astar-large --parallel 4`,
-      level2All: `python reproduce.py check-data --parallel 6`,
-      level3: `python reproduce.py analysis figS5 --data path\\to\\datasets\npython reproduce.py analysis fig3 --data path\\to\\datasets`,
-      custom: `python reproduce.py custom-demo`,
-    },
-    bash: {
-      install: `# From the root of your SparseGF2 checkout (venv activated):\npython -m pip install -e ".[test]"          # installs SparseGF2 + stim, pytest, networkx\ncd papers/SmallWorldMIPT\npython -m pip install -r requirements.txt   # pinned numpy, matplotlib, scipy, pymupdf`,
-      level1: `python reproduce.py check`,
-      level2Fast: `python reproduce.py check-data iid-erasure prefix-iar rate-distance astar-large --parallel 4`,
-      level2All: `python reproduce.py check-data --parallel 6`,
-      level3: `python reproduce.py analysis figS5 --data /path/to/datasets\npython reproduce.py analysis fig3 --data /path/to/datasets`,
-      custom: `python reproduce.py custom-demo`,
-    },
+    install: `# From the root of your SparseGF2 checkout (virtual environment activated):\npython -m pip install -e ".[test]"          # installs SparseGF2 + stim, pytest, networkx\ncd papers/SmallWorldMIPT\npython -m pip install -r requirements.txt   # pinned numpy, matplotlib, scipy, pymupdf`,
+    level1: `python reproduce.py check`,
+    level2Fast: `python reproduce.py check-data iid-erasure prefix-iar rate-distance astar-large --parallel 4`,
+    level2All: `python reproduce.py check-data --parallel 6`,
+    level3: `python reproduce.py analysis figS5 --data path/to/datasets\npython reproduce.py analysis fig3 --data path/to/datasets`,
+    custom: `python reproduce.py custom-demo`,
   };
 
   const RECIPES = {
     brickwork: {
       title: "1D Nearest-Neighbor Brickwork",
-      desc: "Even/odd alternating bonds on a periodic ring (or open chain with graphs.path). This is the standard local monitored circuit.",
+      desc: "Even/odd alternating bonds on a periodic ring (or open chain with <code>graphs.path</code>). This is the standard local monitored circuit.",
       code: `from sparsegf2 import graphs, mipt
 
 n = 32
@@ -67,7 +68,7 @@ print("alive fraction:", (k > 0).mean(), "mean k/n | k>0:", k[k > 0].mean() / n)
     },
     alltoall: {
       title: "All-to-All & Power-Law Long-Range",
-      desc: "Uniformly sample n/2 pairs from graphs.complete(n), or weight each pair by r^(-α) using graphs.power_law_weights.",
+      desc: "Uniformly sample \\(n/2\\) pairs from <code>graphs.complete(n)</code>, or weight each pair by \\(r^{-\\alpha}\\) using <code>graphs.power_law_weights</code>.",
       code: `from sparsegf2 import graphs, mipt
 
 n = 32
@@ -101,7 +102,7 @@ print("power-law mean k:", long_range.run(trajectories=64, seed=1).values["code_
     },
     builtin: {
       title: "2D Torus, Newman-Watts, & Random Regular Expanders",
-      desc: "Swap in any built-in graph family from sparsegf2.graphs and inspect its spectral gap λ₂ before simulating.",
+      desc: "Swap in any built-in graph family from <code>sparsegf2.graphs</code> and inspect its spectral gap \\(\\lambda_2\\) before simulating.",
       code: `from sparsegf2 import graphs, mipt
 
 n = 36
@@ -197,16 +198,14 @@ print("mean k:", res.values["code_dimension"][:, -1].mean())`,
       .replace(/χ²/g, "chi2");
   }
 
-  function updateShellCommands() {
-    const set = COMMANDS[currentShell];
+  function populateCommands() {
     document.querySelectorAll("[data-cmd]").forEach((pre) => {
       const key = pre.dataset.cmd;
-      if (set[key]) {
+      if (COMMANDS[key]) {
         const code = pre.querySelector("code");
-        if (code) code.textContent = set[key];
+        if (code) code.textContent = COMMANDS[key];
       }
     });
-    document.querySelectorAll("[data-shell]").forEach((b) => b.classList.toggle("active", b.dataset.shell === currentShell));
   }
 
   function renderDatasetsTable() {
@@ -265,6 +264,7 @@ print("mean k:", res.values["code_dimension"][:, -1].mean())`,
     if (prevBtn) prevBtn.addEventListener("click", () => showLightboxAt(currentLightboxIdx - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => showLightboxAt(currentLightboxIdx + 1));
     modal.classList.add("open");
+    window.SWMIPT_RENDER_MATH(modal);
   }
 
   function renderGallery() {
@@ -353,6 +353,7 @@ print("mean k:", res.values["code_dimension"][:, -1].mean())`,
     grid.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", () => copyText(btn.dataset.copy, btn));
     });
+    window.SWMIPT_RENDER_MATH(grid);
   }
 
   function renderVerificationLog() {
@@ -436,7 +437,7 @@ print("mean k:", res.values["code_dimension"][:, -1].mean())`,
         </p>
         <img class="demo-img" src="replicated/custom_geometries/geometry_comparison.png" alt="Custom geometry comparison">
         <div class="table-wrap"><table>
-          <thead><tr><th>Geometry</th><th>Schedule</th><th>&lambda;<sub>2</sub></th><th>Path</th><th>q+</th><th>k/n</th><th>&ell;/n</th><th>P<sub>f</sub>(e)</th></tr></thead>
+          <thead><tr><th>Geometry</th><th>Schedule</th><th>\\(\\lambda_2\\)</th><th>Path</th><th>\\(q_+\\)</th><th>\\(k/n\\)</th><th>\\(\\ell/n\\)</th><th>\\(P_f(e)\\)</th></tr></thead>
           <tbody>${dRows}</tbody>
         </table></div>`;
     }
@@ -470,6 +471,7 @@ print("mean k:", res.values["code_dimension"][:, -1].mean())`,
         <tbody>${simRows}</tbody>
       </table></div>
       ${demoHtml}`;
+    window.SWMIPT_RENDER_MATH(container);
   }
 
   function renderRecipe(key) {
@@ -480,7 +482,10 @@ print("mean k:", res.values["code_dimension"][:, -1].mean())`,
     const desc = document.getElementById("recipe-desc");
     const code = document.getElementById("recipe-code");
     if (title) title.textContent = r.title;
-    if (desc) desc.textContent = r.desc;
+    if (desc) {
+      desc.innerHTML = r.desc;
+      window.SWMIPT_RENDER_MATH(desc);
+    }
     if (code) code.textContent = r.code;
   }
 
@@ -533,13 +538,7 @@ print("mean k:", res.values["code_dimension"][:, -1].mean())`,
   function init() {
     if (!CAT) return;
 
-    document.querySelectorAll("[data-shell]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentShell = btn.dataset.shell;
-        updateShellCommands();
-      });
-    });
-    updateShellCommands();
+    populateCommands();
 
     document.querySelectorAll(".cmd-wrap").forEach((wrap) => {
       const btn = wrap.querySelector(".copy-btn");
@@ -587,6 +586,7 @@ print("mean k:", res.values["code_dimension"][:, -1].mean())`,
     if (window.SWMIPT_INIT_LABS) {
       window.SWMIPT_INIT_LABS(CAT.labs);
     }
+    window.SWMIPT_RENDER_MATH(document.body);
   }
 
   if (document.readyState === "loading") {

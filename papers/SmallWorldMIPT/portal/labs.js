@@ -7,7 +7,6 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   const INK = "#1c1c1c";
   const FONT_SERIF = 'Georgia, "Times New Roman", Cambria, serif';
-  const FONT_SANS = 'system-ui, -apple-system, "Segoe UI", sans-serif';
 
   // Exact paper palette
   const BETA0 = "#2079e0";
@@ -122,6 +121,14 @@
     while (node.firstChild) node.removeChild(node.firstChild);
   }
 
+  function setMathHtml(node, html) {
+    if (!node) return;
+    node.innerHTML = html;
+    if (typeof window.SWMIPT_RENDER_MATH === "function") {
+      window.SWMIPT_RENDER_MATH(node);
+    }
+  }
+
   function svgText(parent, x, y, text, opts) {
     const t = el(
       "text",
@@ -132,18 +139,46 @@
     return t;
   }
 
-  function supNum(exp) {
-    const map = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
-    return String(exp).split("").map((c) => map[c] || c).join("");
+  // Structured math tspan renderer: tokens = [[text, style], ...]
+  // style: "r" upright, "i" italic, "sub" upright sub, "isub" italic sub, "sup" upright sup, "isup" italic sup
+  function svgMath(parent, x, y, tokens, opts) {
+    const o = Object.assign({ "font-family": FONT_SERIF, "font-size": 10.2, fill: INK }, opts || {});
+    const baseSize = Number(o["font-size"]) || 10.2;
+    const t = el("text", Object.assign({ x, y }, o), parent);
+    let curShift = 0;
+    const shiftOf = (style) => {
+      if (style === "sub" || style === "isub") return baseSize * 0.24;
+      if (style === "sup" || style === "isup") return -baseSize * 0.36;
+      return 0;
+    };
+    for (const [txt, styleRaw] of tokens) {
+      const style = styleRaw || "r";
+      const nextShift = shiftOf(style);
+      const dy = nextShift - curShift;
+      curShift = nextShift;
+      const attrs = {};
+      if (Math.abs(dy) > 1e-3) attrs.dy = dy.toFixed(2);
+      if (style === "sub" || style === "isub" || style === "sup" || style === "isup") {
+        attrs["font-size"] = (baseSize * 0.72).toFixed(2);
+      }
+      if (style === "i" || style === "isub" || style === "isup") {
+        attrs["font-style"] = "italic";
+      } else {
+        attrs["font-style"] = "normal";
+      }
+      const sp = el("tspan", attrs, t);
+      sp.textContent = txt;
+    }
+    return t;
   }
 
-  function fmtSci(v) {
-    if (!Number.isFinite(v)) return "—";
+  function fmtSciLatex(v) {
+    if (!Number.isFinite(v)) return "\\text{---}";
     if (v === 0) return "0";
     const exp = Math.floor(Math.log10(Math.abs(v)));
     const mant = v / Math.pow(10, exp);
     if (exp >= -2 && exp <= 1) return v.toPrecision(3);
-    return `${mant.toFixed(2)}×10${supNum(exp)}`;
+    return `${mant.toFixed(2)} \\times 10^{${exp}}`;
   }
 
   function addClip(svg, id, pad, pw, ph) {
@@ -197,7 +232,13 @@
         if (tk.pos < pad.l - 0.5 || tk.pos > pad.l + pw + 0.5) continue;
         drawTick(svg, tk.pos, pad.t + ph, "b", tk.minor ? minLen : len);
         if (o.topTicks !== false) drawTick(svg, tk.pos, pad.t, "t", tk.minor ? minLen : len);
-        if (tk.label !== undefined) {
+        if (tk.tokens) {
+          svgMath(svg, tk.pos, pad.t + ph + 13, tk.tokens, {
+            "text-anchor": tk.anchor || "middle",
+            "font-size": 9.3,
+            fill: tk.color || INK,
+          });
+        } else if (tk.label !== undefined) {
           svgText(svg, tk.pos, pad.t + ph + 13, tk.label, {
             "text-anchor": tk.anchor || "middle",
             "font-size": 9.3,
@@ -211,7 +252,13 @@
         if (tk.pos < pad.t - 0.5 || tk.pos > pad.t + ph + 0.5) continue;
         drawTick(svg, pad.l, tk.pos, "l", tk.minor ? minLen : len, o.leftColor);
         if (o.rightTicks !== false) drawTick(svg, pad.l + pw, tk.pos, "r", tk.minor ? minLen : len, o.rightColor);
-        if (tk.label !== undefined) {
+        if (tk.tokens) {
+          svgMath(svg, pad.l - 5, tk.pos + 3.2, tk.tokens, {
+            "text-anchor": "end",
+            "font-size": 9.3,
+            fill: tk.color || o.leftColor || INK,
+          });
+        } else if (tk.label !== undefined) {
           svgText(svg, pad.l - 5, tk.pos + 3.2, tk.label, {
             "text-anchor": "end",
             "font-size": 9.3,
@@ -230,11 +277,13 @@
       const base = Math.pow(10, e);
       if (base >= minV * 0.999 && base <= maxV * 1.001) {
         const show = !majorFilter || majorFilter(base, e);
-        out.push({
-          pos: mapFn(base),
-          minor: false,
-          label: show ? (e === 0 ? "1" : e === 1 ? "10" : `10${supNum(e)}`) : undefined,
-        });
+        let tokens;
+        if (show) {
+          if (e === 0) tokens = [["1", "r"]];
+          else if (e === 1) tokens = [["10", "r"]];
+          else tokens = [["10", "r"], [String(e).replace("-", "−"), "sup"]];
+        }
+        out.push({ pos: mapFn(base), minor: false, tokens });
       }
       for (let m = 2; m <= 9; m++) {
         const v = m * base;
@@ -258,7 +307,7 @@
       if (!includeBetaTop) drawTick(svg, x, pad.t, "t", 3.8);
       svgText(svg, x, pad.t + ph + 13, lbl, { "text-anchor": "middle", "font-size": 9.3 });
     }
-    svgText(svg, pad.l + pw / 2, pad.t + ph + 26, "θ", { "text-anchor": "middle", "font-size": 10.5, "font-style": "italic" });
+    svgMath(svg, pad.l + pw / 2, pad.t + ph + 26, [["θ", "i"]], { "text-anchor": "middle", "font-size": 10.5 });
 
     if (includeBetaTop) {
       const bTicks = [
@@ -273,11 +322,11 @@
         drawTick(svg, x, pad.t, "t", 3.8);
         svgText(svg, x, pad.t - 4.5, lbl, { "text-anchor": "middle", "font-size": 8.9 });
       }
-      svgText(svg, pad.l + pw / 2, pad.t - 18.5, "β", { "text-anchor": "middle", "font-size": 10, "font-style": "italic" });
+      svgMath(svg, pad.l + pw / 2, pad.t - 18.5, [["β", "i"]], { "text-anchor": "middle", "font-size": 10 });
     }
   }
 
-  function drawColorbar(svg, x, y, w, h, cmapFn, ticks, title, opts) {
+  function drawColorbar(svg, x, y, w, h, cmapFn, ticks, titleTokens, opts) {
     const o = opts || {};
     const nSteps = 64;
     const stepH = h / nSteps;
@@ -297,20 +346,17 @@
       el("polygon", { points: tri, fill: o.underColor, stroke: INK, "stroke-width": 0.7 }, svg);
     }
     el("rect", { x, y, width: w, height: h, fill: "none", stroke: INK, "stroke-width": 0.8 }, svg);
-    for (const [frac, lbl] of ticks) {
+    for (const [frac, tok] of ticks) {
       const ty = y + (1 - frac) * h;
       el("line", { x1: x + w, y1: ty, x2: x + w + 2.8, y2: ty, stroke: INK, "stroke-width": 0.75 }, svg);
-      svgText(svg, x + w + 5, ty + 3, lbl, { "font-size": 8.6, "font-family": FONT_SERIF });
-    }
-    if (title) {
-      if (o.titleSide) {
-        const tx = x + w + 31;
-        const ty = y + h / 2;
-        const tt = svgText(svg, tx, ty, title, { "text-anchor": "middle", "font-size": 9.3 });
-        tt.setAttribute("transform", `rotate(-90 ${tx} ${ty})`);
+      if (Array.isArray(tok)) {
+        svgMath(svg, x + w + 5, ty + 3, tok, { "font-size": 8.6 });
       } else {
-        svgText(svg, x + w + 2, y - 8, title, { "text-anchor": "end", "font-size": 8.4 });
+        svgText(svg, x + w + 5, ty + 3, tok, { "font-size": 8.6 });
       }
+    }
+    if (titleTokens) {
+      svgMath(svg, x + w + 4, y - 8, titleTokens, { "text-anchor": "end", "font-size": 8.5 });
     }
   }
 
@@ -483,10 +529,26 @@
     let activeSizes = new Set(SIZES_S1);
 
     const METRIC_META = {
-      L: { label: "L(β)/L(0)", log: true, ticks: [0.05, 0.1, 0.2, 0.5, 1] },
-      C: { label: "C(β)/C(0)", log: false, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1] },
-      lambda2: { label: "λ₂(β)/λ₂(0)", log: true, ticks: [1, 10, 100, 1000] },
-      diam: { label: "diam(β)/diam(0)", log: true, ticks: [0.05, 0.1, 0.2, 0.5, 1] },
+      L: {
+        tokens: [["L", "i"], ["(", "r"], ["β", "i"], [") / ", "r"], ["L", "i"], ["(0)", "r"]],
+        log: true,
+        ticks: [0.05, 0.1, 0.2, 0.5, 1],
+      },
+      C: {
+        tokens: [["C", "i"], ["(", "r"], ["β", "i"], [") / ", "r"], ["C", "i"], ["(0)", "r"]],
+        log: false,
+        ticks: [0, 0.2, 0.4, 0.6, 0.8, 1],
+      },
+      lambda2: {
+        tokens: [["λ", "i"], ["2", "sub"], ["(", "r"], ["β", "i"], [") / ", "r"], ["λ", "i"], ["2", "sub"], ["(0)", "r"]],
+        log: true,
+        ticks: [1, 10, 100, 1000],
+      },
+      diam: {
+        tokens: [["diam(", "r"], ["β", "i"], [") / diam(0)", "r"]],
+        log: true,
+        ticks: [0.05, 0.1, 0.2, 0.5, 1],
+      },
     };
 
     function renderGraph(edges, theta, matchedKey) {
@@ -558,13 +620,16 @@
       const rewiredCount = edges.reduce((acc, e) => acc + (e[2] ? 1 : 0), 0);
       const L = meanShortestPath(N, edges);
       const C = clusteringCoeff(N, edges);
-      valEl.textContent = `θ = ${(theta / Math.PI).toFixed(2)}π · β = ${beta.toFixed(beta < 0.01 ? 4 : 2)}`;
-      statsEl.innerHTML = [
-        `<span class="stat-chip">draw: <strong>${matchedKey ? "Fig. 1(a)" : "preview"}</strong></span>`,
-        `<span class="stat-chip">rewired: <strong>${rewiredCount} / 32</strong></span>`,
-        `<span class="stat-chip">L: <strong>${Number.isFinite(L) ? L.toFixed(2) : "∞"}</strong></span>`,
-        `<span class="stat-chip">C: <strong>${C.toFixed(2)}</strong></span>`,
-      ].join("");
+      setMathHtml(valEl, `\\(\\theta = ${(theta / Math.PI).toFixed(2)}\\pi \\cdot \\beta = ${beta.toFixed(beta < 0.01 ? 4 : 2)}\\)`);
+      setMathHtml(
+        statsEl,
+        [
+          `<span class="stat-chip">draw: <strong>${matchedKey ? "Fig. 1(a)" : "preview"}</strong></span>`,
+          `<span class="stat-chip">rewired: <strong>${rewiredCount} / 32</strong></span>`,
+          `<span class="stat-chip">\\(L\\): <strong>${Number.isFinite(L) ? L.toFixed(2) : "\\(\\infty\\)"}</strong></span>`,
+          `<span class="stat-chip">\\(C\\): <strong>${C.toFixed(2)}</strong></span>`,
+        ].join("")
+      );
       toggleGroupActive(presets, (b) => matchedKey !== null && b.dataset.lab1Beta === matchedKey);
     }
 
@@ -624,11 +689,15 @@
       const yTicks = meta.log
         ? meta.ticks
             .filter((t) => t >= yMin * 0.99 && t <= yMax * 1.01)
-            .map((t) => ({ pos: yOf(t), minor: false, label: t >= 100 ? `10${supNum(Math.round(Math.log10(t)))}` : String(t) }))
+            .map((t) => ({
+              pos: yOf(t),
+              minor: false,
+              tokens: t >= 100 ? [["10", "r"], [String(Math.round(Math.log10(t))), "sup"]] : [[String(t), "r"]],
+            }))
         : meta.ticks.map((t) => ({ pos: yOf(t), minor: false, label: t.toFixed(1) }));
       drawInwardTicks(svgS1, pad, pw, ph, null, yTicks);
 
-      const yl = svgText(svgS1, 13, pad.t + ph / 2, meta.label, { "text-anchor": "middle", "font-size": 10.2 });
+      const yl = svgMath(svgS1, 13, pad.t + ph / 2, meta.tokens, { "text-anchor": "middle", "font-size": 10.2 });
       yl.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
     }
 
@@ -681,7 +750,6 @@
     let currentObs = "d_cont";
     let currentP = pSlider ? parseFloat(pSlider.value) : 0.2;
 
-    // Exact Fig. 1(b) coordinates (shifted from plot_fig1b.py into 300x268 viewBox)
     const WIRES = [123.1, 152.5, 181.25, 210.6, 240.0, 269.4, 298.75, 327.5, 356.9, 385.6];
     const GATES_B1 = [
       [656.1, 255.1, 313.6], [658.1, 123.1, 182.1], [667.0, 354.4, 384.0], [680.0, 204.1, 263.0],
@@ -709,12 +777,9 @@
 
     function renderCircuit() {
       if (!svgC) return;
-      const ox = 0;
-      const oy = 525;
       clear(svgC);
-      svgC.setAttribute("viewBox", `${ox} ${oy} 590 568`);
+      svgC.setAttribute("viewBox", "0 525 590 568");
 
-      // Top labels Q = A-bar + A and R
       svgText(svgC, 66, 560, "Q", { "text-anchor": "middle", "font-size": 24, "font-style": "italic", fill: "#5a8bcb" });
       svgText(svgC, 125, 560, "=", { "text-anchor": "middle", "font-size": 23, fill: "#5a8bcb" });
       svgText(svgC, 190, 560, "Ā", { "text-anchor": "middle", "font-size": 24, "font-style": "italic", fill: "#5a8bcb" });
@@ -767,7 +832,6 @@
       el("line", { x1: 84, y1: 972, x2: 153, y2: 927, stroke: "#4e7bb5", "stroke-width": 3 }, svgC);
     }
 
-    // Lookup alive map for Fig. 1(c) exact hover
     const aliveLookup = new Map();
     if (labs.fig1c_map && labs.fig1c_map.cells) {
       for (const [pv, tv, av] of labs.fig1c_map.cells) {
@@ -810,24 +874,35 @@
       let cbTitle;
       if (currentObs === "d_cont") {
         cmapFn = cmapInferno86;
-        valToFrac = (v) => (Math.log10(Math.max(1, v)) - Math.log10(1)) / (Math.log10(128) - Math.log10(1));
+        valToFrac = (v) => Math.log10(Math.max(1, v)) / Math.log10(128);
         cbTicks = [[0, "1"], [Math.log10(4) / Math.log10(128), "4"], [Math.log10(16) / Math.log10(128), "16"], [Math.log10(64) / Math.log10(128), "64"]];
-        cbTitle = "⟨d_cont | k > 0⟩";
+        cbTitle = [["⟨", "r"], ["d", "i"], ["cont", "sub"], [" | ", "r"], ["k", "i"], [" > 0⟩", "r"]];
       } else if (currentObs === "k") {
         cmapFn = cmapViridis;
         valToFrac = (v) => {
           if (v <= 0) return 0;
           const lin = 1 / 256;
           if (v <= lin) return 0.17 * (v / lin);
-          return 0.17 + 0.83 * ((Math.log10(v) - Math.log10(lin)) / (0 - Math.log10(lin)));
+          return 0.17 + 0.83 * ((Math.log10(v) - Math.log10(lin)) / -Math.log10(lin));
         };
-        cbTicks = [[0, "0"], [0.17, "1/n"], [0.17 + 0.83 * ((Math.log10(0.01) - Math.log10(1 / 256)) / -Math.log10(1 / 256)), "10⁻²"], [0.17 + 0.83 * ((Math.log10(0.1) - Math.log10(1 / 256)) / -Math.log10(1 / 256)), "10⁻¹"], [1, "1"]];
-        cbTitle = "⟨k⟩/n";
+        cbTicks = [
+          [0, "0"],
+          [0.17, [["1/", "r"], ["n", "i"]]],
+          [0.17 + 0.83 * ((Math.log10(0.01) - Math.log10(1 / 256)) / -Math.log10(1 / 256)), [["10", "r"], ["−2", "sup"]]],
+          [0.17 + 0.83 * ((Math.log10(0.1) - Math.log10(1 / 256)) / -Math.log10(1 / 256)), [["10", "r"], ["−1", "sup"]]],
+          [1, "1"],
+        ];
+        cbTitle = [["⟨", "r"], ["k", "i"], ["⟩/", "r"], ["n", "i"]];
       } else {
         cmapFn = cmapCividis;
         valToFrac = (v) => (v <= 0 ? 0 : (Math.log10(Math.max(1e-3, v)) + 3) / 3);
-        cbTicks = [[0, "10⁻³"], [1 / 3, "10⁻²"], [2 / 3, "10⁻¹"], [1, "1"]];
-        cbTitle = "Φ_n";
+        cbTicks = [
+          [0, [["10", "r"], ["−3", "sup"]]],
+          [1 / 3, [["10", "r"], ["−2", "sup"]]],
+          [2 / 3, [["10", "r"], ["−1", "sup"]]],
+          [1, "1"],
+        ];
+        cbTitle = [["Φ", "r"], ["n", "isub"]];
       }
 
       const g = el("g", { "clip-path": clip }, svgM);
@@ -850,7 +925,6 @@
         }
       }
 
-      // Optional Fig. 1(c) curves when beta = 1 and observable = d_cont
       const showCurves = curvesChk && curvesChk.checked && currentBeta === "1" && currentObs === "d_cont";
       if (showCurves && labs.fig1c_curves) {
         const cRows = labs.fig1c_curves;
@@ -879,13 +953,11 @@
         }
       }
 
-      // Horizontal cursor at slider p
       if (currentP >= pMin && currentP <= pMax) {
         const py = yOf(currentP);
         el("line", { x1: pad.l, y1: py, x2: pad.l + pw, y2: py, stroke: "rgba(255,255,255,0.85)", "stroke-width": 1.0, "stroke-dasharray": "3 3" }, g);
       }
 
-      // Transparent hover overlay
       const hitRect = el("rect", { x: pad.l, y: pad.t, width: pw, height: ph, fill: "transparent", style: "cursor:crosshair" }, svgM);
       hitRect.addEventListener("mousemove", (ev) => {
         const bb = hitRect.getBoundingClientRect();
@@ -899,13 +971,18 @@
         for (let j = 1; j < depths.length; j++) if (Math.abs(Math.log(depths[j]) - Math.log(tHover)) < Math.abs(Math.log(depths[tj]) - Math.log(tHover))) tj = j;
         const v = mapData.rows[ri][tj];
         const aliveStr = currentBeta === "1" && currentObs === "d_cont" && aliveLookup.has(`${rates[ri].toFixed(2)}_${depths[tj]}`)
-          ? ` · alive = ${(100 * aliveLookup.get(`${rates[ri].toFixed(2)}_${depths[tj]}`)).toFixed(1)}%`
+          ? ` \\cdot \\text{alive} = ${(100 * aliveLookup.get(`${rates[ri].toFixed(2)}_${depths[tj]}`)).toFixed(1)}\\%`
           : "";
         if (v === null || v === undefined) {
-          readout.textContent = `β = ${currentBeta}, p = ${rates[ri].toFixed(2)}, T = ${depths[tj]} · purified (< 10% holding a code)`;
+          setMathHtml(readout, `\\(\\beta = ${currentBeta},\\; p = ${rates[ri].toFixed(2)},\\; T = ${depths[tj]}\\) &middot; purified (&lt; 10% holding a code)`);
         } else {
-          const valStr = currentObs === "d_cont" ? `⟨d_cont | k > 0⟩ = ${v.toFixed(2)}` : currentObs === "k" ? `⟨k⟩/n = ${v.toFixed(4)}` : `Φ_n = ${v.toFixed(4)}`;
-          readout.textContent = `β = ${currentBeta}, p = ${rates[ri].toFixed(2)}, T = ${depths[tj]} · ${valStr}${aliveStr}`;
+          const valTex =
+            currentObs === "d_cont"
+              ? `\\langle d_{\\mathrm{cont}} \\mid k > 0 \\rangle = ${v.toFixed(2)}`
+              : currentObs === "k"
+              ? `\\langle k \\rangle / n = ${v.toFixed(4)}`
+              : `\\Phi_n = ${v.toFixed(4)}`;
+          setMathHtml(readout, `\\(\\beta = ${currentBeta},\\; p = ${rates[ri].toFixed(2)},\\; T = ${depths[tj]} \\cdot ${valTex}${aliveStr}\\)`);
         }
       });
 
@@ -919,9 +996,9 @@
       drawColorbar(svgM, pad.l + pw + 7, pad.t, 9, ph, cmapFn, cbTicks, cbTitle);
 
       const nTag = isPhi ? "2048" : "256";
-      svgText(svgM, pad.l, pad.t - 8, `n = ${nTag}, β = ${currentBeta}`, { "font-size": 9.2 });
-      svgText(svgM, pad.l + pw / 2, H - 6, "depth T (layers)", { "text-anchor": "middle", "font-size": 10 });
-      const yl = svgText(svgM, 13, pad.t + ph / 2, "measurement rate p", { "text-anchor": "middle", "font-size": 10 });
+      svgMath(svgM, pad.l, pad.t - 8, [["n", "i"], [` = ${nTag}, `, "r"], ["β", "i"], [` = ${currentBeta}`, "r"]], { "font-size": 9.2 });
+      svgMath(svgM, pad.l + pw / 2, H - 6, [["depth ", "r"], ["T", "i"], [" (layers)", "r"]], { "text-anchor": "middle", "font-size": 10 });
+      const yl = svgMath(svgM, 13, pad.t + ph / 2, [["measurement rate ", "r"], ["p", "i"]], { "text-anchor": "middle", "font-size": 10 });
       yl.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
     }
 
@@ -946,7 +1023,7 @@
     if (pSlider) {
       pSlider.addEventListener("input", () => {
         currentP = parseFloat(pSlider.value);
-        if (pVal) pVal.textContent = `p = ${currentP.toFixed(2)}`;
+        setMathHtml(pVal, `\\(p = ${currentP.toFixed(2)}\\)`);
         renderCircuit();
         renderMap();
       });
@@ -1083,9 +1160,13 @@
       const xTicks = [0, 0.25, 0.5, 0.75, 1].map((v) => ({ pos: xOf(v), minor: false, label: String(v) }));
       const yTicks = [0, 0.05, 0.1, 0.15].map((v) => ({ pos: yOf(v), minor: false, label: v.toFixed(2) }));
       drawInwardTicks(svgRD, pad, pw, ph, xTicks, yTicks);
-      svgText(svgRD, pad.l, pad.t - 6, rdInset ? "n = 96–256, β = 0 and 1" : "n = 256, T = 8 log₂n", { "font-size": 9.1 });
-      svgText(svgRD, pad.l + pw / 2, H - 6, "rate ⟨k | k > 0⟩/n", { "text-anchor": "middle", "font-size": 10 });
-      const yl = svgText(svgRD, 13, pad.t + ph / 2, "⟨d_cont | k > 0⟩/n", { "text-anchor": "middle", "font-size": 10 });
+      if (rdInset) {
+        svgMath(svgRD, pad.l, pad.t - 6, [["n", "i"], [" = 96–256, ", "r"], ["β", "i"], [" = 0 and 1", "r"]], { "font-size": 9.1 });
+      } else {
+        svgMath(svgRD, pad.l, pad.t - 6, [["n", "i"], [" = 256, ", "r"], ["T", "i"], [" = 8 log", "r"], ["2", "sub"], ["n", "i"]], { "font-size": 9.1 });
+      }
+      svgMath(svgRD, pad.l + pw / 2, H - 6, [["rate ⟨", "r"], ["k", "i"], [" | ", "r"], ["k", "i"], [" > 0⟩/", "r"], ["n", "i"]], { "text-anchor": "middle", "font-size": 10 });
+      const yl = svgMath(svgRD, 13, pad.t + ph / 2, [["⟨", "r"], ["d", "i"], ["cont", "sub"], [" | ", "r"], ["k", "i"], [" > 0⟩/", "r"], ["n", "i"]], { "text-anchor": "middle", "font-size": 10 });
       yl.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
     }
 
@@ -1122,7 +1203,6 @@
         }
       }
 
-      // Bottom A*/n tick marks exactly as in Fig. 2(b)
       for (const o of labs.fig2b.onsets) {
         if (selectedB !== "both" && o.beta !== Number(selectedB)) continue;
         if (!activeSizes2B.has(o.n)) continue;
@@ -1136,16 +1216,15 @@
         }, g);
       }
 
-      // Vertical hairline at slider |A|/n
       const cx = xOf(currentArc);
       el("line", { x1: cx, y1: pad.t, x2: cx, y2: pad.t + ph, stroke: "#6b7280", "stroke-width": 0.9, "stroke-dasharray": "3 3" }, g);
 
       const xTicks = [0, 0.1, 0.2, 0.3, 0.4, 0.5].map((v) => ({ pos: xOf(v), minor: false, label: v.toFixed(1) }));
       const yTicks = [0, 0.1, 0.2, 0.3, 0.4, 0.5].map((v) => ({ pos: yOf(v), minor: false, label: v.toFixed(1) }));
       drawInwardTicks(svgB, pad, pw, ph, xTicks, yTicks);
-      svgText(svgB, pad.l, pad.t - 6, "p ≃ p_c/2, n = 96–256", { "font-size": 9.1 });
-      svgText(svgB, pad.l + pw / 2, H - 6, "|A|/n", { "text-anchor": "middle", "font-size": 10.2, "font-style": "italic" });
-      const yl = svgText(svgB, 13, pad.t + ph / 2, "⟨I(A:R)/2k | k > 0⟩", { "text-anchor": "middle", "font-size": 9.8 });
+      svgMath(svgB, pad.l, pad.t - 6, [["p", "i"], [" ≃ ", "r"], ["p", "i"], ["c", "isub"], ["/2, ", "r"], ["n", "i"], [" = 96–256", "r"]], { "font-size": 9.1 });
+      svgMath(svgB, pad.l + pw / 2, H - 6, [["|", "r"], ["A", "i"], ["|/", "r"], ["n", "i"]], { "text-anchor": "middle", "font-size": 10.2 });
+      const yl = svgMath(svgB, 13, pad.t + ph / 2, [["⟨", "r"], ["I", "i"], ["(", "r"], ["A", "i"], [":", "r"], ["R", "i"], [")/2", "r"], ["k", "i"], [" | ", "r"], ["k", "i"], [" > 0⟩", "r"]], { "text-anchor": "middle", "font-size": 9.8 });
       yl.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
 
       const maxN = Math.max(...Array.from(activeSizes2B));
@@ -1153,14 +1232,15 @@
       const v1 = interp(labs.fig2b.curves[`b1_n${maxN}`], currentArc);
       const o0 = labs.fig2b.onsets.find((o) => o.beta === 0 && o.n === maxN);
       const o1 = labs.fig2b.onsets.find((o) => o.beta === 1 && o.n === maxN);
-      if (valEl) valEl.textContent = `|A|/n = ${currentArc.toFixed(2)}`;
-      if (statsEl) {
-        statsEl.innerHTML = [
-          `<span class="stat-chip">n = <strong>${maxN}</strong></span>`,
-          `<span class="stat-chip">β = 0: <strong>${v0.toFixed(4)}</strong> (A*/n = ${o0 ? o0.Astar_over_n.toFixed(3) : "—"})</span>`,
-          `<span class="stat-chip">β = 1: <strong>${v1.toFixed(4)}</strong> (A*/n = ${o1 ? o1.Astar_over_n.toFixed(3) : "—"})</span>`,
-        ].join("");
-      }
+      setMathHtml(valEl, `\\(|A|/n = ${currentArc.toFixed(2)}\\)`);
+      setMathHtml(
+        statsEl,
+        [
+          `<span class="stat-chip">\\(n = ${maxN}\\)</span>`,
+          `<span class="stat-chip">\\(\\beta = 0\\): <strong>${v0.toFixed(4)}</strong> (\\(A^*/n = ${o0 ? o0.Astar_over_n.toFixed(3) : "\\text{---}"}\\))</span>`,
+          `<span class="stat-chip">\\(\\beta = 1\\): <strong>${v1.toFixed(4)}</strong> (\\(A^*/n = ${o1 ? o1.Astar_over_n.toFixed(3) : "\\text{---}"}\\))</span>`,
+        ].join("")
+      );
     }
 
     function renderD() {
@@ -1205,21 +1285,25 @@
           if (dReadout) {
             c.addEventListener("mouseenter", () => {
               const bVal = Math.pow(Math.sin((Number(j) * Math.PI) / 98), 2);
-              dReadout.textContent = `j = ${j} (β = ${bVal.toFixed(3)}), n = ${p[0]} · 𝒟 = ${(p[1] / 100).toFixed(5)} ± ${(p[2] / 100).toFixed(5)}`;
+              setMathHtml(dReadout, `\\(j = ${j}\\; (\\beta = ${bVal.toFixed(3)}),\\; n = ${p[0]} \\cdot \\mathcal{D} = ${(p[1] / 100).toFixed(5)} \\pm ${(p[2] / 100).toFixed(5)}\\)`);
             });
           }
         }
       }
 
-      const xTicks = [100, 1000, 10000].map((n) => ({ pos: xOf(n), minor: false, label: n === 100 ? "10²" : n === 1000 ? "10³" : "10⁴" }));
+      const xTicks = [100, 1000, 10000].map((n) => ({
+        pos: xOf(n),
+        minor: false,
+        tokens: [["10", "r"], [String(Math.round(Math.log10(n))), "sup"]],
+      }));
       for (const n of [60, 70, 80, 90, 200, 300, 400, 500, 600, 700, 800, 900, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 20000, 30000]) {
         xTicks.push({ pos: xOf(n), minor: true });
       }
       const yTicks = [-4, -2, 0, 2].map((v) => ({ pos: yOf(v), minor: false, label: String(v) }));
       drawInwardTicks(svgD, pad, pw, ph, xTicks, yTicks);
-      svgText(svgD, pad.l, pad.t - 6, "×10⁻²", { "font-size": 9.1 });
-      svgText(svgD, pad.l + pw / 2, H - 6, "n", { "text-anchor": "middle", "font-size": 10.2, "font-style": "italic" });
-      const yl = svgText(svgD, 14, pad.t + ph / 2, "𝒟(β, 0.1, n)", { "text-anchor": "middle", "font-size": 10 });
+      svgMath(svgD, pad.l, pad.t - 6, [["×10", "r"], ["−2", "sup"]], { "font-size": 9.1 });
+      svgMath(svgD, pad.l + pw / 2, H - 6, [["n", "i"]], { "text-anchor": "middle", "font-size": 10.2 });
+      const yl = svgMath(svgD, 14, pad.t + ph / 2, [["𝒟", "r"], ["(", "r"], ["β", "i"], [", 0.1, ", "r"], ["n", "i"], [")", "r"]], { "text-anchor": "middle", "font-size": 10 });
       yl.setAttribute("transform", `rotate(-90 14 ${pad.t + ph / 2})`);
     }
 
@@ -1270,7 +1354,7 @@
     renderD();
   }
 
-  // ---- Lab 4: Exact Fig. 2(d) with markers, error bars, slope guides, and share inset ----
+  // ---- Lab 4: Exact Fig. 2(d) ----
   function initLab4(labs) {
     const svg = document.getElementById("lab4-svg");
     const slider = document.getElementById("lab4-e");
@@ -1309,7 +1393,6 @@
       const clip = addClip(svg, "clip-2d", pad, pw, ph);
       const g = el("g", { "clip-path": clip }, svg);
 
-      // Exact slope guides from fig2d_guides.csv
       for (const gd of labs.fig2d.guides || []) {
         el("line", {
           x1: xOf(gd.e_start),
@@ -1319,15 +1402,10 @@
           stroke: INK,
           "stroke-width": 1.0,
         }, g);
-        const lbl = gd.slope === 1 ? "∝ e" : "∝ e²";
-        svgText(g, xOf(gd.e_end) - 2, yOf(gd.P_end) - 4, lbl, {
-          "text-anchor": "end",
-          "font-size": 9.8,
-          "font-style": "italic",
-        });
+        const toks = gd.slope === 1 ? [["∝ ", "r"], ["e", "i"]] : [["∝ ", "r"], ["e", "i"], ["2", "sup"]];
+        svgMath(g, xOf(gd.e_end) - 2, yOf(gd.P_end) - 4, toks, { "text-anchor": "end", "font-size": 9.8 });
       }
 
-      // Vertical cursor line at slider e
       const hitB1 = nearest(labs.fig2d.points.b1_all, eTarget);
       const eShown = hitB1 ? hitB1[0] : eTarget;
       el("line", {
@@ -1363,15 +1441,14 @@
         }
       }
 
-      // Exact paper bottom-right retention bar inset
       const ix = pad.l + pw - 146;
       const iy = pad.t + ph - 68;
-      svgText(svg, ix + 132, iy + 8, "codes with d ≥ 2", { "text-anchor": "end", "font-size": 9.3 });
+      svgMath(svg, ix + 132, iy + 8, [["codes with ", "r"], ["d", "i"], [" ≥ 2", "r"]], { "text-anchor": "end", "font-size": 9.3 });
       (labs.fig2d.shares || []).forEach((sh, idx) => {
         const by = iy + 27 + idx * 24;
         const bw = 132;
         const col = sh.beta === 0 ? BETA0 : BETA1;
-        svgText(svg, ix, by - 5, `β = ${sh.beta}`, { "font-size": 9.0 });
+        svgMath(svg, ix, by - 5, [["β", "i"], [` = ${sh.beta}`, "r"]], { "font-size": 9.0 });
         svgText(svg, ix + bw, by - 5, `${(sh.share * 100).toFixed(1)}%`, { "text-anchor": "end", "font-size": 9.0 });
         el("rect", { x: ix, y: by, width: bw, height: 6.5, fill: "#e0e0e0" }, svg);
         el("rect", { x: ix, y: by, width: bw * sh.share, height: 6.5, fill: col }, svg);
@@ -1385,32 +1462,32 @@
       const xTicks = logTicksBetween(eLo, eHi, xOf);
       const yTicks = logTicksBetween(pLo, pHi, yOf, (_b, e) => e % 2 === 0);
       drawInwardTicks(svg, pad, pw, ph, xTicks, yTicks);
-      svgText(svg, pad.l + 8, pad.t + 16, "n = 256, p ≃ p_c/2", { "font-size": 9.5 });
-      svgText(svg, pad.l + pw / 2, H - 8, "erasure probability e", { "text-anchor": "middle", "font-size": 10.3 });
-      const yl = svgText(svg, 15, pad.t + ph / 2, "⟨P_f(e)⟩", { "text-anchor": "middle", "font-size": 10.3 });
+      svgMath(svg, pad.l + 8, pad.t + 16, [["n", "i"], [" = 256, ", "r"], ["p", "i"], [" ≃ ", "r"], ["p", "i"], ["c", "isub"], ["/2", "r"]], { "font-size": 9.5 });
+      svgMath(svg, pad.l + pw / 2, H - 8, [["erasure probability ", "r"], ["e", "i"]], { "text-anchor": "middle", "font-size": 10.3 });
+      const yl = svgMath(svg, 15, pad.t + ph / 2, [["⟨", "r"], ["P", "i"], ["f", "isub"], ["(", "r"], ["e", "i"], [")⟩", "r"]], { "text-anchor": "middle", "font-size": 10.3 });
       yl.setAttribute("transform", `rotate(-90 15 ${pad.t + ph / 2})`);
 
-      // Top inline key matching Fig. 2(d)
       el("circle", { cx: pad.l + 112, cy: pad.t - 10, r: 3.1, fill: BETA0 }, svg);
       el("rect", { x: pad.l + 119, y: pad.t - 13, width: 6.2, height: 6.2, fill: BETA1 }, svg);
       svgText(svg, pad.l + 130, pad.t - 6.8, "all codes", { "font-size": 9.2 });
       el("circle", { cx: pad.l + 190, cy: pad.t - 10, r: 3.1, fill: "#ffffff", stroke: BETA0, "stroke-width": 1.1 }, svg);
       el("rect", { x: pad.l + 197, y: pad.t - 13, width: 6.2, height: 6.2, fill: "#ffffff", stroke: BETA1, "stroke-width": 1.1 }, svg);
-      svgText(svg, pad.l + 208, pad.t - 6.8, "d ≥ 2", { "font-size": 9.2 });
+      svgMath(svg, pad.l + 208, pad.t - 6.8, [["d", "i"], [" ≥ 2", "r"]], { "font-size": 9.2 });
 
       const b0a = nearest(labs.fig2d.points.b0_all, eShown);
       const b0d = nearest(labs.fig2d.points.b0_d2, eShown);
       const b1a = nearest(labs.fig2d.points.b1_all, eShown);
       const b1d = nearest(labs.fig2d.points.b1_d2, eShown);
       const ratio = b1a && b1d && b1d[1] > 0 ? b1a[1] / b1d[1] : NaN;
-      if (valEl) valEl.textContent = `e ≈ ${fmtSci(eShown)}`;
-      if (statsEl) {
-        statsEl.innerHTML = [
-          `<span class="stat-chip">β = 0 (all / d ≥ 2): <strong>${b0a ? fmtSci(b0a[1]) : "—"} / ${b0d ? fmtSci(b0d[1]) : "—"}</strong></span>`,
-          `<span class="stat-chip">β = 1 (all / d ≥ 2): <strong>${b1a ? fmtSci(b1a[1]) : "—"} / ${b1d ? fmtSci(b1d[1]) : "—"}</strong></span>`,
-          `<span class="stat-chip">β = 1 factor: <strong>${Number.isFinite(ratio) ? ratio.toFixed(0) + "×" : "—"}</strong></span>`,
-        ].join("");
-      }
+      setMathHtml(valEl, `\\(e \\approx ${fmtSciLatex(eShown)}\\)`);
+      setMathHtml(
+        statsEl,
+        [
+          `<span class="stat-chip">\\(\\beta = 0\\) (all / \\(d \\ge 2\\)): <strong>\\(${b0a ? fmtSciLatex(b0a[1]) : "\\text{---}"}\\) / \\(${b0d ? fmtSciLatex(b0d[1]) : "\\text{---}"}\\)</strong></span>`,
+          `<span class="stat-chip">\\(\\beta = 1\\) (all / \\(d \\ge 2\\)): <strong>\\(${b1a ? fmtSciLatex(b1a[1]) : "\\text{---}"}\\) / \\(${b1d ? fmtSciLatex(b1d[1]) : "\\text{---}"}\\)</strong></span>`,
+          `<span class="stat-chip">\\(\\beta = 1\\) factor: <strong>${Number.isFinite(ratio) ? `\\(${ratio.toFixed(0)}\\times\\)` : "\\(\\text{---}\\)"}</strong></span>`,
+        ].join("")
+      );
     }
 
     betaBtns.forEach((btn) => {
@@ -1458,8 +1535,8 @@
     const fitsChk = document.getElementById("lab5-fits");
     if (!svgFront || !labs.fig3a) return;
 
-    let frontMode = "raw"; // "raw" | "u" | "var"
-    let s7Mode = "b"; // "b" | "a"
+    let frontMode = "raw";
+    let s7Mode = "b";
     let selectedBeta = "both";
     let activeSizes = new Set(SIZES_3);
 
@@ -1520,9 +1597,17 @@
           ? [0, 0.25].map((y) => ({ pos: yOf(y), minor: false, label: y.toFixed(2) }))
           : [0, 0.5, 1].map((y) => ({ pos: yOf(y), minor: false, label: String(y) }));
       drawInwardTicks(svgFront, pad, pw, ph, xTicks, yTicks);
-      svgText(svgFront, pad.l + 6, pad.t + 14, "p ≃ p_c/2", { "font-size": 9.1 });
-      svgText(svgFront, pad.l + pw / 2, H - 6, frontMode === "raw" ? "depth T (layers)" : "u = (T − T_enc)/w", { "text-anchor": "middle", "font-size": 10 });
-      const yl = svgText(svgFront, 14, pad.t + ph / 2, frontMode === "var" ? "Φ_n(1 − Φ_n)" : "Φ_n", { "text-anchor": "middle", "font-size": 10 });
+      svgMath(svgFront, pad.l + 6, pad.t + 14, [["p", "i"], [" ≃ ", "r"], ["p", "i"], ["c", "isub"], ["/2", "r"]], { "font-size": 9.1 });
+      if (frontMode === "raw") {
+        svgMath(svgFront, pad.l + pw / 2, H - 6, [["depth ", "r"], ["T", "i"], [" (layers)", "r"]], { "text-anchor": "middle", "font-size": 10 });
+      } else {
+        svgMath(svgFront, pad.l + pw / 2, H - 6, [["u", "i"], [" = (", "r"], ["T", "i"], [" − ", "r"], ["T", "i"], ["enc", "sub"], [")/", "r"], ["w", "i"]], { "text-anchor": "middle", "font-size": 10 });
+      }
+      const yTok =
+        frontMode === "var"
+          ? [["Φ", "r"], ["n", "isub"], ["(1 − Φ", "r"], ["n", "isub"], [")", "r"]]
+          : [["Φ", "r"], ["n", "isub"]];
+      const yl = svgMath(svgFront, 14, pad.t + ph / 2, yTok, { "text-anchor": "middle", "font-size": 10 });
       yl.setAttribute("transform", `rotate(-90 14 ${pad.t + ph / 2})`);
     }
 
@@ -1559,16 +1644,14 @@
           if (val === null || val === undefined) continue;
           const x0 = xOf(tEdges[j]);
           const w = xOf(tEdges[j + 1]) - x0;
-          const fill = val < 1 / N ? BELOW_MAP : cmapYlOrBr((Math.log10(val) - loLog) / (0 - loLog));
+          const fill = val < 1 / N ? BELOW_MAP : cmapYlOrBr((Math.log10(val) - loLog) / -loLog);
           el("rect", { x: x0.toFixed(1), y: y0.toFixed(1), width: (w + 0.5).toFixed(1), height: (h + 0.5).toFixed(1), fill }, g);
         }
       }
 
-      // p_c/2 = 0.178 dashed line
       el("line", { x1: pad.l, y1: yOf(0.1779), x2: pad.l + pw, y2: yOf(0.1779), stroke: "#ffffff", "stroke-width": 2.2, "stroke-dasharray": "4 2.5" }, g);
       el("line", { x1: pad.l, y1: yOf(0.1779), x2: pad.l + pw, y2: yOf(0.1779), stroke: MAGENTA, "stroke-width": 1.2, "stroke-dasharray": "4 2.5" }, g);
 
-      // T_enc (cyan circles) and T_1n (black diamonds)
       for (const [key, col, dash] of [["T_enc", CYAN, ""], ["T_1n", INK, "4 2"]]) {
         const pts = labs.fig3c_fronts[key] || [];
         if (!pts.length) continue;
@@ -1602,10 +1685,11 @@
           let tj = 0;
           for (let j = 1; j < depths.length; j++) if (Math.abs(Math.log(depths[j]) - Math.log(tH)) < Math.abs(Math.log(depths[tj]) - Math.log(tH))) tj = j;
           const v = md.rows[ri][tj];
-          r3c.textContent =
-            v === null || v === undefined
-              ? `p = ${rates[ri].toFixed(2)}, T = ${depths[tj]} · no code`
-              : `p = ${rates[ri].toFixed(2)}, T = ${depths[tj]} · ⟨ℓ | k > 0⟩/n = ${v.toExponential(2)} (⟨ℓ⟩ ≈ ${(v * N).toFixed(2)})`;
+          if (v === null || v === undefined) {
+            setMathHtml(r3c, `\\(p = ${rates[ri].toFixed(2)},\\; T = ${depths[tj]}\\) &middot; no code`);
+          } else {
+            setMathHtml(r3c, `\\(p = ${rates[ri].toFixed(2)},\\; T = ${depths[tj]} \\cdot \\langle \\ell \\mid k > 0 \\rangle / n = ${fmtSciLatex(v)}\\) (\\(\\langle \\ell \\rangle \\approx ${(v * N).toFixed(2)}\\))`);
+          }
         });
       }
 
@@ -1625,13 +1709,18 @@
         9,
         ph,
         cmapYlOrBr,
-        [[0, "1/n"], [(-2 - loLog) / -loLog, "10⁻²"], [(-1 - loLog) / -loLog, "10⁻¹"], [1, "1"]],
-        "⟨ℓ | k > 0⟩/n",
+        [
+          [0, [["1/", "r"], ["n", "i"]]],
+          [(-2 - loLog) / -loLog, [["10", "r"], ["−2", "sup"]]],
+          [(-1 - loLog) / -loLog, [["10", "r"], ["−1", "sup"]]],
+          [1, "1"],
+        ],
+        [["⟨", "r"], ["ℓ", "i"], [" | ", "r"], ["k", "i"], [" > 0⟩/", "r"], ["n", "i"]],
         { underColor: BELOW_MAP }
       );
-      svgText(svg3c, pad.l, pad.t - 6, "n = 2048, β = 1", { "font-size": 9.1 });
-      svgText(svg3c, pad.l + pw / 2, H - 6, "depth T", { "text-anchor": "middle", "font-size": 10 });
-      const yl = svgText(svg3c, 13, pad.t + ph / 2, "measurement rate p", { "text-anchor": "middle", "font-size": 10 });
+      svgMath(svg3c, pad.l, pad.t - 6, [["n", "i"], [" = 2048, ", "r"], ["β", "i"], [" = 1", "r"]], { "font-size": 9.1 });
+      svgMath(svg3c, pad.l + pw / 2, H - 6, [["depth ", "r"], ["T", "i"]], { "text-anchor": "middle", "font-size": 10 });
+      const yl = svgMath(svg3c, 13, pad.t + ph / 2, [["measurement rate ", "r"], ["p", "i"]], { "text-anchor": "middle", "font-size": 10 });
       yl.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
     }
 
@@ -1676,9 +1765,9 @@
       const xTicks = logTicksBetween(48, 46000, xOf);
       const yTicks = logTicksBetween(11, 2500, yOf);
       drawInwardTicks(svgScale, pad, pw, ph, xTicks, yTicks);
-      svgText(svgScale, pad.l + 6, pad.t + 14, "p ≃ p_c/2", { "font-size": 9.1 });
-      svgText(svgScale, pad.l + pw / 2, H - 6, "system size n", { "text-anchor": "middle", "font-size": 10 });
-      const yl = svgText(svgScale, 14, pad.t + ph / 2, "T_enc (layers)", { "text-anchor": "middle", "font-size": 10 });
+      svgMath(svgScale, pad.l + 6, pad.t + 14, [["p", "i"], [" ≃ ", "r"], ["p", "i"], ["c", "isub"], ["/2", "r"]], { "font-size": 9.1 });
+      svgMath(svgScale, pad.l + pw / 2, H - 6, [["system size ", "r"], ["n", "i"]], { "text-anchor": "middle", "font-size": 10 });
+      const yl = svgMath(svgScale, 14, pad.t + ph / 2, [["T", "i"], ["enc", "sub"], [" (layers)", "r"]], { "text-anchor": "middle", "font-size": 10 });
       yl.setAttribute("transform", `rotate(-90 14 ${pad.t + ph / 2})`);
     }
 
@@ -1708,7 +1797,7 @@
         if (j10) el("circle", { cx: xOf(j10[1]), cy: yOf(j10[3]), r: 3.1, fill: Z_COLOR }, g);
         drawDualThetaAxis(svgS7, pad, pw, ph, xOf, true);
         drawInwardTicks(svgS7, pad, pw, ph, null, [0, 0.5, 1].map((v) => ({ pos: yOf(v), minor: false, label: String(v) })));
-        const yl = svgText(svgS7, 13, pad.t + ph / 2, "ΔT_enc(β) / ΔT_enc(1)", { "text-anchor": "middle", "font-size": 9.8 });
+        const yl = svgMath(svgS7, 13, pad.t + ph / 2, [["Δ", "r"], ["T", "i"], ["enc", "sub"], ["(", "r"], ["β", "i"], [") / Δ", "r"], ["T", "i"], ["enc", "sub"], ["(1)", "r"]], { "text-anchor": "middle", "font-size": 9.8 });
         yl.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
       } else if (labs.figS7a) {
         const xOf = (x) => pad.l + ((Math.log10(x) - Math.log10(0.1)) / (Math.log10(1200) - Math.log10(0.1))) * pw;
@@ -1729,9 +1818,9 @@
         const xTicks = logTicksBetween(0.1, 1200, xOf);
         const yTicks = [0.25, 0.5, 0.75, 1].map((v) => ({ pos: yOf(v), minor: false, label: String(v) }));
         drawInwardTicks(svgS7, pad, pw, ph, xTicks, yTicks);
-        svgText(svgS7, pad.l, pad.t - 6, "n = 64–512", { "font-size": 9.1 });
-        svgText(svgS7, pad.l + pw / 2, H - 6, "2nβ", { "text-anchor": "middle", "font-size": 10.2, "font-style": "italic" });
-        const yl = svgText(svgS7, 13, pad.t + ph / 2, "T_enc(β) / T_enc(0)", { "text-anchor": "middle", "font-size": 9.8 });
+        svgMath(svgS7, pad.l, pad.t - 6, [["n", "i"], [" = 64–512", "r"]], { "font-size": 9.1 });
+        svgMath(svgS7, pad.l + pw / 2, H - 6, [["2", "r"], ["nβ", "i"]], { "text-anchor": "middle", "font-size": 10.2 });
+        const yl = svgMath(svgS7, 13, pad.t + ph / 2, [["T", "i"], ["enc", "sub"], ["(", "r"], ["β", "i"], [") / ", "r"], ["T", "i"], ["enc", "sub"], ["(0)", "r"]], { "text-anchor": "middle", "font-size": 9.8 });
         yl.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
       }
     }
@@ -1802,8 +1891,8 @@
 
     let currentJ = slider ? parseInt(slider.value, 10) : 0;
     let colJ = "49";
-    let colMode = "x"; // "x" | "inset" | "raw"
-    let nmaxMode = "1024"; // "1024" | "512" | "256" | "all"
+    let colMode = "x";
+    let nmaxMode = "1024";
     let activeSizes = new Set(SIZES_S8);
 
     const NMAX_SHADES = { n256: 0.35, n512: 0.65, n1024: 1.0 };
@@ -1818,7 +1907,6 @@
       const xOf = (th) => pad.l + (th / (Math.PI / 2)) * pw;
       const curTheta = thetas[currentJ];
 
-      // p_c(theta)
       const yPc = (p) => pad.t + ph - ((p - 0.12) / 0.29) * ph;
       clear(svgPc);
       svgPc.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -1850,10 +1938,9 @@
       el("circle", { cx: xOf(curTheta), cy: yPc(curPc[3]), r: 3.4, fill: currentJ === 0 ? BETA0 : currentJ === 49 ? BETA1 : INK }, g1);
       drawDualThetaAxis(svgPc, pad, pw, ph, xOf, true);
       drawInwardTicks(svgPc, pad, pw, ph, null, [0.15, 0.25, 0.35].map((p) => ({ pos: yPc(p), minor: false, label: p.toFixed(2) })));
-      const yl1 = svgText(svgPc, 13, pad.t + ph / 2, "p_c", { "text-anchor": "middle", "font-size": 10.5, "font-style": "italic" });
+      const yl1 = svgMath(svgPc, 13, pad.t + ph / 2, [["p", "i"], ["c", "isub"]], { "text-anchor": "middle", "font-size": 10.5 });
       yl1.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
 
-      // nu(theta) and z(theta)
       const nuMax = nmaxMode === "256" || nmaxMode === "all" ? 3.8 : 3.2;
       const zMin = nmaxMode === "256" || nmaxMode === "all" ? -0.35 : 0.08;
       const yNu = (v) => pad.t + ph - ((v - 0.95) / (nuMax - 0.95)) * ph;
@@ -1902,12 +1989,11 @@
         drawTick(svgExp, pad.l + pw, yZ(zv), "r", 3.8, Z_COLOR);
         svgText(svgExp, pad.l + pw + 5, yZ(zv) + 3.2, zv.toFixed(1), { "font-size": 9.1, fill: Z_COLOR });
       }
-      const yl2 = svgText(svgExp, 13, pad.t + ph / 2, "ν", { "text-anchor": "middle", "font-size": 10.5, "font-style": "italic", fill: NU_COLOR });
+      const yl2 = svgMath(svgExp, 13, pad.t + ph / 2, [["ν", "i"]], { "text-anchor": "middle", "font-size": 10.5, fill: NU_COLOR });
       yl2.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
-      const yr2 = svgText(svgExp, W - 9, pad.t + ph / 2, "z", { "text-anchor": "middle", "font-size": 10.5, "font-style": "italic", fill: Z_COLOR });
+      const yr2 = svgMath(svgExp, W - 9, pad.t + ph / 2, [["z", "i"]], { "text-anchor": "middle", "font-size": 10.5, fill: Z_COLOR });
       yr2.setAttribute("transform", `rotate(-90 ${W - 9} ${pad.t + ph / 2})`);
 
-      // Lambda_2 gain inset (all 7 sizes n = 64..256)
       if (svgLam && labs.fig4a_inset) {
         const yL = (g) => pad.t + ph - (Math.log10(Math.max(1, g)) / Math.log10(300)) * ph;
         clear(svgLam);
@@ -1915,7 +2001,7 @@
         drawFrame(svgLam, pad, pw, ph);
         const clip3 = addClip(svgLam, "clip-lam", pad, pw, ph);
         const g3 = el("g", { "clip-path": clip3 }, svgLam);
-        for (const [nStr, obj] of Object.entries(labs.fig4a_inset)) {
+        for (const [, obj] of Object.entries(labs.fig4a_inset)) {
           if (!obj || !obj.pts) continue;
           el("path", {
             d: obj.pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xOf(thetas[p[0]]).toFixed(1)} ${yL(p[1]).toFixed(1)}`).join(" "),
@@ -1926,22 +2012,27 @@
         }
         el("line", { x1: xOf(curTheta), y1: pad.t, x2: xOf(curTheta), y2: pad.t + ph, stroke: "#6b7280", "stroke-width": 0.9, "stroke-dasharray": "3 3" }, g3);
         drawDualThetaAxis(svgLam, pad, pw, ph, xOf, true);
-        drawInwardTicks(svgLam, pad, pw, ph, null, [1, 10, 100].map((v) => ({ pos: yL(v), minor: false, label: v === 1 ? "1" : v === 10 ? "10" : "10²" })));
-        const yl3 = svgText(svgLam, 13, pad.t + ph / 2, "λ₂(θ) / λ₂(0)", { "text-anchor": "middle", "font-size": 9.8 });
+        drawInwardTicks(svgLam, pad, pw, ph, null, [1, 10, 100].map((v) => ({
+          pos: yL(v),
+          minor: false,
+          tokens: v === 1 ? [["1", "r"]] : v === 10 ? [["10", "r"]] : [["10", "r"], ["2", "sup"]],
+        })));
+        const yl3 = svgMath(svgLam, 13, pad.t + ph / 2, [["λ", "i"], ["2", "sub"], ["(", "r"], ["θ", "i"], [") / ", "r"], ["λ", "i"], ["2", "sub"], ["(0)", "r"]], { "text-anchor": "middle", "font-size": 9.8 });
         yl3.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
       }
 
       const g256 = labs.fig4a_inset && labs.fig4a_inset["256"] ? labs.fig4a_inset["256"].pts.find((p) => p[0] === currentJ) : null;
-      if (valEl) valEl.textContent = `j = ${currentJ} · β = ${curPc[2].toFixed(3)}`;
-      if (statsEl) {
-        statsEl.innerHTML = [
-          `<span class="stat-chip">θ: <strong>${curTheta.toFixed(3)} rad</strong></span>`,
-          `<span class="stat-chip">p_c: <strong>${curPc[3].toFixed(4)}</strong></span>`,
-          `<span class="stat-chip">ν: <strong style="color:${NU_COLOR}">${curE[1].toFixed(2)}</strong></span>`,
-          `<span class="stat-chip">z: <strong style="color:${Z_COLOR}">${curE[4].toFixed(2)}</strong></span>`,
-          g256 ? `<span class="stat-chip">λ₂ gain (n = 256): <strong>${g256[1].toFixed(1)}×</strong></span>` : "",
-        ].join("");
-      }
+      setMathHtml(valEl, `\\(j = ${currentJ} \\cdot \\beta = ${curPc[2].toFixed(3)}\\)`);
+      setMathHtml(
+        statsEl,
+        [
+          `<span class="stat-chip">\\(\\theta\\): <strong>${curTheta.toFixed(3)} rad</strong></span>`,
+          `<span class="stat-chip">\\(p_c\\): <strong>${curPc[3].toFixed(4)}</strong></span>`,
+          `<span class="stat-chip">\\(\\nu\\): <strong style="color:${NU_COLOR}">${curE[1].toFixed(2)}</strong></span>`,
+          `<span class="stat-chip">\\(z\\): <strong style="color:${Z_COLOR}">${curE[4].toFixed(2)}</strong></span>`,
+          g256 ? `<span class="stat-chip">\\(\\lambda_2\\) gain (\\(n = 256\\)): <strong>\\(${g256[1].toFixed(1)}\\times\\)</strong></span>` : "",
+        ].join("")
+      );
       toggleGroupActive(presets, (b) => b.dataset.lab6J === String(currentJ));
     }
 
@@ -2015,10 +2106,19 @@
       }
       const yTicks = logTicksBetween(yMin, yMax, yOf);
       drawInwardTicks(svgCol, pad, pw, ph, xTicks, yTicks);
-      svgText(svgCol, pad.l, pad.t - 6, `j = ${d.j} (β = ${d.beta.toFixed(3)}), p_c = ${d.p_c.toFixed(4)}`, { "font-size": 9.0 });
-      svgText(svgCol, pad.l + pw / 2, H - 6, colMode === "x" ? "(δ + bδ²) n^{1/ν}" : "p", { "text-anchor": "middle", "font-size": 9.8, "font-style": "italic" });
-      const yTitle = colMode === "x" ? "med τ₁ / (n^z e^{n^{−ω}G})" : colMode === "inset" ? "med τ₁ / n^z" : "med τ₁";
-      const yl = svgText(svgCol, 13, pad.t + ph / 2, yTitle, { "text-anchor": "middle", "font-size": 9.5 });
+      svgMath(svgCol, pad.l, pad.t - 6, [["j", "i"], [` = ${d.j} (`, "r"], ["β", "i"], [` = ${d.beta.toFixed(3)}), `, "r"], ["p", "i"], ["c", "isub"], [` = ${d.p_c.toFixed(4)}`, "r"]], { "font-size": 9.0 });
+      if (colMode === "x") {
+        svgMath(svgCol, pad.l + pw / 2, H - 6, [["(", "r"], ["δ", "i"], [" + ", "r"], ["bδ", "i"], ["2", "sup"], [") ", "r"], ["n", "i"], ["1/ν", "sup"]], { "text-anchor": "middle", "font-size": 9.8 });
+      } else {
+        svgMath(svgCol, pad.l + pw / 2, H - 6, [["p", "i"]], { "text-anchor": "middle", "font-size": 9.8 });
+      }
+      const yTok =
+        colMode === "x"
+          ? [["med ", "r"], ["τ", "i"], ["1", "sub"], [" / (", "r"], ["n", "i"], ["z", "isup"], [" e", "i"], ["n", "isup"], ["−ω", "sup"], ["G", "isup"], [")", "r"]]
+          : colMode === "inset"
+          ? [["med ", "r"], ["τ", "i"], ["1", "sub"], [" / ", "r"], ["n", "i"], ["z", "isup"]]
+          : [["med ", "r"], ["τ", "i"], ["1", "sub"]];
+      const yl = svgMath(svgCol, 13, pad.t + ph / 2, yTok, { "text-anchor": "middle", "font-size": 9.5 });
       yl.setAttribute("transform", `rotate(-90 13 ${pad.t + ph / 2})`);
     }
 
