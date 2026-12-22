@@ -128,12 +128,30 @@
           <figure class="wiki-figure" id="lab1">
             <div class="fig-controls">
               <div class="fig-control-group">
-                <button class="preset-btn" type="button" data-lab1-beta="0">&beta; = 0</button>
-                <button class="preset-btn" type="button" data-lab1-beta="0.1">&beta; = 0.1</button>
-                <button class="preset-btn" type="button" data-lab1-beta="0.4">&beta; = 0.4</button>
-                <button class="preset-btn" type="button" data-lab1-beta="1">&beta; = 1</button>
+                <span class="param-label">β:</span>
+                <button class="preset-btn" type="button" data-lab1-beta="0">0</button>
+                <button class="preset-btn" type="button" data-lab1-beta="0.1">0.1</button>
+                <button class="preset-btn" type="button" data-lab1-beta="0.4">0.4</button>
+                <button class="preset-btn" type="button" data-lab1-beta="1">1</button>
               </div>
-              <span class="small subtle"><em>W</em>(16, &beta;) &middot; Fig. 1(a) &amp; Fig. S1</span>
+              <div class="fig-control-group">
+                <span class="param-label">Fig. S1:</span>
+                <span class="inline-toggle">
+                  <button type="button" data-lab1-metric="L">L</button>
+                  <button type="button" data-lab1-metric="C">C</button>
+                  <button type="button" data-lab1-metric="lambda2">λ₂</button>
+                  <button type="button" data-lab1-metric="diam">diam</button>
+                </span>
+              </div>
+            </div>
+            <div class="param-row">
+              <span class="param-label">Size <em>n</em>:</span>
+              <button class="preset-btn" type="button" data-lab1-n="all">all</button>
+              <button class="preset-btn" type="button" data-lab1-n="64">64</button>
+              <button class="preset-btn" type="button" data-lab1-n="128">128</button>
+              <button class="preset-btn" type="button" data-lab1-n="256">256</button>
+              <button class="preset-btn" type="button" data-lab1-n="512">512</button>
+              <button class="preset-btn" type="button" data-lab1-n="1024">1024</button>
             </div>
             <div class="slider-row">
               <label for="lab1-theta">Rewiring angle &theta;</label>
@@ -141,14 +159,21 @@
               <span id="lab1-theta-val" class="slider-val">&theta; = 0.10&pi; &middot; &beta; = 0.10</span>
             </div>
             <div id="lab1-stats" class="stat-strip"></div>
-            <div class="plot-frame plot-single-narrow">
-              <svg id="lab1-svg" aria-label="Interactive Watts-Strogatz graph W(16, beta)"></svg>
+            <div class="plot-pair">
+              <div class="plot-frame">
+                <div class="plot-frame-head"><strong><em>W</em>(16, &beta;)</strong><span>Fig. 1(a)</span></div>
+                <svg id="lab1-svg" aria-label="Interactive Watts-Strogatz graph W(16, beta)"></svg>
+              </div>
+              <div class="plot-frame">
+                <div class="plot-frame-head"><strong>Normalized graph invariant</strong><span>Fig. S1, <em>n</em> = 64–1024</span></div>
+                <svg id="lab1-s1-svg" aria-label="Fig. S1 graph invariants versus theta"></svg>
+              </div>
             </div>
             <figcaption>
-              <strong>Figure W1.</strong> Degree-4 Watts-Strogatz graph at <em>n</em> = 16. Preset buttons display
-              the exact graphs drawn in Fig. 1(a) of the Letter; intermediate slider positions draw a deterministic
-              preview using the vertex-major rewiring rule. Blue bonds are unrewired ring edges; red chords are
-              rewired shortcuts.
+              <strong>Figure W1.</strong> Left: degree-4 Watts-Strogatz graph at <em>n</em> = 16 using the cubic
+              B&eacute;zier layout of Fig. 1(a) (presets show exact paper draws; intermediate slider values draw a
+              deterministic preview). Right: normalized invariants from Fig. S1 across all 9 sizes (light to dark
+              blue, <em>n</em> = 64 to 1,024).
             </figcaption>
           </figure>
 
@@ -188,27 +213,43 @@
 
           <figure class="wiki-figure" id="lab2">
             <div class="fig-controls">
-              <div class="slider-row" style="margin:0;flex:1">
-                <label for="lab2-p">Measurement rate <em>p</em> (schematic)</label>
-                <input id="lab2-p" type="range" min="0.05" max="0.65" step="0.05" value="0.20">
-                <span id="lab2-p-val" class="slider-val">p = 0.20</span>
+              <div class="fig-control-group">
+                <span class="param-label">β:</span>
+                <span class="inline-toggle">
+                  <button type="button" data-lab2-beta="1">β = 1</button>
+                  <button type="button" data-lab2-beta="0">β = 0</button>
+                </span>
+                <span class="param-label" style="margin-left:6px">Observable:</span>
+                <span class="inline-toggle">
+                  <button type="button" data-lab2-obs="d_cont">⟨d_cont⟩</button>
+                  <button type="button" data-lab2-obs="k">⟨k⟩/n</button>
+                  <button type="button" data-lab2-obs="phi">Φ_n</button>
+                </span>
               </div>
-              <span class="small subtle">Fig. 1(b–c) &amp; Fig. S2</span>
+              <label class="inline-check"><input id="lab2-curves" type="checkbox" checked> Curves (<em>T</em><sub>enc</sub>, med &tau;<sub>1</sub>, <em>p</em><sub><em>c</em></sub>)</label>
             </div>
-            <div class="plot-frame">
-              <div class="plot-frame-head"><strong>Circuit layer schematic</strong><span>6-qubit illustration (nested <em>Z</em> measurement mask)</span></div>
-              <svg id="lab2-circuit-svg" aria-label="Interactive monitored quantum circuit schematic"></svg>
+            <div class="slider-row">
+              <label for="lab2-p">Measurement rate <em>p</em></label>
+              <input id="lab2-p" type="range" min="0.05" max="0.65" step="0.05" value="0.20">
+              <span id="lab2-p-val" class="slider-val">p = 0.20</span>
             </div>
-            <div class="plot-frame">
-              <div class="plot-frame-head"><strong>Phase diagram</strong><span><em>n</em> = 256, &beta; = 1, 1,000 graphs per rate (downsampled view)</span></div>
-              <svg id="lab2-svg" aria-label="Interactive phase diagram from fig1c_map.csv"></svg>
-              <div id="lab2-readout" class="tooltip-readout">Hover over any cell to inspect <em>n</em> = 256, &beta; = 1 data.</div>
+            <div class="plot-pair">
+              <div class="plot-frame">
+                <div class="plot-frame-head"><strong>Purification circuit</strong><span>Fig. 1(b)</span></div>
+                <svg id="lab2-circuit-svg" aria-label="Fig. 1(b) monitored circuit schematic"></svg>
+              </div>
+              <div class="plot-frame">
+                <div class="plot-frame-head"><strong>(<em>T</em>, <em>p</em>) phase diagram</strong><span>Fig. 1(c) &amp; Fig. S2</span></div>
+                <svg id="lab2-svg" aria-label="Phase diagram from Fig. 1(c) and Fig. S2"></svg>
+                <div id="lab2-readout" class="tooltip-readout">Hover over any cell to inspect data.</div>
+              </div>
             </div>
             <figcaption>
-              <strong>Figure W2.</strong> Top: one layer of random two-qubit Cliffords followed by projective
-              <em>Z</em> measurements; raising <em>p</em> adds measurement sites monotonically under the nested
-              threshold coupling. Bottom: phase diagram at <em>n</em> = 256, &beta; = 1 showing the exposed, encoded,
-              and purified regions; the white-cased curve marks med &tau;<sub>1</sub>.
+              <strong>Figure W2.</strong> Left: the purification-picture circuit schematic of Fig. 1(b); toggling
+              &beta; switches between ring and long-range gates, and <em>p</em> adds red <em>Z</em> measurements
+              monotonically. Right: exact (<em>T</em>, <em>p</em>) colormaps from Fig. 1(c) and Fig. S2
+              (inferno for &langle;<em>d</em><sub>cont</sub> | <em>k</em> &gt; 0&rangle;, viridis for &langle;<em>k</em>&rangle;/<em>n</em>,
+              cividis for &Phi;<sub><em>n</em></sub>; hatched gray denotes fewer than 10% of circuits holding a code).
             </figcaption>
           </figure>
 
@@ -249,46 +290,64 @@
 
           <figure class="wiki-figure" id="lab3">
             <div class="fig-controls">
-              <div class="slider-row" style="margin:0;flex:1">
-                <label for="lab3-arc">Erased arc fraction |<em>A</em>|/<em>n</em></label>
-                <input id="lab3-arc" type="range" min="0.01" max="0.50" step="0.01" value="0.15">
-                <span id="lab3-arc-val" class="slider-val">|A|/n = 0.15</span>
+              <div class="fig-control-group">
+                <span class="param-label">Angle <em>j</em> (a, c):</span>
+                <button class="preset-btn" type="button" data-lab3-j="all">all</button>
+                <button class="preset-btn" type="button" data-lab3-j="0">0</button>
+                <button class="preset-btn" type="button" data-lab3-j="10">10</button>
+                <button class="preset-btn" type="button" data-lab3-j="13">13</button>
+                <button class="preset-btn" type="button" data-lab3-j="18">18</button>
+                <button class="preset-btn" type="button" data-lab3-j="23">23</button>
+                <button class="preset-btn" type="button" data-lab3-j="30">30</button>
+                <button class="preset-btn" type="button" data-lab3-j="49">49</button>
               </div>
-              <span class="small subtle">Fig. 2(a–c) &amp; Figs. S3–S5</span>
+              <span class="inline-toggle">
+                <button id="lab3-rd-main" type="button" class="active">n = 256</button>
+                <button id="lab3-rd-inset" type="button">n = 96–256</button>
+              </span>
+            </div>
+            <div class="param-row">
+              <span class="param-label">β (b):</span>
+              <span class="inline-toggle">
+                <button type="button" data-lab3-b="both">both</button>
+                <button type="button" data-lab3-b="0">0</button>
+                <button type="button" data-lab3-b="1">1</button>
+              </span>
+              <span class="param-label" style="margin-left:6px">Size <em>n</em> (b):</span>
+              <button class="preset-btn" type="button" data-lab3-n="all">all</button>
+              <button class="preset-btn" type="button" data-lab3-n="96">96</button>
+              <button class="preset-btn" type="button" data-lab3-n="128">128</button>
+              <button class="preset-btn" type="button" data-lab3-n="160">160</button>
+              <button class="preset-btn" type="button" data-lab3-n="192">192</button>
+              <button class="preset-btn" type="button" data-lab3-n="224">224</button>
+              <button class="preset-btn" type="button" data-lab3-n="256">256</button>
+            </div>
+            <div class="slider-row">
+              <label for="lab3-arc">Arc fraction |<em>A</em>|/<em>n</em> (b)</label>
+              <input id="lab3-arc" type="range" min="0.01" max="0.50" step="0.01" value="0.15">
+              <span id="lab3-arc-val" class="slider-val">|A|/n = 0.15</span>
             </div>
             <div id="lab3-stats" class="stat-strip"></div>
             <div class="plot-pair">
               <div class="plot-frame">
-                <div class="plot-frame-head"><strong>Prefix mutual information</strong><span>Fig. 2(b), <em>T</em> = 8 log<sub>2</sub><em>n</em></span></div>
-                <svg id="lab3-svg" aria-label="I(A:R)/(2k) versus arc fraction"></svg>
+                <div class="plot-frame-head"><strong>Rate–distance trade-off</strong><span>Fig. 2(a)</span></div>
+                <svg id="lab3-rd-svg" aria-label="Fig. 2(a) rate-distance trade-off"></svg>
               </div>
               <div class="plot-frame">
-                <div class="plot-frame-head"><strong>Domain-wall configuration</strong><span>Depinned vs. pinned to <em>A</em></span></div>
-                <svg id="lab3-wall-svg" aria-label="Domain-wall depinning schematic"></svg>
+                <div class="plot-frame-head"><strong>Prefix mutual information</strong><span>Fig. 2(b)</span></div>
+                <svg id="lab3-svg" aria-label="Fig. 2(b) prefix mutual information"></svg>
               </div>
             </div>
-            <div class="plot-pair">
-              <div class="plot-frame">
-                <div class="plot-frame-head">
-                  <strong>Rate–distance trade-off</strong>
-                  <span class="inline-toggle">
-                    <button id="lab3-rd-main" type="button" class="active">n = 256</button>
-                    <button id="lab3-rd-inset" type="button">n = 96–256</button>
-                  </span>
-                </div>
-                <svg id="lab3-rd-svg" aria-label="Rate-distance trade-off from fig2a_curves.csv"></svg>
-              </div>
-              <div class="plot-frame">
-                <div class="plot-frame-head"><strong>Spectral tension shift &#119967;(&beta;, 0.1, <em>n</em>)</strong><span>Fig. 2(c)</span></div>
-                <svg id="lab3-d-svg" aria-label="Tension shift D(beta, 0.1, n) from fig2c_D.csv"></svg>
-              </div>
+            <div class="plot-frame" style="margin-top:12px">
+              <div class="plot-frame-head"><strong>Spectral tension shift &#119967;(&beta;, 0.1, <em>n</em>)</strong><span>Fig. 2(c)</span></div>
+              <svg id="lab3-d-svg" aria-label="Fig. 2(c) tension shift"></svg>
+              <div id="lab3-d-readout" class="tooltip-readout">Hover over any marker in Fig. 2(c) to read (<em>n</em>, &beta;, &#119967; &plusmn; SE).</div>
             </div>
             <figcaption>
-              <strong>Figure W3.</strong> Top row: conditional mutual information <em>I</em>(<em>A</em>:<em>R</em>)/(2<em>k</em>)
-              versus arc fraction |<em>A</em>|/<em>n</em> and the corresponding depinning schematic. Bottom left:
-              mean contiguous distance versus logical rate (Fig. 2(a)). Bottom right: grounded-minus-bulk Laplacian
-              log-determinant difference &#119967;(&beta;, 0.1, <em>n</em>) (Fig. 2(c)); &#119967;/2 is the difference
-              between spectral contributions to the pinned and bulk tension densities (Sec. S5.D).
+              <strong>Figure W3.</strong> Exact base panels of Fig. 2(a–c). Open circles in (a) mark
+              <em>p</em> &simeq; <em>p</em><sub><em>c</em></sub>/2; bottom ticks in (b) mark &langle;<em>A</em>*&rangle;/<em>n</em>
+              across all 6 sizes <em>n</em> = 96–256; dashed line in (c) marks &#119967; = 0 (&#119967;/2 is the
+              spectral tension contribution difference, Sec. S5.D).
             </figcaption>
           </figure>
 
@@ -320,29 +379,35 @@
 
           <figure class="wiki-figure" id="lab4">
             <div class="fig-controls">
-              <div class="slider-row" style="margin:0;flex:1">
-                <label for="lab4-e">Erasure probability <em>e</em></label>
-                <input id="lab4-e" type="range" min="-4" max="-0.7" step="0.1" value="-2.0">
-                <span id="lab4-e-val" class="slider-val">e &approx; 1.00&times;10<sup>&minus;2</sup></span>
+              <div class="fig-control-group">
+                <span class="param-label">β:</span>
+                <span class="inline-toggle">
+                  <button type="button" data-lab4-beta="both">both</button>
+                  <button type="button" data-lab4-beta="0">0</button>
+                  <button type="button" data-lab4-beta="1">1</button>
+                </span>
+                <span class="param-label" style="margin-left:6px">Codes:</span>
+                <span class="inline-toggle">
+                  <button type="button" data-lab4-codes="both">both</button>
+                  <button type="button" data-lab4-codes="all">all</button>
+                  <button type="button" data-lab4-codes="d2">d ≥ 2</button>
+                </span>
               </div>
               <span class="small subtle">Fig. 2(d) &middot; <em>n</em> = 256, <em>T</em> = 64</span>
             </div>
+            <div class="slider-row">
+              <label for="lab4-e">Erasure probability <em>e</em></label>
+              <input id="lab4-e" type="range" min="-4" max="-0.55" step="0.05" value="-2.0">
+              <span id="lab4-e-val" class="slider-val">e &approx; 1.00&times;10<sup>&minus;2</sup></span>
+            </div>
             <div id="lab4-stats" class="stat-strip"></div>
-            <div class="plot-pair">
-              <div class="plot-frame">
-                <div class="plot-frame-head"><strong>Failure probability &langle;<em>P</em><sub><em>f</em></sub>(<em>e</em>)&rangle;</strong><span>solid: all codes &middot; dashed: <em>d</em> &ge; 2</span></div>
-                <svg id="lab4-svg" aria-label="Mean i.i.d. erasure failure probability versus e"></svg>
-              </div>
-              <div class="plot-frame">
-                <div class="plot-frame-head"><strong>Distance composition &amp; retention</strong><span>1,000 graphs per geometry</span></div>
-                <svg id="lab4-bars-svg" aria-label="Postselection retention bars from fig2d_shares.csv"></svg>
-              </div>
+            <div class="plot-frame plot-single-narrow">
+              <svg id="lab4-svg" aria-label="Fig. 2(d) i.i.d. erasure failure probability"></svg>
             </div>
             <figcaption>
-              <strong>Figure W4.</strong> Left: i.i.d. erasure failure probability with and without postselection to
-              <em>d</em> &ge; 2. Slope guides indicate linear (&sim; <em>e</em>) and quadratic (&sim; <em>e</em><sup>2</sup>)
-              asymptotics. Right: fraction of trajectories retaining <em>d</em> &ge; 2 at <em>n</em> = 256,
-              <em>T</em> = 64.
+              <strong>Figure W4.</strong> Exact Fig. 2(d) base plot: blue circles (&beta; = 0) and red squares
+              (&beta; = 1), filled for all codes and open for <em>d</em> &ge; 2, with &plusmn;1 SE bars, slope guides
+              &prop; <em>e</em> and &prop; <em>e</em><sup>2</sup>, and the retention-fraction inset bars.
             </figcaption>
           </figure>
 
@@ -381,39 +446,61 @@
 
           <figure class="wiki-figure" id="lab5">
             <div class="fig-controls">
-              <div class="inline-toggle" aria-label="Encoding front axis">
-                <button id="lab5-raw" type="button" class="active">Raw depth T</button>
-                <button id="lab5-collapse" type="button">Collapsed u</button>
+              <div class="fig-control-group">
+                <span class="inline-toggle" aria-label="Encoding front axis">
+                  <button id="lab5-raw" type="button" class="active">Raw T</button>
+                  <button id="lab5-collapse" type="button">Collapsed u</button>
+                  <button id="lab5-var" type="button">Φ_n(1−Φ_n)</button>
+                </span>
+                <span class="param-label" style="margin-left:6px">β:</span>
+                <span class="inline-toggle">
+                  <button type="button" data-lab5-beta="both">both</button>
+                  <button type="button" data-lab5-beta="0">0</button>
+                  <button type="button" data-lab5-beta="1">1</button>
+                </span>
               </div>
-              <span class="small subtle">Fig. 3(a–d) &amp; Figs. S6–S7 &middot; <em>p</em> &approx; <em>p</em><sub><em>c</em></sub>/2</span>
+              <label class="inline-check"><input id="lab5-fits" type="checkbox" checked> Fits (d)</label>
+            </div>
+            <div class="param-row">
+              <span class="param-label">Size <em>n</em> (a, b):</span>
+              <button class="preset-btn" type="button" data-lab5-n="all">all</button>
+              <button class="preset-btn" type="button" data-lab5-n="256">256</button>
+              <button class="preset-btn" type="button" data-lab5-n="512">512</button>
+              <button class="preset-btn" type="button" data-lab5-n="1024">1024</button>
+              <button class="preset-btn" type="button" data-lab5-n="2048">2048</button>
+              <button class="preset-btn" type="button" data-lab5-n="4096">4096</button>
             </div>
             <div class="plot-pair">
               <div class="plot-frame">
-                <div class="plot-frame-head"><strong>Encoding fronts &Phi;<sub><em>n</em></sub>(<em>T</em>)</strong><span>Fig. 3(a–b)</span></div>
-                <svg id="lab5-front-svg" aria-label="Encoding fronts Phi_n(T)"></svg>
+                <div class="plot-frame-head"><strong>Encoding fronts</strong><span>Fig. 3(a–b)</span></div>
+                <svg id="lab5-front-svg" aria-label="Fig. 3(a-b) encoding fronts"></svg>
               </div>
               <div class="plot-frame">
                 <div class="plot-frame-head"><strong>Median depth <em>T</em><sub>enc</sub> vs. <em>n</em></strong><span>Fig. 3(d)</span></div>
-                <svg id="lab5-scale-svg" aria-label="Encoding depth T_enc versus n"></svg>
+                <svg id="lab5-scale-svg" aria-label="Fig. 3(d) T_enc versus n"></svg>
               </div>
             </div>
             <div class="plot-pair">
               <div class="plot-frame">
-                <div class="plot-frame-head"><strong><em>T</em><sub>enc</sub> vs. <em>T</em><sub>1/<em>n</em></sub></strong><span>Fig. 3(c), <em>n</em> = 2,048, &beta; = 1</span></div>
-                <svg id="lab5-3c-svg" aria-label="Fig 3c T_enc versus T_1/n"></svg>
+                <div class="plot-frame-head"><strong>&langle;&ell; | <em>k</em> &gt; 0&rangle;/<em>n</em>, <em>T</em><sub>enc</sub>, <em>T</em><sub>1/<em>n</em></sub></strong><span>Fig. 3(c)</span></div>
+                <svg id="lab5-3c-svg" aria-label="Fig. 3(c) exposed qubits heatmap"></svg>
+                <div id="lab5-3c-readout" class="tooltip-readout">Hover over any cell in Fig. 3(c) to read (<em>p</em>, <em>T</em>, &langle;&ell;&rangle;/<em>n</em>).</div>
               </div>
               <div class="plot-frame">
-                <div class="plot-frame-head"><strong>Fractional drop &Delta;<em>T</em><sub>enc</sub>(&beta;)/&Delta;<em>T</em><sub>enc</sub>(1)</strong><span>Fig. S7(b), 50 angles</span></div>
-                <svg id="lab5-s7-svg" aria-label="Fig S7b encoding speedup between ends"></svg>
+                <div class="plot-frame-head">
+                  <strong>Between the ends</strong>
+                  <span class="inline-toggle">
+                    <button id="lab5-s7b" type="button" class="active">Fig. S7(b)</button>
+                    <button id="lab5-s7a" type="button">Fig. S7(a)</button>
+                  </span>
+                </div>
+                <svg id="lab5-s7-svg" aria-label="Fig. S7 encoding time between ends"></svg>
               </div>
             </div>
             <figcaption>
-              <strong>Figure W5.</strong> Top left: encoding fronts across system sizes, toggled between raw depth
-              <em>T</em> and rescaled coordinate <em>u</em> = (<em>T</em> &minus; <em>T</em><sub>enc</sub>)/<em>w</em>.
-              Top right: log–log scaling of <em>T</em><sub>enc</sub> up to <em>n</em> = 32,768. Bottom left:
-              typical encoding depth <em>T</em><sub>enc</sub> compared with mean-exposure depth
-              <em>T</em><sub>1/<em>n</em></sub>. Bottom right: fraction of the endpoint depth reduction captured at
-              intermediate &beta;.
+              <strong>Figure W5.</strong> Exact base panels of Fig. 3(a–d) and Fig. S7. Filled circles in (d) denote
+              &ge;10<sup>3</sup> graphs; open circles denote 100 graphs. Fig. 3(c) displays the <code>YlOrBr</code>
+              colormap with light blue below 1/<em>n</em> and hatched gray where no circuit holds a code.
             </figcaption>
           </figure>
 
@@ -422,7 +509,7 @@
           <p>
             To map the purification phase transition continuously from the local ring to fully rewired graphs,
             finite-size scaling (FSS) analyzes med &tau;<sub>1</sub> across 9 system sizes
-            (<em>n</em> = 64 to 1,024; 5 sizes are drawn in the collapse viewer below) at all 50 Fisher-Rao angles
+            (<em>n</em> = 64 to 1,024; all 9 sizes are shown in the collapse viewer below) at all 50 Fisher-Rao angles
             &theta;<sub><em>j</em></sub> = <em>j</em>&pi;/98.
           </p>
           <div class="eq-block">
@@ -445,15 +532,33 @@
           <figure class="wiki-figure" id="lab6">
             <div class="fig-controls">
               <div class="fig-control-group">
-                <button class="preset-btn" type="button" data-lab6-j="0">j=0</button>
-                <button class="preset-btn" type="button" data-lab6-j="10">j=10</button>
-                <button class="preset-btn" type="button" data-lab6-j="13">j=13</button>
-                <button class="preset-btn" type="button" data-lab6-j="18">j=18</button>
-                <button class="preset-btn" type="button" data-lab6-j="23">j=23</button>
-                <button class="preset-btn" type="button" data-lab6-j="30">j=30</button>
-                <button class="preset-btn" type="button" data-lab6-j="49">j=49</button>
+                <span class="param-label">Angle <em>j</em>:</span>
+                <button class="preset-btn" type="button" data-lab6-j="0">0</button>
+                <button class="preset-btn" type="button" data-lab6-j="10">10</button>
+                <button class="preset-btn" type="button" data-lab6-j="13">13</button>
+                <button class="preset-btn" type="button" data-lab6-j="18">18</button>
+                <button class="preset-btn" type="button" data-lab6-j="23">23</button>
+                <button class="preset-btn" type="button" data-lab6-j="30">30</button>
+                <button class="preset-btn" type="button" data-lab6-j="49">49</button>
               </div>
-              <span class="small subtle">Fig. 4(a–d) &amp; Figs. S8–S10</span>
+              <div class="fig-control-group">
+                <span class="param-label"><em>n</em><sub>max</sub> (S10):</span>
+                <span class="inline-toggle">
+                  <button type="button" data-lab6-nmax="1024">1024</button>
+                  <button type="button" data-lab6-nmax="512">512</button>
+                  <button type="button" data-lab6-nmax="256">256</button>
+                  <button type="button" data-lab6-nmax="all">all</button>
+                </span>
+              </div>
+            </div>
+            <div class="param-row">
+              <span class="param-label">Size <em>n</em> (collapse):</span>
+              <button class="preset-btn" type="button" data-lab6-n="all">all</button>
+              <button class="preset-btn" type="button" data-lab6-n="64">64</button>
+              <button class="preset-btn" type="button" data-lab6-n="128">128</button>
+              <button class="preset-btn" type="button" data-lab6-n="256">256</button>
+              <button class="preset-btn" type="button" data-lab6-n="512">512</button>
+              <button class="preset-btn" type="button" data-lab6-n="1024">1024</button>
             </div>
             <div class="slider-row">
               <label for="lab6-j">Angle index <em>j</em> (0 = ring, 49 = &beta;=1)</label>
@@ -463,42 +568,36 @@
             <div id="lab6-stats" class="stat-strip"></div>
             <div class="plot-pair">
               <div class="plot-frame">
-                <div class="plot-frame-head"><strong>Critical rate <em>p</em><sub><em>c</em></sub>(&theta;)</strong><span>Fig. 4(a)</span></div>
+                <div class="plot-frame-head"><strong>Critical rate <em>p</em><sub><em>c</em></sub>(&theta;)</strong><span>Fig. 4(a) / S10(a)</span></div>
                 <svg id="lab6-pc-svg" aria-label="Critical measurement rate p_c versus theta"></svg>
               </div>
               <div class="plot-frame">
-                <div class="plot-frame-head"><strong>Exponents &nu;(&theta;) and <em>z</em>(&theta;)</strong><span>Fig. 4(b)</span></div>
+                <div class="plot-frame-head"><strong>Exponents &nu;(&theta;) and <em>z</em>(&theta;)</strong><span>Fig. 4(b) / S10(b–c)</span></div>
                 <svg id="lab6-exp-svg" aria-label="Critical exponents nu and z versus theta"></svg>
               </div>
             </div>
             <div class="plot-pair">
               <div class="plot-frame">
-                <div class="plot-frame-head"><strong>Algebraic connectivity &lambda;<sub>2</sub>(&theta;)/&lambda;<sub>2</sub>(0)</strong><span>Fig. 4(a) inset</span></div>
+                <div class="plot-frame-head"><strong>Algebraic connectivity gain</strong><span>Fig. 4(a) inset, <em>n</em> = 64–256</span></div>
                 <svg id="lab6-lam-svg" aria-label="Algebraic connectivity gain versus angle"></svg>
               </div>
               <div class="plot-frame">
                 <div class="plot-frame-head">
-                  <strong>Scaling collapse</strong>
-                  <span style="display:inline-flex;gap:6px;flex-wrap:wrap">
-                    <span class="inline-toggle">
-                      <button id="lab6-col-b0" type="button">Ring</button>
-                      <button id="lab6-col-b1" type="button" class="active">&beta;=1</button>
-                    </span>
-                    <span class="inline-toggle">
-                      <button id="lab6-col-p" type="button">Raw p</button>
-                      <button id="lab6-col-x" type="button" class="active">Collapsed x</button>
-                    </span>
+                  <strong>FSS collapse</strong>
+                  <span class="inline-toggle">
+                    <button id="lab6-col-x" type="button" class="active">Collapsed x</button>
+                    <button id="lab6-col-inset" type="button">med τ₁/n^z</button>
+                    <button id="lab6-col-raw" type="button">Raw med τ₁</button>
                   </span>
                 </div>
-                <svg id="lab6-col-svg" aria-label="Scaling collapse explorer for Fig 4c and 4d"></svg>
+                <svg id="lab6-col-svg" aria-label="Fig. 4(c-d) and Fig. S8 collapse"></svg>
               </div>
             </div>
             <figcaption>
-              <strong>Figure W6.</strong> Top: fitted <em>p</em><sub><em>c</em></sub>, &nu;, and <em>z</em> across
-              all 50 Fisher-Rao anchors from the 9-size FSS fit (parenthetical errors denote standard uncertainty in
-              the last digit, e.g., 0.1447(6) = 0.1447 &plusmn; 0.0006). Bottom: algebraic connectivity gain
-              &lambda;<sub>2</sub>(&theta;)/&lambda;<sub>2</sub>(0) and interactive collapse of 5 representative
-              sizes between raw <em>p</em> and rescaled coordinate <em>x</em>.
+              <strong>Figure W6.</strong> Exact base panels of Fig. 4(a–d), Fig. S8 (all 7 angles and 9 sizes
+              <em>n</em> = 64–1,024), and Fig. S10 (varying <em>n</em><sub>max</sub>). Selecting an angle preset
+              updates the collapse panel directly; parenthetical errors in the prose denote standard uncertainty in
+              the last digit.
             </figcaption>
           </figure>
 

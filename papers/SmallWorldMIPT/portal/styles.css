@@ -493,8 +493,48 @@ pre code {
 }
 
 .plot-single-narrow {
-  max-width: 520px;
+  max-width: 560px;
   margin: 0 auto;
+}
+
+.param-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.param-label {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.inline-check input {
+  accent-color: var(--accent);
+}
+
+.plot-pair-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.plot-pair-3 .plot-frame + .plot-frame {
+  margin-top: 0;
 }
 
 .plot-pair {
