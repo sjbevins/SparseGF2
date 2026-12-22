@@ -2,7 +2,7 @@
 # the tag v2.0.0 and the branch v2-legacy; do not install both in one environment.
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -11,7 +11,8 @@ dynamic = ["version"]
 description = "SparseGF2: a fast stabilizer-circuit simulator for monitored Clifford circuits, verified against Stim."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "sjbevins", email = "sjbevins64@gmail.com" }]
 dependencies = [
     "numpy>=1.26",

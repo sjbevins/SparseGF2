@@ -4,6 +4,7 @@ computations), refuses what a capped or short record cannot answer, writes a REA
 when a figure helper needs it."""
 
 import json
+import shutil
 
 import numpy as np
 import pytest
@@ -201,6 +202,117 @@ def test_depths_and_row_sets(stored):
         st.trajectories(16, "0.05", rows=99)
     sub = st.trajectories(16, "0.2").subset(np.array([1, 1, 3]))
     assert sub.rows == 3 and np.array_equal(sub.k[0], sub.k[1])
+
+
+def test_open_reads_no_condition_until_conditions_is_asked(stored, monkeypatch):
+    tmp, cfg = stored
+    read = store.read
+
+    def refuse(*a, **k):
+        raise AssertionError("sd.open read a stored condition")
+
+    monkeypatch.setattr(store, "read", refuse)
+    st = sd.open(cfg)
+    assert st.sizes == [16, 24] and st.depth(24) == 40
+    monkeypatch.setattr(store, "read", read)
+    assert all(c["done"] and c["stored"] == c["rows"] for c in st.conditions())
+    assert st.first_passage(16, "0.05").times.shape == (24,)
+
+
+def test_first_passage_from_the_store_is_the_trajectories_one(stored):
+    tmp, cfg = stored
+    st = sd.open(cfg)
+    for n in (16, 24):
+        for p in ("0.05", "0.2"):
+            tr = st.trajectories(n, p)
+            order = np.lexsort((tr.circuit, tr.graph))
+            want = tr.first_passage(2)
+            got = st.first_passage(n, p, q=2)
+            assert np.array_equal(got.times, want.times[order])
+            assert np.array_equal(got.observed, want.observed[order])
+            assert np.array_equal(got.never, want.never[order]) and got.T == want.T
+    assert st.first_passage(16, "0.05", rows=5).times.shape == (5,)
+
+
+def test_open_reads_another_data_folder(stored):
+    tmp, cfg = stored
+    elsewhere = tmp / "copy_of_data"
+    if not elsewhere.exists():
+        shutil.copytree(tmp / "data", elsewhere)
+    st = sd.open(cfg, data=elsewhere)
+    assert st.data == elsewhere.resolve()
+    assert np.array_equal(
+        st.first_passage(16, "0.2").times, sd.open(cfg).first_passage(16, "0.2").times
+    )
+
+
+def test_first_passage_under_a_stop_rule(tmp_path):
+    """The same circuits with and without circuit.stop_at_distance: trajectories() refuses the stopped rows past their
+    stop, and first_passage() reads them, equal to the full run's first passages."""
+    stop = {"stop_at_distance": {"at_least": 2, "not_before": 0}}
+    full = _cfg(tmp_path, "full", location={"data": "full"}, sizes=[16])
+    ended = _cfg(tmp_path, "ended", location={"data": "ended"}, sizes=[16], circuit=stop)
+    assert study("run", full) == 0 and study("run", ended) == 0
+    a, b = sd.open(full), sd.open(ended)
+    with pytest.raises(ValueError, match="stop rule"):
+        b.trajectories(16, "0.05")
+    for p in ("0.05", "0.2"):
+        x, y = a.first_passage(16, p), b.first_passage(16, p)
+        assert np.array_equal(x.times, y.times) and np.array_equal(x.observed, y.observed)
+        assert np.array_equal(x.never, y.never)
+    assert a.first_passage(
+        16, "0.05"
+    ).observed.any()  # the test compares reached rows, not only censored ones
+
+
+def test_records_at_reads_what_trajectories_read(tmp_path):
+    """A study recording d_cont at every layer and again at given depths: records_at's k and at_depths d_cont equal
+    trajectories() at those layers, row for row in (graph, circuit) order."""
+    layers = [0, 5, 12, 30]
+    rec = ["k", "d_cont", {"name": "at_depths", "depths": layers, "observables": ["d_cont"]}]
+    cfg = _cfg(
+        tmp_path,
+        sizes=[16],
+        depth={"scaling": "const", "coefficient": 30},
+        record=rec,
+        circuit={"circuits_per_graph": 2},
+    )
+    assert study("run", cfg) == 0
+    st = sd.open(cfg)
+    for p in ("0.05", "0.2"):
+        tr = st.trajectories(16, p)
+        order = np.lexsort((tr.circuit, tr.graph))
+        many = st.records_at(16, p, layers)
+        for t in layers:
+            one = st.records_at(16, p, t)
+            assert np.array_equal(one["k"], many[t]["k"]) and np.array_equal(
+                one["k"], tr.k[order, t]
+            )
+            assert np.array_equal(one["at_depths"]["dcont"].astype(np.int64), tr.d[order, t])
+            assert np.array_equal(one["graph"], tr.graph[order]) and np.array_equal(
+                one["circuit"], tr.circuit[order]
+            )
+        assert "at_depths" not in st.records_at(16, p, 7)  # not a recorded layer: k only
+    assert st.records_at(16, "0.2", 12, rows=3)["k"].shape == (6,)
+
+
+def test_k_passage_is_the_first_layer_with_k_at_most_level(stored):
+    tmp, cfg = stored
+    st = sd.open(cfg)
+    for n in (16, 24):
+        for p in ("0.05", "0.2"):
+            tr = st.trajectories(n, p)
+            order = np.lexsort((tr.circuit, tr.graph))
+            for level in (0, 1, 3):
+                got = st.k_passage(n, p, level)
+                k = tr.k[order]
+                hit = (k <= level).any(axis=1)
+                want = np.where(hit, np.argmax(k <= level, axis=1), tr.T)
+                assert np.array_equal(got.times, want.astype(float)) and np.array_equal(
+                    got.observed, hit
+                )
+            pur = tr.purification()
+            assert np.array_equal(st.k_passage(n, p, 0).times, pur.times[order])
 
 
 def test_a_capped_record_answers_only_what_it_can(tmp_path):

@@ -214,7 +214,8 @@ distance, and one stored capped below what `record` asks is recorded again (`rer
 
 Three more kinds are recorded only at the layers their `depths` name, each with its own checkpoints, so none of them
 changes a trajectory. Every one needs `depths` (a list of layers, at most the condition's depth, or per size
-`{"64": [...], "default": [...]}`). They are checked by `check`, run by `run`, compared by `verify` and covered by the
+`{"64": [...], "default": [...]}`; a key for a size the config does not run is unused, so a config shrinks by deleting
+sizes). They are checked by `check`, run by `run`, compared by `verify` and covered by the
 digests.
 
 **`at_depths`**: d_cont and/or N_log at the listed layers only, instead of at every layer.
@@ -440,8 +441,20 @@ G, se = tr.good_fraction(q=2)  # G(T) = P(k(T) > 0 and d_cont(T) >= 2), with its
 
 `tr.k`, `tr.d` (d_cont, 0 where k = 0), `tr.alive`, `tr.first_passage(q)` (censored first-passage times: never average
 them with their −1 entries; use the survival function or Kaplan-Meier, `studydata.km_quantiles`) and the other
-quantities are documented in the module's docstring. `sparsegf2.study.store.read(folder, ...)` gives the raw
-segments, merged row by row. Averages over graphs should give each graph equal weight (average the circuits of a
+quantities are documented in the module's docstring.
+
+`studydata.open(config, data=DIR)` reads another data folder than the config's `location.data` (a copy, or the same
+study regenerated elsewhere); opening reads no condition, so it is immediate however large the study. Three readers take
+one condition straight from its stored change points, the config's rows in (graph, circuit) order, and also read rows a
+stop rule ended early (`trajectories()` refuses them past their stop):
+
+```python
+fp = st.first_passage(n=16, p="0.3", q=2, beta="0")   # T_ex: the first layer with k > 0 and d_cont >= 2 (a FirstPassage)
+tau = st.k_passage(n=16, p="0.3", level=1, beta="0")  # tau_1: the first layer with k <= 1, censored at the depth
+rec = st.records_at(n=16, p="0.3", T=8, beta="0")     # k and every record taken at given depths, at layer 8 (or a list)
+```
+
+`sparsegf2.study.store.read(folder, ...)` gives the raw segments, merged row by row. Averages over graphs should give each graph equal weight (average the circuits of a
 graph first) and take errors from the graph means; the module's functions do.
 
 ## The data folder
@@ -453,7 +466,9 @@ graph first) and take errors from the graph means; the module's functions do.
       seg-t<from>-<to>-<part>.npz       one file per segment of rows over layers from..to
   graphs/n<nnnn>_<stratum>.npz          the cached graphs of (n, beta)
   resolved/                             what plan worked out: betas, rates, depths, conditions, mixture, study
-      study.json                        format ws-survey/1, graphs, seeds, circuit, the engine record
+      study.json                        format ws-survey/1, graphs, seeds, the circuit settings every condition
+                                        shares (not the stop rule: that is per condition, in condition.json),
+                                        the engine record
       engines.json                      the engines adopted by verify --adopt (when any)
   analysis/<name>/                      the analyses' outputs
   .lock                                 held by the running writer

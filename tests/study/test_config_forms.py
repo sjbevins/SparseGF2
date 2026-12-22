@@ -126,8 +126,8 @@ def problems(raw, base=None):
             "must be a list of layers, such as [8, 16, 32], or per size",
         ),
         (
-            {"record": ["k", {"name": "site_information", "depths": {"99": [8], "default": [1]}}]},
-            'key "99" names no size of "sizes" (64, 128)',
+            {"record": ["k", {"name": "site_information", "depths": {"099": [8], "default": [1]}}]},
+            'key "099" is not a size',
         ),
         (
             {"record": ["k", {"name": "site_information", "depths": {"64": [8]}}]},
@@ -187,6 +187,10 @@ def test_site_information_depths_and_readers():
     c = check(build(record=["k", {"name": "site_information", "depths": per}]))
     assert site_depths(c, 64) == (4,) and site_depths(c, 128) == (1, 2)
     assert site_depths(check(build()), 64) == ()
+    # a key for a size the config does not run is unused (a config shrinks by deleting sizes)
+    wider = {"64": [4], "128": [2], "4096": [8]}
+    c = check(build(record=["k", {"name": "site_information", "depths": wider}]))
+    assert site_depths(c, 64) == (4,) and site_depths(c, 128) == (2,)
     off = check(build(record=["k", {"name": "site_information", "depths": [8], "enabled": False}]))
     assert off["record_off"] == ["site_information"] and "site_depths" not in off
     switched = check(build(record=["k", {"name": "site_information", "enabled": False}]))

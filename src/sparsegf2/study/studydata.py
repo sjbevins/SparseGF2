@@ -129,20 +129,25 @@ def _crossings_of(G: np.ndarray, q: float) -> np.ndarray:
 # ---------------------------------------------------------------------------
 
 
-def open(config) -> Study:  # noqa: A001 - the module reads as sd.open(...)
-    """The study of a config file (any config of the study: they share its data folder)."""
+def open(config, data=None) -> Study:  # noqa: A001 - the module reads as sd.open(...)
+    """The study of a config file (any config of the study: they share its data folder). data: read this data folder
+    instead of the config's location.data (a copy of the data, or the same study regenerated elsewhere)."""
     cfg = config_mod.load(config)
+    if data is not None:
+        cfg["location"]["data"] = str(Path(data).resolve())
     if cfg["sampling"]["mode"] != "direct":
         raise ValueError(
             "studydata reads direct-sampling studies; for a mixture design use derive.mixture_load"
         )
-    return Study(cfg, planner.make(cfg))
+    # no scan of the stored conditions: the readers read the store themselves, and conditions() scans on demand
+    return Study(cfg, planner.make(cfg, scan=False))
 
 
 @dataclass
 class Study:
     cfg: dict
     plan: planner.Plan
+    _scanned: planner.Plan | None = field(default=None, repr=False)
 
     @property
     def name(self) -> str:
@@ -173,9 +178,11 @@ class Study:
 
     def conditions(self) -> list[dict]:
         """The config's conditions: n, beta, p, depth T, rows asked, rows stored, done (stored to T), d_cont recorded
-        and its cap."""
+        and its cap. The first call reads every stored condition (a large study takes a while); later calls reuse it."""
+        if self._scanned is None:
+            self._scanned = planner.make(self.cfg)
         out = []
-        for c in self.plan.conditions:
+        for c in self._scanned.conditions:
             out.append(
                 {
                     "n": c.n,
@@ -315,6 +322,123 @@ class Study:
             site_layers=tuple(layers),
             sites=sites,
         )
+
+    def _read(self, n: int, p: str, beta, **want) -> tuple[dict, str]:
+        """store.read of one condition (the keyword arguments say what to read), and p as its folder names it."""
+        pt = self._point(beta)
+        p = _token(p)
+        folder = store.condition_dir(self.data, n, pt.tag, p)
+        if not store.segments(folder):
+            raise FileNotFoundError(
+                f"n={n} {pt.key_label} p={p}: nothing stored in {folder}; `sparsegf2 study run` simulates "
+                "it once a config lists it"
+            )
+        return store.read(folder, **want), p
+
+    def _rows(self, s: dict, n: int, p: str, rows) -> np.ndarray:
+        """The rows asked ("config": graphs 0..G-1 of the config, or a number G) in (graph, circuit) order, so that
+        row g * C + c is graph g, circuit c; refuses a condition that does not store them all."""
+        C = self.cfg["circuit"]["circuits_per_graph"]
+        G = planner.graphs_for(self.cfg, n) if rows == "config" else int(rows)
+        keep = np.flatnonzero((s["g"] < G) & (s["c"] < C))
+        if len(keep) < G * C:
+            raise ValueError(
+                f"n={n} p={p}: {len(keep)} of the {G * C} rows asked are stored; run `sparsegf2 study run`"
+            )
+        return keep[np.lexsort((s["c"][keep], s["g"][keep]))]
+
+    def first_passage(
+        self,
+        n: int,
+        p: str,
+        q: int = 2,
+        beta: str | None = None,
+        depth: int | None = None,
+        rows="config",
+    ) -> FirstPassage:
+        """T_ex = min{t >= 1 : k(t) > 0, d_cont(t) >= q} of one condition, as Trajectories.first_passage(q) gives it,
+        but read from the stored change points, so that it also reads the rows a stop rule (circuit.stop_at_distance)
+        ended at their first passage. Censored at the depth T (default: the config's) when a row still holds a code;
+        never when it purified first. Rows as _rows gives them."""
+        s, p = self._read(n, p, beta, want_dcont=True)
+        if not s["dcont"]:
+            raise ValueError(f"n={n} p={p}: d_cont is not recorded")
+        if s["dcont_cap"] is not None and q > int(s["dcont_cap"]):
+            raise ValueError(
+                f"n={n} p={p}: d_cont is recorded capped at {s['dcont_cap']}, so d_cont >= {q} is unknown"
+            )
+        T = int(depth if depth is not None else self.depth(n, self._point(beta).key))
+        idx = self._rows(s, n, p, rows)
+        # d_cont is stored as runs (row, first layer, value), sorted by row and layer; a run holds its value until the
+        # row's next run starts, so a run of value >= q holds layer max(start, 1) when that comes before the next run
+        row, start, value = s["dcont_row"], s["dcont_start"].astype(np.int64), s["dcont_value"]
+        nxt = np.full(len(row), np.iinfo(np.int64).max)
+        same = row[1:] == row[:-1]
+        nxt[:-1][same] = start[1:][same]
+        at = np.maximum(start, 1)
+        hit = (value >= q) & (at < nxt)
+        first = np.full(len(s["g"]), -1, np.int64)
+        r, i = np.unique(row[hit], return_index=True)
+        first[r] = at[hit][i]
+        purified = s["first_passage"][:, 0].astype(
+            np.int64
+        )  # the first layer with k = 0; -1: never
+        reached = (first >= 1) & (first <= T) & ((purified < 0) | (first < purified))
+        held = ((purified < 0) | (purified > T)) & ~reached
+        if (~reached[idx] & (s["known"][idx] < T)).any():
+            raise ValueError(
+                f"n={n} p={p}: some rows are stored only to a layer before {T}; read a smaller depth"
+            )
+        return FirstPassage(
+            np.where(reached, first, T).astype(float)[idx], reached[idx], ~(reached | held)[idx], T
+        )
+
+    def k_passage(
+        self,
+        n: int,
+        p: str,
+        level: int = 0,
+        beta: str | None = None,
+        depth: int | None = None,
+        rows="config",
+    ) -> FirstPassage:
+        """tau_l = the first layer with k <= level (level 0: purification) of one condition, censored at the depth T
+        (default: the config's). Reads only the first passages, so it also reads rows a stop rule ended after their
+        tau_l. Rows as _rows gives them."""
+        s, p = self._read(n, p, beta, want_dcont=False)
+        T = int(depth if depth is not None else self.depth(n, self._point(beta).key))
+        idx = self._rows(s, n, p, rows)
+        fp = s["first_passage"][idx, level].astype(np.int64)
+        reached = (fp >= 0) & (fp <= T)
+        if (~reached & (s["known"][idx] < T)).any():
+            raise ValueError(
+                f"n={n} p={p}: some rows are stored only to a layer before {T}; read a smaller depth"
+            )
+        return FirstPassage(
+            np.where(reached, fp, T).astype(float), reached, np.zeros(len(idx), bool), T
+        )
+
+    def records_at(self, n: int, p: str, T, beta: str | None = None, rows="config") -> dict:
+        """k and the records taken at given depths (at_depths, erasure, prefix_information) of one condition at layer T:
+        {"graph", "circuit", "k", kind: {array: rows x ...}} with the rows as _rows gives them. T may be a list of
+        layers: then {T: that dict}. A row that purified before T holds the values of a layer without a code."""
+        s, p = self._read(n, p, beta, want_extras=True)
+        idx = self._rows(s, n, p, rows)
+        layers = [int(t) for t in np.atleast_1d(T)]
+        out = {}
+        for t in layers:
+            if (s["known"][idx] < t).any():
+                raise ValueError(f"n={n} p={p}: some rows are stored only to a layer before {t}")
+            out[t] = {
+                "graph": s["g"][idx].astype(np.int64),
+                "circuit": s["c"][idx].astype(np.int64),
+                "k": store.k_of(s["first_passage"][idx], t)[:, t].astype(np.int64),
+            }
+            for kind, e in (s.get("extras") or {}).items():
+                if t in e["layers"]:
+                    i = e["layers"].index(t)
+                    out[t][kind] = {name: a[idx, i] for name, a in e["arrays"].items()}
+        return out if np.ndim(T) else out[layers[0]]
 
     def analysis_folder(self, name: str) -> Path:
         """<data>/analysis/NAME (created): where a set of figures goes, one numbered folder per figure and a README."""

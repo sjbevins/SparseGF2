@@ -1049,8 +1049,9 @@ def _layers(v, where: str, errors: list) -> bool:
 
 
 def _site_depths(d, where: str, cfg: dict, errors: list) -> bool:
-    """The depths of site_information: a list of layers, or {"<n>": [layers], "default": [layers]}, which without
-    "default" must give every size switched on, and whose keys must be sizes of "sizes"."""
+    """The depths of a record taken at given layers: a list of layers, or {"<n>": [layers], "default": [layers]},
+    which without "default" must give every size switched on. Keys are sizes; a key for a size the config does not
+    run is unused, as in rate and depth tables, so a config shrinks by deleting sizes."""
     if isinstance(d, list):
         return _layers(d, where, errors)
     if not isinstance(d, dict) or not d:
@@ -1060,16 +1061,12 @@ def _site_depths(d, where: str, cfg: dict, errors: list) -> bool:
         )
         return False
     ok = True
-    sizes = [
-        n for n in (cfg.get("sizes") or []) + (cfg.get("sizes_off") or []) if isinstance(n, int)
-    ]
     for k, v in d.items():
         if k != "default" and not (
-            k.isdigit() and k == str(int(k)) and int(k) in sizes
+            k.isdigit() and k == str(int(k)) and int(k) >= 1
         ):  # "016" is never read
             errors.append(
-                f'"{where}" key "{k}" names no size of "sizes" ({", ".join(map(str, sorted(sizes)))}): '
-                'keys are sizes such as "64", or "default"'
+                f'"{where}" key "{k}" is not a size: keys are sizes such as "64", or "default"'
             )
             ok = False
         ok = _layers(v, f"{where}.{k}", errors) and ok

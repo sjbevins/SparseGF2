@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+* **`studydata`: other data folders and first passages under a stop rule.** `open(config, data=DIR)`
+  reads a data folder other than the config's `location.data`. `Study.first_passage(n, p, q=2)` gives
+  T_ex = min{t >= 1 : k(t) > 0, d_cont(t) >= q} of a condition from the stored change points, equal to
+  `Trajectories.first_passage(q)` where both apply, and also for rows a stop rule
+  (`circuit.stop_at_distance`) ended at that layer, which `trajectories()` refuses past their stop.
+* **`Study.records_at(n, p, T)` and `Study.k_passage(n, p, level)`.** The first reads k and the records
+  taken at given depths (`at_depths`, `erasure`, `prefix_information`) at a layer, or at several, in
+  (graph, circuit) order; the second gives tau_l, the first layer with k <= l, censored at the depth.
+* **`studydata.open` is immediate.** It no longer reads every stored condition (minutes on a study of tens of
+  thousands); `Study.conditions()` reads them on its first call.
+* **Study configs shrink by deleting sizes.** A per-size `depths` table of `site_information`, `at_depths`,
+  `erasure` or `prefix_information` may keep keys for sizes the config does not run (they are unused), as rate
+  and depth tables may; a key that is not a size (`"099"`) is still refused. Nothing stored or digested
+  changes. `docs/STUDIES.md` now says that `resolved/study.json` holds the circuit settings every condition
+  shares, and that the stop rule is per condition (`condition.json`).
+* **Packaging:** `license = "MIT"` (an SPDX expression) with `license-files`, built with setuptools >= 77:
+  `pip install` no longer warns that the license table is deprecated.
 * **`sparsegf2 study`: studies from a JSON config** (`sparsegf2.study`), ported from a survey framework that ran
   Watts–Strogatz ensembles. One config gives sizes, betas (a list or a grid uniform in theta), rates, depth and what
   to record; `new`, `check`, `schema`, `options`, `config`, `plan [--estimate]`, `run`, `status`, `verify [--adopt]`
