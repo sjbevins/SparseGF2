@@ -6,10 +6,9 @@ This folder reproduces the paper: every figure of the Letter (Figs. 1-4) and of 
 S1-S10). Every simulation in the paper was run with SparseGF2, the simulator in this repository, and can be
 regenerated bit for bit from its recorded seeds.
 
-> **Start with the interactive guide:** Open [`index.html`](index.html) directly in a browser (works completely
-> offline), or run `python reproduce.py serve` to launch it locally. It organizes every figure, CSV, dataset digest,
-> verification receipt, an interactive visual walkthrough of everything in `arXiv:2611.31224`, and runnable recipes for
-> other circuit geometries.
+> **Interactive walkthrough:** Open [`index.html`](index.html) directly in a browser (works offline), or run
+> `python reproduce.py serve` to view the single-page walkthrough of `arXiv:2611.31224`, replication steps,
+> figure and CSV index, local verification log, and geometry recipes.
 
 ## Quick start
 
@@ -19,7 +18,7 @@ python -m pip install -e ".[test]"             # installs SparseGF2 (plus stim, 
 cd papers/SmallWorldMIPT
 python -m pip install -r requirements.txt      # exact pinned numpy, matplotlib, scipy, pymupdf
 python reproduce.py check                      # redraw all 14 figures & compare pixel by pixel
-python reproduce.py serve                      # open the interactive HTML replication hub and visual guide
+python reproduce.py serve                      # open the interactive walkthrough and reference
 ```
 
 (Replace `python -m pip` with `uv pip` if your environment uses `uv`.)
@@ -37,14 +36,14 @@ python reproduce.py organize                   # refresh replicated/manifest.{js
 
 Every `reproduce.py` verification command updates `replicated/` (gitignored) with receipts, `manifest.{json,js}`,
 `INDEX.md`, and `custom_geometries/` (the figures and analysis CSVs themselves remain in `figures/<name>/` and
-`analysis/<name>/out/`). Open `replicated/INDEX.md` or the **Replicated Results** tab of `index.html` to browse all
+`analysis/<name>/out/`). Open `replicated/INDEX.md` or the **Local Verification Log** section of `index.html` to browse all
 outputs together.
 
 ## What is here
 
 ```text
 papers/SmallWorldMIPT/
-  index.html          interactive replication hub, visual guide to arXiv:2611.31224, and results browser
+  index.html          single-page walkthrough, replication guide, figure index, and verification log
   README.md           this file
   GEOMETRY_GUIDE.md   runnable guide for brickwork, all-to-all, 2D lattices, and custom imported graphs
   reproduce.py        one entry point: list, figures, check, check-data, analysis, custom-demo, organize, serve
