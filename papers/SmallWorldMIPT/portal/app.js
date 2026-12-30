@@ -357,6 +357,8 @@ print("mean k:", res.values["code_dimension"][:, -1].mean())`,
   }
 
   function renderVerificationLog() {
+    const sidebarRep = document.querySelector('.sidebar-files a[href="replicated/INDEX.md"]');
+    if (sidebarRep) sidebarRep.style.display = MAN ? "" : "none";
     const container = document.getElementById("verification-content");
     if (!container) return;
     if (!MAN) {

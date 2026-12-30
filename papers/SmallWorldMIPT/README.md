@@ -6,8 +6,10 @@ This folder reproduces the paper: every figure of the Letter (Figs. 1-4) and of 
 S1-S10). Every simulation in the paper was run with SparseGF2, the simulator in this repository, and can be
 regenerated bit for bit from its recorded seeds.
 
-> **Interactive walkthrough:** Open [`index.html`](index.html) directly in a browser (works offline), or run
-> `python reproduce.py serve` to view the single-page walkthrough of `arXiv:2611.31224`, replication steps,
+> **Interactive walkthrough:** View it online at
+> [sjbevins.github.io/SparseGF2/papers/SmallWorldMIPT/](https://sjbevins.github.io/SparseGF2/papers/SmallWorldMIPT/),
+> open [`index.html`](index.html) directly in a browser (works offline), or run
+> `python reproduce.py serve` to browse the single-page walkthrough of `arXiv:2611.31224`, replication steps,
 > figure and CSV index, local verification log, and geometry recipes.
 
 ## Quick start

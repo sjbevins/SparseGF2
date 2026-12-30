@@ -30,8 +30,9 @@ what it is for, with measurements.
 
 > **Reproducing Paper 1 (`arXiv:2611.31224`):** Every figure, dataset config, canonical digest, interactive visual
 > guide, and custom-geometry recipe for *"Small-world networks yield tunable quantum codes at short circuit depth"*
-> (Bevins & Bentsen) lives in [`papers/SmallWorldMIPT/`](papers/SmallWorldMIPT/). Open
-> [`papers/SmallWorldMIPT/index.html`](papers/SmallWorldMIPT/index.html) or run
+> (Bevins & Bentsen) lives in [`papers/SmallWorldMIPT/`](papers/SmallWorldMIPT/). View the
+> [live interactive walkthrough](https://sjbevins.github.io/SparseGF2/papers/SmallWorldMIPT/), open
+> [`papers/SmallWorldMIPT/index.html`](papers/SmallWorldMIPT/index.html) locally, or run
 > `python papers/SmallWorldMIPT/reproduce.py serve`.
 
 > **Status:** `3.0.0.dev12`, in development toward 3.0. This is the only
