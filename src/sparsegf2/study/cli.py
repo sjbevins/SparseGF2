@@ -709,7 +709,7 @@ def cmd_verify(args) -> int:
     except BaseException:  # main_args prints the error's object; the text so far goes to stderr
         print(text.getvalue(), end="", file=sys.stderr)
         raise
-    out = {
+    out: dict[str, Any] = {
         "ok": code == 0,
         "status": code,
         "seed": None,

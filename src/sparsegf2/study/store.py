@@ -725,8 +725,16 @@ def _marked(folder: Path, command: dict):
     path = folder / MARKER
     stop = threading.Event()
 
-    def renew():
+    def renew() -> None:
         while not stop.wait(HEARTBEAT_SECONDS):
+            try:
+                cur = json.loads(path.read_text(encoding="utf-8"))
+                if isinstance(cur, dict) and cur.get("token") != mark["token"]:
+                    return
+            except FileNotFoundError:
+                pass
+            except (OSError, ValueError):
+                continue
             _write_marker(path, mark)
 
     _write_marker(path, mark, tries=5)

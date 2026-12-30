@@ -269,7 +269,7 @@ def design_size(
             )
     else:
         A = [int(math.ceil(float(Fraction(str(ag["share"]))) * Nj - 1e-9)) for Nj in N]
-    ms = [anchor_ms(pt, a) if a else [] for pt, a in zip(anchors, A, strict=False)]
+    ms: list[list[int]] = [anchor_ms(pt, a) if a else [] for pt, a in zip(anchors, A, strict=False)]
     d = np.zeros(2 * n + 1, np.int64)
     for row in ms:
         np.add.at(d, np.asarray(row, np.int64), 1)

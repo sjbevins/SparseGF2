@@ -309,9 +309,16 @@ def test_the_marker_is_renewed_and_removed_only_by_its_writer(tmp_path, monkeypa
         while read()["heartbeat"] == first["heartbeat"] and time.time() < deadline:
             time.sleep(0.05)
         assert read()["heartbeat"] > first["heartbeat"]
+    assert not (tmp_path / store.MARKER).exists()  # removed by its own writer
+
+    monkeypatch.setattr(store, "HEARTBEAT_SECONDS", 60.0)
+    with store.lock(tmp_path, {"command": "run"}):
         mine = json.loads((tmp_path / store.MARKER).read_text(encoding="utf-8"))
         (tmp_path / store.MARKER).write_text(
             json.dumps(mine | {"token": "another writer"}), encoding="utf-8"
         )
     assert (tmp_path / store.MARKER).exists()  # another writer's marker is left alone
+    assert json.loads((tmp_path / store.MARKER).read_text(encoding="utf-8"))["token"] == (
+        "another writer"
+    )
     assert os.path.getsize(tmp_path / ".lock") > 0

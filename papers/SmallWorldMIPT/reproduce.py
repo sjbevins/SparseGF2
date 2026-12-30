@@ -29,7 +29,6 @@ import http.server
 import json
 import os
 import re
-import socketserver
 import subprocess
 import sys
 import time
@@ -173,7 +172,9 @@ def compare(names):
 
 def _fss_is_complete() -> bool:
     fss_out = HERE / "analysis" / "fss" / "out"
-    return (fss_out / "budget").is_dir() and (fss_out / "fit_n1024" / "fits.csv").exists()
+    return (fss_out / "budget" / "budget.csv").exists() and all(
+        (fss_out / f"fit_n{nm}" / "fits.csv").exists() for nm in (256, 512, 1024)
+    )
 
 
 def analyze(names, data, *, skip_fss: bool = False, force_fss: bool = False):
@@ -222,7 +223,15 @@ def _run_one_dataset_check(name: str, data_dir: str | None, graphs: int, keep_di
     t0 = time.perf_counter()
     proc = subprocess.run(cmd, cwd=HERE / "simulations", capture_output=True, text=True)
     elapsed = time.perf_counter() - t0
-    line = (proc.stdout.strip().splitlines() or [proc.stderr.strip() or f"exit {proc.returncode}"])[-1]
+    stdout_lines = proc.stdout.strip().splitlines()
+    stderr_lines = proc.stderr.strip().splitlines()
+    if proc.returncode != 0 and stderr_lines:
+        if stdout_lines:
+            line = f"{stdout_lines[-1]} | stderr: {stderr_lines[-1]}"
+        else:
+            line = f"{name}: failed (exit {proc.returncode}): {stderr_lines[-1]}"
+    else:
+        line = (stdout_lines or [f"exit {proc.returncode}"])[-1]
     m = re.search(r"(\d+)\s+of\s+(\d+)\s+conditions", line)
     compared = int(m.group(1)) if m else 0
     total = int(m.group(2)) if m else 0
@@ -392,14 +401,33 @@ def organize() -> Path:
 
 
 def serve(port: int, open_browser: bool) -> int:
+    repo_root = HERE.parent.parent
+    serve_from_repo = (
+        (repo_root / "papers" / "SmallWorldMIPT").resolve() == HERE
+        and (repo_root / "docs").is_dir()
+        and (repo_root / "examples").is_dir()
+    )
+    serve_dir = repo_root if serve_from_repo else HERE
+    entry_path = "/papers/SmallWorldMIPT/index.html" if serve_from_repo else "/index.html"
+
     class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def do_GET(self):
+            if serve_from_repo and self.path.split("?", 1)[0] in ("/", "/index.html"):
+                self.send_response(302)
+                self.send_header("Location", entry_path)
+                self.end_headers()
+                return
+            super().do_GET()
+
         def log_message(self, format, *args):
             pass
 
-    handler = functools.partial(QuietHandler, directory=str(HERE))
-    socketserver.TCPServer.allow_reuse_address = True
-    url = f"http://127.0.0.1:{port}/index.html"
-    with socketserver.TCPServer(("127.0.0.1", port), handler) as httpd:
+    class ReusableThreadingHTTPServer(http.server.ThreadingHTTPServer):
+        allow_reuse_address = True
+
+    handler = functools.partial(QuietHandler, directory=str(serve_dir))
+    url = f"http://127.0.0.1:{port}{entry_path}"
+    with ReusableThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
         print(f"Serving papers/SmallWorldMIPT at {url}  (press Ctrl+C to stop)", flush=True)
         if open_browser:
             webbrowser.open(url)
